@@ -788,17 +788,14 @@ html.js-motion [data-reveal].is-revealed {
     font-size: clamp(3.4rem, 2.2rem + 4.8vw, 6.4rem);
     line-height: 0.92;
     letter-spacing: -0.03em;
-    color: transparent;
-    -webkit-text-stroke: 1.75px rgba(255, 255, 255, 0.55);
-    paint-order: stroke fill;
-    transition: color 200ms var(--ease-editorial), -webkit-text-stroke-color 200ms var(--ease-editorial), transform 200ms var(--ease-editorial);
+    color: rgba(255, 255, 255, 0.42);
+    transition: color 200ms var(--ease-editorial), transform 200ms var(--ease-editorial);
 }
 
 .pillar-word:hover,
 .pillar-word:focus-visible,
 .pillar-word.is-active {
     color: #FFFFFF;
-    -webkit-text-stroke: 1.75px transparent;
     transform: translateX(6px);
 }
 
@@ -812,18 +809,15 @@ html.js-motion [data-reveal].is-revealed {
     }
 }
 
-/* Selected Work 50/50 Split Stroke-to-Solid Tabs */
+/* Selected Work 50/50 Split Interactive Tabs */
 .work-raid-tab {
-    color: transparent;
-    -webkit-text-stroke: 1.35px rgba(255, 255, 255, 0.42);
-    paint-order: stroke fill;
+    color: rgba(255, 255, 255, 0.36);
 }
 
 .work-raid-tab:hover,
 .work-raid-tab:focus-visible,
 .work-raid-tab.is-active {
     color: #FFFFFF;
-    -webkit-text-stroke: 1.35px transparent;
     transform: translateX(6px);
 }
 
