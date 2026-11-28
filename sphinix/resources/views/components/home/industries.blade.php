@@ -24,7 +24,7 @@
             @foreach ($industries as $idx => $industry)
                 <li tabindex="0" data-reveal style="--stagger: {{ $idx % 6 }};" class="industry-item min-h-[48px] py-4 sm:py-5 border-b border-[#D4D0C8] flex items-center justify-between gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D2A] rounded-sm">
                     <span class="industry-name font-body font-medium text-[18px] sm:text-[19px] text-[#18181B]">{{ $industry }}</span>
-                    <span class="industry-arrow font-mono text-[16px] text-[#71717A] shrink-0" aria-hidden="true">→</span>
+                    <span class="industry-arrow font-jakarta text-[16px] text-[#71717A] shrink-0" aria-hidden="true">→</span>
                 </li>
             @endforeach
         </ul>

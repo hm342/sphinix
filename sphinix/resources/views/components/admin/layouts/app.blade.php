@@ -81,7 +81,7 @@
                                         <span>{{ $item['label'] }}</span>
                                     </span>
                                     @if (!empty($item['badge']))
-                                        <span class="font-mono text-[11px] tabular-nums text-[#E85D2A]">
+                                        <span class="font-jakarta text-[11px] tabular-nums text-[#E85D2A]">
                                             {{ $item['badge'] }}
                                         </span>
                                     @endif
@@ -95,7 +95,7 @@
             <div class="p-4 border-t border-white/[0.08] flex items-center justify-between gap-2">
                 <div class="min-w-0">
                     <p class="text-[13px] font-medium text-[#ededed] truncate">{{ auth()->user()?->name }}</p>
-                    <p class="font-mono text-[11px] text-[#85858b] truncate">{{ auth()->user()?->email }}</p>
+                    <p class="font-jakarta text-[11px] text-[#85858b] truncate">{{ auth()->user()?->email }}</p>
                 </div>
                 <form action="{{ route('admin.logout') }}" method="POST">
                     @csrf

@@ -27,25 +27,25 @@
         <a href="{{ route('admin.inquiries.index') }}" class="p-5 bg-white border border-black/[0.08] border-t-2 border-t-[#A83300] rounded-[12px] hover:border-black/[0.18] transition-colors flex flex-col justify-between gap-3">
             <span class="text-[13px] font-medium text-[#525252]">New inquiries</span>
             <span class="font-display font-medium text-[30px] leading-none text-[#171717] tabular-nums">{{ $stats['inquiries_new'] }}</span>
-            <span class="font-mono text-[12px] text-[#737373] tabular-nums">{{ $stats['inquiries_30d'] }} in last 30 days · {{ $stats['inquiries_total'] }} total</span>
+            <span class="font-jakarta text-[12px] text-[#737373] tabular-nums">{{ $stats['inquiries_30d'] }} in last 30 days · {{ $stats['inquiries_total'] }} total</span>
         </a>
 
         <a href="{{ route('admin.logos.index') }}" class="p-5 bg-white border border-black/[0.08] rounded-[12px] hover:border-black/[0.18] transition-colors flex flex-col justify-between gap-3">
             <span class="text-[13px] font-medium text-[#525252]">Company logos</span>
             <span class="font-display font-medium text-[30px] leading-none text-[#171717] tabular-nums">{{ $stats['client_logos'] }}</span>
-            <span class="font-mono text-[12px] text-[#737373] tabular-nums">{{ $stats['client_logos_with_file'] }} attached files in carousel</span>
+            <span class="font-jakarta text-[12px] text-[#737373] tabular-nums">{{ $stats['client_logos_with_file'] }} attached files in carousel</span>
         </a>
 
         <a href="{{ route('admin.insights.index') }}" class="p-5 bg-white border border-black/[0.08] rounded-[12px] hover:border-black/[0.18] transition-colors flex flex-col justify-between gap-3">
             <span class="text-[13px] font-medium text-[#525252]">Published insights</span>
             <span class="font-display font-medium text-[30px] leading-none text-[#171717] tabular-nums">{{ $stats['insights'] }}</span>
-            <span class="font-mono text-[12px] text-[#737373] tabular-nums">{{ $stats['insights_home'] }} pinned to home index</span>
+            <span class="font-jakarta text-[12px] text-[#737373] tabular-nums">{{ $stats['insights_home'] }} pinned to home index</span>
         </a>
 
         <a href="{{ route('admin.subscribers.index') }}" class="p-5 bg-white border border-black/[0.08] rounded-[12px] hover:border-black/[0.18] transition-colors flex flex-col justify-between gap-3">
             <span class="text-[13px] font-medium text-[#525252]">Newsletter subscribers</span>
             <span class="font-display font-medium text-[30px] leading-none text-[#171717] tabular-nums">{{ $stats['subscribers'] }}</span>
-            <span class="font-mono text-[12px] text-[#737373] tabular-nums">{{ $stats['case_studies'] }} live case studies</span>
+            <span class="font-jakarta text-[12px] text-[#737373] tabular-nums">{{ $stats['case_studies'] }} live case studies</span>
         </a>
     </div>
 
@@ -57,7 +57,7 @@
                     <h2 class="font-display font-medium text-[16px] text-[#171717]">Inquiry volume</h2>
                     <p class="text-[13px] text-[#737373]">Submissions over the last 7 days</p>
                 </div>
-                <span class="font-mono text-[12px] text-[#525252] tabular-nums">{{ collect($inquirySeries)->sum('count') }} this week</span>
+                <span class="font-jakarta text-[12px] text-[#525252] tabular-nums">{{ collect($inquirySeries)->sum('count') }} this week</span>
             </div>
 
             <div class="w-full overflow-x-auto">
@@ -91,7 +91,7 @@
         <section class="lg:col-span-4 bg-white border border-black/[0.08] rounded-[12px] p-5 flex flex-col justify-between gap-4">
             <div class="flex items-baseline justify-between">
                 <h2 class="font-display font-medium text-[16px] text-[#171717]">Published catalog</h2>
-                <span class="font-mono text-[12px] text-[#737373]">Live count</span>
+                <span class="font-jakarta text-[12px] text-[#737373]">Live count</span>
             </div>
 
             <div class="flex flex-col gap-3.5">
@@ -100,7 +100,7 @@
                     <a href="{{ route($row['route']) }}" class="group flex flex-col gap-1.5">
                         <div class="flex items-center justify-between text-[13px]">
                             <span class="text-[#525252] group-hover:text-[#171717] transition-colors">{{ $row['label'] }}</span>
-                            <span class="font-mono text-[#171717] tabular-nums">{{ $row['count'] }}</span>
+                            <span class="font-jakarta text-[#171717] tabular-nums">{{ $row['count'] }}</span>
                         </div>
                         <div class="h-1.5 w-full rounded-[4px] bg-[#f4f4f5] overflow-hidden">
                             <div class="h-full rounded-[4px] {{ $idx === 0 ? 'bg-[#A83300]' : 'bg-[#a1a1aa]' }}" style="width: {{ $pct }}%;"></div>
@@ -123,14 +123,14 @@
                     <a href="{{ route('admin.inquiries.show', $inq) }}" class="px-5 py-3 flex items-center justify-between gap-4 hover:bg-[#f4f4f5] transition-colors">
                         <div class="min-w-0">
                             <p class="font-medium text-[14px] text-[#171717] truncate">{{ $inq->name }} · {{ $inq->service }}</p>
-                            <p class="font-mono text-[12px] text-[#737373] truncate">{{ $inq->email }} · {{ $inq->phone }}</p>
+                            <p class="font-jakarta text-[12px] text-[#737373] truncate">{{ $inq->email }} · {{ $inq->phone }}</p>
                         </div>
                         <div class="flex items-center gap-3 shrink-0">
-                            <span class="inline-flex items-center gap-1.5 font-mono text-[12px] {{ $inq->status === 'new' ? 'text-[#A83300] font-medium' : 'text-[#525252]' }}">
+                            <span class="inline-flex items-center gap-1.5 font-jakarta text-[12px] {{ $inq->status === 'new' ? 'text-[#A83300] font-medium' : 'text-[#525252]' }}">
                                 <span class="w-1.5 h-1.5 rounded-full {{ $inq->status === 'new' ? 'bg-[#A83300]' : 'bg-[#a1a1aa]' }}" aria-hidden="true"></span>
                                 {{ ucfirst(str_replace('_', ' ', $inq->status)) }}
                             </span>
-                            <span class="font-mono text-[11.5px] text-[#737373] tabular-nums hidden sm:inline">{{ $inq->created_at?->format('M j') }}</span>
+                            <span class="font-jakarta text-[11.5px] text-[#737373] tabular-nums hidden sm:inline">{{ $inq->created_at?->format('M j') }}</span>
                         </div>
                     </a>
                 @empty
@@ -149,10 +149,10 @@
                     <a href="{{ route('admin.insights.edit', $insight) }}" class="px-5 py-3 flex items-start justify-between gap-3 hover:bg-[#f4f4f5] transition-colors">
                         <div class="min-w-0">
                             <p class="font-medium text-[14px] text-[#171717] line-clamp-1">{{ $insight->title }}</p>
-                            <p class="font-mono text-[12px] text-[#737373] tabular-nums">{{ $insight->category_label }} · {{ $insight->formatted_date }}</p>
+                            <p class="font-jakarta text-[12px] text-[#737373] tabular-nums">{{ $insight->category_label }} · {{ $insight->formatted_date }}</p>
                         </div>
                         @if ($insight->is_featured)
-                            <span class="font-mono text-[11.5px] font-medium text-[#A83300] shrink-0">Featured</span>
+                            <span class="font-jakarta text-[11.5px] font-medium text-[#A83300] shrink-0">Featured</span>
                         @endif
                     </a>
                 @empty

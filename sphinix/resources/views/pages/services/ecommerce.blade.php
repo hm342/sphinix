@@ -39,7 +39,7 @@
         <div class="max-w-7xl mx-auto flex flex-col gap-12">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <div class="flex flex-col gap-2 max-w-2xl">
-                    <span class="font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#A83300]">Marketplace Operations</span>
+                    <span class="font-jakarta text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#A83300]">Marketplace Operations</span>
                     <h2 data-reveal class="font-display font-bold text-[30px] sm:text-[36px] leading-[1.12] tracking-[-0.025em] text-[#18181B]">
                         Eight pillars of marketplace management.
                     </h2>

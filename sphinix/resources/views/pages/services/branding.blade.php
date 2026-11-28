@@ -44,7 +44,7 @@
         <div class="max-w-7xl mx-auto flex flex-col gap-12">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <div class="flex flex-col gap-2 max-w-2xl">
-                    <span class="font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#A83300]">Identity &amp; Print Systems</span>
+                    <span class="font-jakarta text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#A83300]">Identity &amp; Print Systems</span>
                     <h2 data-reveal class="font-display font-bold text-[30px] sm:text-[36px] leading-[1.12] tracking-[-0.025em] text-[#18181B]">
                         Eight design disciplines under one studio.
                     </h2>
@@ -78,7 +78,7 @@
 
                 <div class="flex flex-wrap gap-2 pt-2">
                     @foreach ($tools as $tool)
-                        <span class="px-3 py-1.5 bg-white border border-[#D4D0C8] font-mono text-[12px] text-[#18181B]">{{ $tool }}</span>
+                        <span class="px-3 py-1.5 bg-white border border-[#D4D0C8] font-jakarta text-[12px] text-[#18181B]">{{ $tool }}</span>
                     @endforeach
                 </div>
             </div>
@@ -86,15 +86,15 @@
             <!-- Interactive-Feel Brand Spec Sheet from PDF Page 8 -->
             <div data-reveal class="lg:col-span-6 bg-white border border-[#D4D0C8] p-8 flex flex-col gap-6">
                 <div class="flex items-center justify-between border-b border-[#E4E4E7] pb-3">
-                    <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#52525B]">Identity Specification Example</span>
-                    <span class="font-mono text-[11px] text-[#A83300]">Sphinix Palette &amp; Type</span>
+                    <span class="font-jakarta text-[11px] uppercase tracking-[0.08em] text-[#52525B]">Identity Specification Example</span>
+                    <span class="font-jakarta text-[11px] text-[#A83300]">Sphinix Palette &amp; Type</span>
                 </div>
 
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     @foreach ($swatches as $sw)
                         <div class="flex flex-col gap-2">
                             <div class="h-16 w-full border border-black/10" style="background-color: {{ $sw['hex'] }};"></div>
-                            <span class="font-mono text-[11.5px] font-semibold text-[#18181B]">{{ $sw['hex'] }}</span>
+                            <span class="font-jakarta text-[11.5px] font-semibold text-[#18181B]">{{ $sw['hex'] }}</span>
                             <span class="font-body text-[11.5px] text-[#52525B]">{{ $sw['label'] }}</span>
                         </div>
                     @endforeach
@@ -105,7 +105,7 @@
                         <p class="font-display font-bold text-[22px] text-[#18181B]">Poppins Latin Bold</p>
                         <p class="font-body font-normal text-[16px] text-[#52525B]">Poppins Light — Body &amp; Supporting Copy</p>
                     </div>
-                    <span class="font-mono text-[11.5px] text-[#71717A]">Print + Digital Spec</span>
+                    <span class="font-jakarta text-[11.5px] text-[#71717A]">Print + Digital Spec</span>
                 </div>
             </div>
         </div>

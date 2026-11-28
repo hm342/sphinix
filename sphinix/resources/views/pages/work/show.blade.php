@@ -9,7 +9,7 @@
     <!-- Section 1: Unboxed Editorial Case Study Header & Spec Rail -->
     <section class="bg-[#F7F6F4] pt-28 sm:pt-32 pb-14 lg:pt-36 lg:pb-16 px-6 border-b border-[#E4E4E7]">
         <div class="max-w-6xl mx-auto flex flex-col gap-10">
-            <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-mono text-[12px] text-[#52525B]">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-jakarta text-[12px] text-[#52525B]">
                 <a href="{{ route('home') }}" class="hover:text-[#A83300]">Home</a>
                 <span>/</span>
                 <a href="{{ route('work.index') }}" class="hover:text-[#A83300]">Work</a>
@@ -45,15 +45,15 @@
                 <!-- Right: Hairline Project Metadata Rail -->
                 <dl class="hero-pose-2 lg:col-span-4 border-t lg:border-t-0 lg:border-l border-[#D4D0C8] pt-6 lg:pt-1 lg:pl-10 flex flex-col divide-y divide-[#D4D0C8]">
                     <div class="py-3.5 first:pt-0 flex flex-col gap-1">
-                        <dt class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#71717A]">Client</dt>
+                        <dt class="font-jakarta text-[11px] uppercase tracking-[0.08em] text-[#71717A]">Client</dt>
                         <dd class="font-body font-semibold text-[15px] text-[#18181B]">{{ $project->name }}</dd>
                     </div>
                     <div class="py-3.5 flex flex-col gap-1">
-                        <dt class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#71717A]">Industry</dt>
+                        <dt class="font-jakarta text-[11px] uppercase tracking-[0.08em] text-[#71717A]">Industry</dt>
                         <dd class="font-body font-semibold text-[15px] text-[#18181B]">{{ $project->industry }}</dd>
                     </div>
                     <div class="py-3.5 last:pb-0 flex flex-col gap-1">
-                        <dt class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#71717A]">Services Delivered</dt>
+                        <dt class="font-jakarta text-[11px] uppercase tracking-[0.08em] text-[#71717A]">Services Delivered</dt>
                         <dd class="font-body text-[14.5px] leading-[1.55] text-[#3F3F46]">{{ $project->services_delivered ?: 'Digital Marketing & Creative Production' }}</dd>
                     </div>
                 </dl>
@@ -83,8 +83,8 @@
                     </h2>
                 </div>
                 <div class="flex items-center gap-4 shrink-0">
-                    <span class="font-mono text-[11px] text-[#52525B] lg:hidden">Swipe →</span>
-                    <a href="{{ route('work.index') }}" class="font-mono text-[12.5px] font-semibold text-[#A83300] hover:text-[#18181B] inline-flex items-center gap-1 transition-colors">
+                    <span class="font-jakarta text-[11px] text-[#52525B] lg:hidden">Swipe →</span>
+                    <a href="{{ route('work.index') }}" class="font-jakarta text-[12.5px] font-semibold text-[#A83300] hover:text-[#18181B] inline-flex items-center gap-1 transition-colors">
                         <span>All Work</span>
                         <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
                     </a>

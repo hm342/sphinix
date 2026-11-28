@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CaseStudy;
 use App\Models\ClientLogo;
 use App\Models\Faq;
 use App\Models\Insight;
@@ -15,6 +16,7 @@ class PageController extends Controller
     public function home(): View
     {
         $services = Service::active()->get();
+        $caseStudies = CaseStudy::published()->take(6)->get();
 
         $marqueeRow1 = ClientLogo::active()
             ->where('show_in_marquee', true)
@@ -48,6 +50,7 @@ class PageController extends Controller
 
         return view('pages.home', [
             'services' => $services,
+            'caseStudies' => $caseStudies,
             'marqueeRow1' => $marqueeRow1,
             'marqueeRow2' => $marqueeRow2,
             'featuredInsight' => $featuredInsight,

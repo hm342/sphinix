@@ -17,7 +17,7 @@
         <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
             <div class="flex flex-col gap-1.5">
                 <label for="num" class="font-semibold text-[13px]">Number *</label>
-                <input id="num" name="num" type="text" value="{{ old('num', $service->num) }}" required class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-mono text-[14px]">
+                <input id="num" name="num" type="text" value="{{ old('num', $service->num) }}" required class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-jakarta text-[14px]">
             </div>
             <div class="md:col-span-2 flex flex-col gap-1.5">
                 <label for="title" class="font-semibold text-[13px]">Full Title *</label>
@@ -32,7 +32,7 @@
         <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
             <div class="flex flex-col gap-1.5">
                 <label for="slug" class="font-semibold text-[13px]">Slug / Anchor</label>
-                <input id="slug" name="slug" type="text" value="{{ old('slug', $service->slug) }}" class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-mono text-[13px]">
+                <input id="slug" name="slug" type="text" value="{{ old('slug', $service->slug) }}" class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-jakarta text-[13px]">
             </div>
             <div class="flex flex-col gap-1.5">
                 <label for="nav_title" class="font-semibold text-[13px]">Mega Menu Title *</label>
@@ -40,7 +40,7 @@
             </div>
             <div class="flex flex-col gap-1.5">
                 <label for="nav_icon" class="font-semibold text-[13px]">Material Icon Name *</label>
-                <input id="nav_icon" name="nav_icon" type="text" value="{{ old('nav_icon', $service->nav_icon) }}" required class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-mono text-[13px]">
+                <input id="nav_icon" name="nav_icon" type="text" value="{{ old('nav_icon', $service->nav_icon) }}" required class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-jakarta text-[13px]">
             </div>
             <div class="flex flex-col gap-1.5">
                 <label for="eyebrow" class="font-semibold text-[13px]">Eyebrow Label *</label>
@@ -98,7 +98,7 @@
             </div>
             <div class="flex flex-col gap-1.5">
                 <label for="anchor" class="font-semibold text-[13px]">Hash Anchor (optional)</label>
-                <input id="anchor" name="anchor" type="text" value="{{ old('anchor', $service->anchor) }}" class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-mono text-[13px]">
+                <input id="anchor" name="anchor" type="text" value="{{ old('anchor', $service->anchor) }}" class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-jakarta text-[13px]">
             </div>
             <div class="flex flex-col gap-1.5">
                 <label for="cta_card" class="font-semibold text-[13px]">Card CTA *</label>

@@ -29,7 +29,7 @@
     <section class="bg-[#F7F6F4] pt-32 pb-16 lg:pt-36 lg:pb-20 px-6 border-b border-[#E4E4E7]">
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div class="lg:col-span-7 flex flex-col gap-6">
-                <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-mono text-[12px] text-[#71717A]">
+                <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-jakarta text-[12px] text-[#71717A]">
                     <a href="{{ route('home') }}" class="hover:text-[#A83300]">Home</a>
                     <span>/</span>
                     <a href="{{ route('services.index') }}" class="hover:text-[#A83300]">Services</a>
@@ -50,7 +50,7 @@
                         <span>Request SEO Review</span>
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
                     </a>
-                    <span class="font-mono text-[12px] text-[#52525B]">Ahrefs Agency Partner · Google Analytics Certified Partner</span>
+                    <span class="font-jakarta text-[12px] text-[#52525B]">Ahrefs Agency Partner · Google Analytics Certified Partner</span>
                 </div>
             </div>
 

@@ -3,7 +3,7 @@
     'description' => 'Bhavnagar-based digital marketing agency and software studio (ChatBox 360, Social 360) working with 150+ businesses since 2017.',
     'activeNav' => 'none',
     'headerSolid' => false,
-    'mainClass' => 'flex-1 -mt-[84px]',
+    'mainClass' => 'flex-1',
     'wrapperClass' => 'min-h-screen flex flex-col',
 ])
 <!DOCTYPE html>
@@ -15,7 +15,7 @@
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $description }}">
     <link id="site-favicon" rel="icon" type="image/webp" href="{{ asset('images/sphinix_logo.webp') }}">
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&amp;family=Manrope:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>

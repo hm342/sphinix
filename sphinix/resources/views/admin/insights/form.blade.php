@@ -35,7 +35,7 @@
             <div class="md:col-span-2 flex flex-col gap-1.5">
                 <label for="slug" class="font-semibold text-[13px]">URL Slug</label>
                 <input id="slug" name="slug" type="text" value="{{ old('slug', $insight->slug) }}" placeholder="auto-from-title"
-                       class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-mono text-[13px]">
+                       class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-jakarta text-[13px]">
             </div>
             <div class="flex flex-col gap-1.5">
                 <label for="published_at" class="font-semibold text-[13px]">Publish Date *</label>

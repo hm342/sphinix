@@ -7,31 +7,31 @@
         <div class="lg:col-span-7 bg-white border border-[#E4E4E7] rounded-lg p-6 flex flex-col gap-5">
             <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[14px]">
                 <div>
-                    <dt class="font-mono text-[11px] uppercase text-[#71717A]">Full Name</dt>
+                    <dt class="font-jakarta text-[11px] uppercase text-[#71717A]">Full Name</dt>
                     <dd class="font-semibold mt-0.5">{{ $inquiry->name }}</dd>
                 </div>
                 <div>
-                    <dt class="font-mono text-[11px] uppercase text-[#71717A]">Primary Service</dt>
+                    <dt class="font-jakarta text-[11px] uppercase text-[#71717A]">Primary Service</dt>
                     <dd class="font-semibold text-[#A83300] mt-0.5">{{ $inquiry->service }}</dd>
                 </div>
                 <div>
-                    <dt class="font-mono text-[11px] uppercase text-[#71717A]">Email</dt>
+                    <dt class="font-jakarta text-[11px] uppercase text-[#71717A]">Email</dt>
                     <dd class="mt-0.5"><a href="mailto:{{ $inquiry->email }}" class="hover:underline">{{ $inquiry->email }}</a></dd>
                 </div>
                 <div>
-                    <dt class="font-mono text-[11px] uppercase text-[#71717A]">Phone</dt>
-                    <dd class="font-mono mt-0.5"><a href="tel:{{ $inquiry->phone }}" class="hover:underline">{{ $inquiry->phone }}</a></dd>
+                    <dt class="font-jakarta text-[11px] uppercase text-[#71717A]">Phone</dt>
+                    <dd class="font-jakarta mt-0.5"><a href="tel:{{ $inquiry->phone }}" class="hover:underline">{{ $inquiry->phone }}</a></dd>
                 </div>
             </dl>
 
             <div class="pt-4 border-t border-[#E4E4E7] flex flex-col gap-2">
-                <span class="font-mono text-[11px] uppercase text-[#71717A]">Project Details</span>
+                <span class="font-jakarta text-[11px] uppercase text-[#71717A]">Project Details</span>
                 <p class="text-[15px] leading-[1.65] whitespace-pre-line text-[#18181B]">
                     {{ $inquiry->message ?: 'No project message provided.' }}
                 </p>
             </div>
 
-            <div class="pt-4 border-t border-[#E4E4E7] font-mono text-[11.5px] text-[#71717A] flex flex-wrap gap-4">
+            <div class="pt-4 border-t border-[#E4E4E7] font-jakarta text-[11.5px] text-[#71717A] flex flex-wrap gap-4">
                 <span>Submitted: {{ $inquiry->created_at?->format('M j, Y H:i') }}</span>
                 @if ($inquiry->ip_address)
                     <span>IP: {{ $inquiry->ip_address }}</span>

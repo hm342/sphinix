@@ -2,7 +2,7 @@
     title="Services — Sphinix Marketing | Results Driven Digital Agency"
     description="Eight digital marketing and web services from Sphinix Marketing: social media, SEO, Google Ads, branding, video, e-commerce, email, and custom builds."
     active-nav="services"
-    main-class="flex-1 -mt-[84px] bg-[#F7F6F4]">
+    main-class="flex-1 bg-[#F7F6F4]">
 
     <section class="pt-28 pb-12 lg:pt-28 lg:pb-12 px-6">
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">

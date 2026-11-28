@@ -40,7 +40,7 @@
         <div class="max-w-7xl mx-auto flex flex-col gap-12">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <div class="flex flex-col gap-2 max-w-2xl">
-                    <span class="font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#A83300]">Retention &amp; Lifecycle</span>
+                    <span class="font-jakarta text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#A83300]">Retention &amp; Lifecycle</span>
                     <h2 data-reveal class="font-display font-bold text-[30px] sm:text-[36px] leading-[1.12] tracking-[-0.025em] text-[#18181B]">
                         Eight email &amp; automation workflows.
                     </h2>
@@ -65,7 +65,7 @@
     <section class="py-20 px-6 bg-light-surface border-b border-light-outline-variant">
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div data-reveal class="lg:col-span-5 bg-[#A83300] text-white p-8 md:p-10 flex flex-col gap-3">
-                <span class="font-mono text-[11.5px] uppercase tracking-[0.08em] text-white/80">Industry Benchmark</span>
+                <span class="font-jakarta text-[11.5px] uppercase tracking-[0.08em] text-white/80">Industry Benchmark</span>
                 <p class="font-display font-extrabold text-[40px] sm:text-[48px] leading-none tabular-nums">$36 : $1</p>
                 <p class="font-body text-[15.5px] leading-[1.6] text-white/90">
                     Email marketing delivers an average ROI of $36 for every $1 spent when backed by clean segmentation and automated lifecycle flows.
@@ -81,7 +81,7 @@
                 </p>
                 <div class="flex flex-wrap gap-2 pt-1">
                     @foreach ($tools as $tool)
-                        <span class="px-3.5 py-2 bg-white border border-[#D4D0C8] font-mono text-[12.5px] text-[#18181B]">{{ $tool }}</span>
+                        <span class="px-3.5 py-2 bg-white border border-[#D4D0C8] font-jakarta text-[12.5px] text-[#18181B]">{{ $tool }}</span>
                     @endforeach
                 </div>
             </div>

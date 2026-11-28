@@ -22,7 +22,7 @@
             mobileMenuBtn.addEventListener('click', () => {
                 const isOpen = !mobileMenu.classList.contains('hidden');
                 mobileMenu.classList.toggle('hidden', isOpen);
-                mobileMenuIcon.textContent = isOpen ? 'menu' : 'close';
+                mobileMenuBtn.classList.toggle('is-open', !isOpen);
                 mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
                 updateHeader();
             });
@@ -87,9 +87,9 @@
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
                     closeMega();
-                    if (mobileMenu && mobileMenuIcon && mobileMenuBtn && !mobileMenu.classList.contains('hidden')) {
+                    if (mobileMenu && mobileMenuBtn && !mobileMenu.classList.contains('hidden')) {
                         mobileMenu.classList.add('hidden');
-                        mobileMenuIcon.textContent = 'menu';
+                        mobileMenuBtn.classList.remove('is-open');
                         mobileMenuBtn.setAttribute('aria-expanded', 'false');
                         updateHeader();
                     }
@@ -264,16 +264,15 @@
             tabs.forEach((tab, idx) => {
                 const active = idx === index;
                 tab.setAttribute('aria-selected', String(active));
-                tab.classList.toggle('bg-light-primary', active);
-                tab.classList.toggle('text-light-on-primary', active);
-                tab.classList.toggle('bg-light-surface-container-low', !active);
-                tab.classList.toggle('text-light-on-surface-variant', !active);
+                tab.classList.toggle('bg-[#E5652F]', active);
+                tab.classList.toggle('text-white', active);
+                tab.classList.toggle('text-[#24252C]/80', !active);
             });
 
             dots.forEach((dot, idx) => {
                 const active = idx === index;
-                dot.classList.toggle('bg-light-primary', active);
-                dot.classList.toggle('bg-light-outline-variant', !active);
+                dot.classList.toggle('bg-[#E5652F]', active);
+                dot.classList.toggle('bg-[#888889]/25', !active);
             });
         }
 
@@ -850,10 +849,10 @@
 
                 filterPills.forEach((pill) => {
                     const isMatch = pill.dataset.blogFilter === activeFilter;
-                    pill.classList.toggle('border-[#A83300]', isMatch);
-                    pill.classList.toggle('text-[#A83300]', isMatch);
+                    pill.classList.toggle('border-[#E5652F]', isMatch);
+                    pill.classList.toggle('text-[#E5652F]', isMatch);
                     pill.classList.toggle('border-transparent', !isMatch);
-                    pill.classList.toggle('text-[#18181B]', !isMatch);
+                    pill.classList.toggle('text-[#24252C]', !isMatch);
                     if (isMatch) pill.setAttribute('aria-current', 'page');
                     else pill.removeAttribute('aria-current');
                 });
@@ -1090,6 +1089,46 @@
         startRotation();
     }
 
+    function initHomeWorkShowcase() {
+        const list = document.getElementById('work-raid-list');
+        const cover = document.getElementById('work-raid-cover');
+        const coverLink = document.getElementById('work-raid-cover-link');
+        const industry = document.getElementById('work-raid-industry');
+        const services = document.getElementById('work-raid-services');
+        const title = document.getElementById('work-raid-title');
+        const desc = document.getElementById('work-raid-desc');
+        const cta = document.getElementById('work-raid-cta');
+        if (!list || !cover || !coverLink || !industry || !services || !title || !desc || !cta) return;
+
+        const tabs = Array.from(list.querySelectorAll('.work-raid-tab'));
+        if (tabs.length === 0) return;
+
+        function selectWork(tab) {
+            tabs.forEach((btn) => {
+                const active = btn === tab;
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-selected', String(active));
+            });
+
+            const href = tab.dataset.workHref || '#';
+            const name = tab.dataset.workName || '';
+            cover.src = tab.dataset.workCover || cover.src;
+            cover.alt = name ? `${name} case study visual` : cover.alt;
+            coverLink.setAttribute('href', href);
+            cta.setAttribute('href', href);
+            industry.textContent = tab.dataset.workIndustry || '';
+            services.textContent = tab.dataset.workServices || '';
+            title.textContent = name;
+            desc.textContent = tab.dataset.workDesc || '';
+        }
+
+        tabs.forEach((tab) => {
+            tab.addEventListener('mouseenter', () => selectWork(tab));
+            tab.addEventListener('focus', () => selectWork(tab));
+            tab.addEventListener('click', () => selectWork(tab));
+        });
+    }
+
     initMotionChoreography();
     initHeroHeadlineRotator();
     initTabVisibilityAttention();
@@ -1097,6 +1136,7 @@
     initNewsletterForms();
     initContactForm();
     initHomeTestimonials();
+    initHomeWorkShowcase();
     initHomeJournalSpread();
     initServicesAccordion();
     initWorkFilters();

@@ -13,7 +13,7 @@
 <section class="bg-[#F7F6F4] pt-32 pb-16 lg:pt-36 lg:pb-20 px-6 border-b border-[#E4E4E7]">
     <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div class="lg:col-span-7 flex flex-col gap-6">
-            <nav aria-label="Breadcrumb" class="hero-pose-1 flex items-center gap-2 font-mono text-[12px] text-[#71717A]">
+            <nav aria-label="Breadcrumb" class="hero-pose-1 flex items-center gap-2 font-jakarta text-[12px] text-[#71717A]">
                 <a href="{{ route('home') }}" class="hover:text-[#A83300]">Home</a>
                 <span>/</span>
                 <a href="{{ route('services.index') }}" class="hover:text-[#A83300]">Services</a>
@@ -32,7 +32,7 @@
             @if (count($partnerBadges) > 0)
                 <div class="hero-pose-2 flex flex-wrap items-center gap-2.5">
                     @foreach ($partnerBadges as $badge)
-                        <span class="inline-flex items-center px-3 py-1 bg-white border border-[#D4D0C8] font-mono text-[11.5px] font-semibold text-[#18181B]">
+                        <span class="inline-flex items-center px-3 py-1 bg-white border border-[#D4D0C8] font-jakarta text-[11.5px] font-semibold text-[#18181B]">
                             {{ $badge }}
                         </span>
                     @endforeach
@@ -45,7 +45,7 @@
                     <span class="btn-arrow material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
                 </a>
                 @if ($toolsSummary)
-                    <span class="font-mono text-[12px] text-[#52525B]">{{ $toolsSummary }}</span>
+                    <span class="font-jakarta text-[12px] text-[#52525B]">{{ $toolsSummary }}</span>
                 @endif
             </div>
         </div>

@@ -35,57 +35,59 @@
     --color-light-error: #BA1A1A;
     --color-light-on-error: #FFFFFF;
 
-    --font-display: 'Archivo', system-ui, -apple-system, sans-serif;
-    --font-headline: 'Archivo', system-ui, -apple-system, sans-serif;
-    --font-title: 'Archivo', system-ui, -apple-system, sans-serif;
-    --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
-    --font-label: 'Manrope', system-ui, -apple-system, sans-serif;
+    --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+    --font-headline: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+    --font-title: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-label: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-jakarta: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --default-mono-font-family: var(--font-jakarta);
 
     --text-display-xl: clamp(2.25rem, 1.5rem + 2.4vw, 3.35rem);
     --text-display-xl--line-height: 1.06;
-    --text-display-xl--letter-spacing: -0.025em;
-    --text-display-xl--font-weight: 800;
+    --text-display-xl--letter-spacing: -0.04em;
+    --text-display-xl--font-weight: 600;
 
     --text-display-xl-mobile: clamp(2.1rem, 1.5rem + 2vw, 2.5rem);
-    --text-display-xl-mobile--line-height: 1.08;
-    --text-display-xl-mobile--letter-spacing: -0.022em;
-    --text-display-xl-mobile--font-weight: 800;
+    --text-display-xl-mobile--line-height: 1.06;
+    --text-display-xl-mobile--letter-spacing: -0.035em;
+    --text-display-xl-mobile--font-weight: 600;
 
     --text-display-lg: clamp(1.75rem, 1.25rem + 1.4vw, 2.25rem);
-    --text-display-lg--line-height: 1.1;
-    --text-display-lg--letter-spacing: -0.02em;
-    --text-display-lg--font-weight: 700;
+    --text-display-lg--line-height: 1.08;
+    --text-display-lg--letter-spacing: -0.03em;
+    --text-display-lg--font-weight: 600;
 
     --text-display-lg-mobile: clamp(1.65rem, 1.25rem + 1.2vw, 1.95rem);
-    --text-display-lg-mobile--line-height: 1.14;
-    --text-display-lg-mobile--letter-spacing: -0.018em;
-    --text-display-lg-mobile--font-weight: 700;
+    --text-display-lg-mobile--line-height: 1.12;
+    --text-display-lg-mobile--letter-spacing: -0.025em;
+    --text-display-lg-mobile--font-weight: 600;
 
     --text-headline-lg: clamp(1.65rem, 1.25rem + 1.2vw, 2rem);
-    --text-headline-lg--line-height: 1.16;
-    --text-headline-lg--letter-spacing: -0.018em;
-    --text-headline-lg--font-weight: 700;
+    --text-headline-lg--line-height: 1.14;
+    --text-headline-lg--letter-spacing: -0.025em;
+    --text-headline-lg--font-weight: 600;
 
     --text-headline-lg-mobile: 1.5rem;
-    --text-headline-lg-mobile--line-height: 1.2;
-    --text-headline-lg-mobile--letter-spacing: -0.015em;
-    --text-headline-lg-mobile--font-weight: 700;
+    --text-headline-lg-mobile--line-height: 1.18;
+    --text-headline-lg-mobile--letter-spacing: -0.02em;
+    --text-headline-lg-mobile--font-weight: 600;
 
     --text-headline-md: 1.375rem;
-    --text-headline-md--line-height: 1.25;
-    --text-headline-md--letter-spacing: -0.015em;
-    --text-headline-md--font-weight: 700;
+    --text-headline-md--line-height: 1.22;
+    --text-headline-md--letter-spacing: -0.02em;
+    --text-headline-md--font-weight: 600;
 
     --text-title-lg: 1.25rem;
-    --text-title-lg--line-height: 1.3;
-    --text-title-lg--letter-spacing: -0.01em;
-    --text-title-lg--font-weight: 700;
+    --text-title-lg--line-height: 1.28;
+    --text-title-lg--letter-spacing: -0.015em;
+    --text-title-lg--font-weight: 600;
 
     --text-title-md: 1.0625rem;
-    --text-title-md--line-height: 1.35;
-    --text-title-md--letter-spacing: -0.01em;
-    --text-title-md--font-weight: 700;
+    --text-title-md--line-height: 1.32;
+    --text-title-md--letter-spacing: -0.012em;
+    --text-title-md--font-weight: 600;
 
     --text-title-sm: 0.9375rem;
     --text-title-sm--line-height: 1.35;
@@ -122,10 +124,10 @@
     --text-label-sm--letter-spacing: 0.02em;
     --text-label-sm--font-weight: 600;
 
-    --text-mono-sm: 0.75rem;
-    --text-mono-sm--line-height: 1.4;
-    --text-mono-sm--letter-spacing: 0.04em;
-    --text-mono-sm--font-weight: 500;
+    --text-jakarta-sm: 0.75rem;
+    --text-jakarta-sm--line-height: 1.4;
+    --text-jakarta-sm--letter-spacing: 0.04em;
+    --text-jakarta-sm--font-weight: 500;
 
     --radius-sm: 4px;
     --radius-md: 8px;
@@ -142,10 +144,11 @@
 }
 
 :root {
-    --font-display: 'Archivo', system-ui, -apple-system, sans-serif;
-    --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+    --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-jakarta: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --text-display: clamp(2.25rem, 1.5rem + 2.4vw, 3.5rem);
+    --text-display: clamp(2.35rem, 1.45rem + 2.75vw, 3.875rem);
     --text-h1: clamp(2.1rem, 1.4rem + 2vw, 3.25rem);
 
     /* Motion System Tokens (Slow In/Slow Out, Editorial, Snappy, Squash Recovery) */
@@ -167,67 +170,75 @@
     vertical-align: middle;
 }
 
-/* Warm editorial hero backdrop */
+.writing-vertical-rl {
+    writing-mode: vertical-rl;
+}
+
+/* Warm Cream & Radial Peach Editorial Hero Backdrop (Ohio Demo27 Match) */
 .hero-canvas {
-    background-color: #FFF8F1;
-    background-image: linear-gradient(115deg, #FFF8F1 0%, #FFF8F1 48%, #F4E8D5 145%);
+    background-color: #FFFFFF;
+    background-image:
+        radial-gradient(62% 88% at 92% 48%, rgba(244, 188, 120, 0.46) 0%, rgba(249, 212, 162, 0.28) 44%, rgba(255, 250, 243, 0) 82%),
+        radial-gradient(50% 60% at 58% 12%, rgba(252, 232, 204, 0.45) 0%, rgba(255, 255, 255, 0) 75%);
 }
 
 .hero-headline {
     font-family: var(--font-display);
     font-size: var(--text-display);
-    font-weight: 800;
-    line-height: 1.06;
-    letter-spacing: -0.025em;
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
 }
 
 .hero-stat-value {
     font-family: var(--font-display);
-    font-size: clamp(1.65rem, 1.2rem + 1.25vw, 2.25rem);
-    font-weight: 800;
+    font-size: clamp(2.15rem, 3.15vw + 0.25rem, 3.188rem);
+    font-weight: 600;
     line-height: 1;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
 }
 
 .about-hero-h1,
 .services-main-h1 {
     font-family: var(--font-display);
     font-size: var(--text-h1);
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1.05;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.04em;
 }
 
-/* Compact sticky header */
+/* Fixed Transparent -> Frosted Sticky Header (100px -> 88px) */
 #site-header {
     background-color: transparent;
     border-bottom: 1px solid transparent;
-    transition: background-color 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+    transition: height 220ms var(--ease-editorial), background-color 220ms var(--ease-editorial), border-color 220ms var(--ease-editorial), backdrop-filter 220ms var(--ease-editorial);
 }
 
 #site-header.header-solid,
 #site-header.header-scrolled {
-    background-color: #FFFFFF;
-    border-bottom-color: #E4E4E7;
-}
-
-#site-header.header-scrolled {
-    box-shadow: 0 2px 14px -2px rgba(32, 32, 32, 0.06);
+    height: 88px;
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: saturate(180%) blur(5px);
+    -webkit-backdrop-filter: saturate(180%) blur(5px);
+    border-bottom-color: rgba(136, 136, 137, 0.14);
 }
 
 #nav-pill {
-    background-color: rgba(244, 232, 213, 0.78);
-    border: 1px solid rgba(218, 200, 174, 0.6);
-    transition: background-color 240ms ease, border-color 240ms ease;
+    background-color: rgba(154, 146, 119, 0.08);
+    border: none;
+    transition: background-color 220ms ease;
 }
 
-#site-header.header-solid #nav-pill,
-#site-header.header-scrolled #nav-pill {
-    background-color: #F4F2EE;
-    border-color: #E6E3DC;
+#mobile-menu-btn.is-open .menu-line-top {
+    transform: translateY(3px) rotate(45deg);
+}
+
+#mobile-menu-btn.is-open .menu-line-bottom {
+    transform: translateY(-3px) rotate(-45deg);
 }
 
 /* 1. Squash & Stretch + 7. Snappy Timing on Tactile Interactive Controls */
+a[class*="bg-[#E5652F]"],
 a[class*="bg-[#A83300]"],
 a[class*="bg-[#ec7a2d]"],
 button[type="submit"],
@@ -240,6 +251,7 @@ button[type="submit"],
     transform-origin: center bottom;
 }
 
+a[class*="bg-[#E5652F]"]:active,
 a[class*="bg-[#A83300]"]:active,
 a[class*="bg-[#ec7a2d]"]:active,
 button[type="submit"]:active,
@@ -574,7 +586,7 @@ html.js-motion [data-reveal].is-revealed {
     top: 0;
     bottom: 0;
     width: 3px;
-    background-color: #ec7a2d;
+    background-color: #E5652F;
     transform: scaleY(0);
     transform-origin: top center;
     transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -632,7 +644,7 @@ html.js-motion [data-reveal].is-revealed {
     .journal-row:hover .journal-title,
     .journal-row:focus-visible .journal-title,
     .journal-row.is-active .journal-title {
-        color: #A83300;
+        color: #E5652F;
         transform: translateX(6px);
     }
 
@@ -769,34 +781,54 @@ html.js-motion [data-reveal].is-revealed {
     transition: opacity 260ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Insights Page Swiss Hero & Rows */
+/* Insights Page Interactive Hero & Rows */
 .pillar-word {
     font-family: var(--font-display);
-    font-weight: 900;
-    font-size: clamp(3.6rem, 2.2rem + 5.6vw, 7.6rem);
-    line-height: 0.88;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    font-size: clamp(3.4rem, 2.2rem + 4.8vw, 6.4rem);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
     color: transparent;
-    -webkit-text-stroke: 2px #D71935;
+    -webkit-text-stroke: 1.75px rgba(255, 255, 255, 0.55);
     paint-order: stroke fill;
-    transition: color 180ms ease-out, -webkit-text-stroke-color 180ms ease-out;
+    transition: color 200ms var(--ease-editorial), -webkit-text-stroke-color 200ms var(--ease-editorial), transform 200ms var(--ease-editorial);
 }
 
 .pillar-word:hover,
 .pillar-word:focus-visible,
 .pillar-word.is-active {
     color: #FFFFFF;
-    -webkit-text-stroke: 2px transparent;
+    -webkit-text-stroke: 1.75px transparent;
+    transform: translateX(6px);
 }
 
 .pillar-speech-card {
-    border-radius: 30px;
+    border-radius: 20px;
 }
 
 @media (min-width: 1024px) {
     .pillar-speech-card {
-        border-radius: 0 38px 38px 38px;
+        border-radius: 0 24px 24px 24px;
     }
+}
+
+/* Selected Work 50/50 Split Stroke-to-Solid Tabs */
+.work-raid-tab {
+    color: transparent;
+    -webkit-text-stroke: 1.35px rgba(255, 255, 255, 0.42);
+    paint-order: stroke fill;
+}
+
+.work-raid-tab:hover,
+.work-raid-tab:focus-visible,
+.work-raid-tab.is-active {
+    color: #FFFFFF;
+    -webkit-text-stroke: 1.35px transparent;
+    transform: translateX(6px);
+}
+
+.work-raid-tab.is-active {
+    color: #E5652F;
 }
 
 #pillar-pointer {
@@ -870,7 +902,8 @@ html:not(.js-insights) #category-strategy:target ~ section .insight-pill[data-bl
         transition: none !important;
     }
 
-    a[class*="bg-[#A83300]"]:active,
+    a[class*="bg-[#E5652F]"]:active,
+a[class*="bg-[#A83300]"]:active,
     a[class*="bg-[#ec7a2d]"]:active,
     button[type="submit"]:active,
     #gallery-prev:active,

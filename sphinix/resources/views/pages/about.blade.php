@@ -109,7 +109,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 @foreach ($pillars as $i => $pillar)
                     <div data-reveal style="--stagger: {{ $i }};" class="p-8 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-4 hover:border-light-primary transition-colors duration-state-change">
-                        <span class="font-mono text-[12px] font-semibold tracking-[0.08em] uppercase text-[#A83300]">{{ $pillar['num'] }}</span>
+                        <span class="font-jakarta text-[12px] font-semibold tracking-[0.08em] uppercase text-[#A83300]">{{ $pillar['num'] }}</span>
                         <h3 class="font-title text-title-lg text-light-on-surface">{{ $pillar['title'] }}</h3>
                         <p class="font-body text-body-md text-light-on-surface-variant">{{ $pillar['desc'] }}</p>
                     </div>
@@ -134,14 +134,14 @@
                 <div class="p-8 rounded-xl bg-light-surface border border-light-outline-variant flex flex-col justify-between gap-6">
                     <div class="flex flex-col gap-4">
                         <div class="flex items-center justify-between">
-                            <span class="font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#A83300]">Head Office</span>
-                            <span class="font-mono text-[12px] text-light-outline">HQ &amp; Operations</span>
+                            <span class="font-jakarta text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#A83300]">Head Office</span>
+                            <span class="font-jakarta text-[12px] text-light-outline">HQ &amp; Operations</span>
                         </div>
                         <h3 class="font-headline text-headline-md text-light-on-surface">Parimal Chowk Office</h3>
                         <p class="font-body text-body-md text-light-on-surface-variant">
                             {{ $settings['head_office_address'] ?? 'B-3, Shantiniketan Complex, Parimal Chowk, Waghawadi Road, Bhavnagar - 364001, Gujarat, India.' }}
                         </p>
-                        <div class="flex flex-col gap-2 pt-2 border-t border-light-outline-variant font-mono text-[14px] font-medium text-light-on-surface tabular-nums">
+                        <div class="flex flex-col gap-2 pt-2 border-t border-light-outline-variant font-jakarta text-[14px] font-medium text-light-on-surface tabular-nums">
                             <span>{{ $settings['primary_phone'] ?? '+91 7048239155' }}</span>
                             <span>{{ $settings['primary_email'] ?? 'info@sphinixmarketing.com' }}</span>
                         </div>
@@ -154,14 +154,14 @@
                 <div class="p-8 rounded-xl bg-light-surface border border-light-outline-variant flex flex-col justify-between gap-6">
                     <div class="flex flex-col gap-4">
                         <div class="flex items-center justify-between">
-                            <span class="font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#A83300]">Creative Studio</span>
-                            <span class="font-mono text-[12px] text-light-outline">Production &amp; Media</span>
+                            <span class="font-jakarta text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#A83300]">Creative Studio</span>
+                            <span class="font-jakarta text-[12px] text-light-outline">Production &amp; Media</span>
                         </div>
                         <h3 class="font-headline text-headline-md text-light-on-surface">Mokhdaji Circle Studio</h3>
                         <p class="font-body text-body-md text-light-on-surface-variant">
                             {{ $settings['studio_address'] ?? 'Swastik Complex, Mokhdaji Circle, Bhavnagar, Gujarat, India.' }}
                         </p>
-                        <div class="flex flex-col gap-2 pt-2 border-t border-light-outline-variant font-mono text-[14px] font-medium text-light-on-surface tabular-nums">
+                        <div class="flex flex-col gap-2 pt-2 border-t border-light-outline-variant font-jakarta text-[14px] font-medium text-light-on-surface tabular-nums">
                             <span>{{ $settings['studio_phone'] ?? '+91 9081711900' }}</span>
                             <span class="font-normal text-[#52525B]">{{ $settings['studio_hours'] ?? 'Mon - Sat · 10:00 AM - 7:00 PM IST' }}</span>
                         </div>

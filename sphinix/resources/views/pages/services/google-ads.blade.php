@@ -46,7 +46,7 @@
         <div class="max-w-7xl mx-auto flex flex-col gap-12">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <div class="flex flex-col gap-2 max-w-2xl">
-                    <span class="font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#A83300]">Campaign Architecture</span>
+                    <span class="font-jakarta text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#A83300]">Campaign Architecture</span>
                     <h2 data-reveal class="font-display font-bold text-[30px] sm:text-[36px] leading-[1.12] tracking-[-0.025em] text-[#18181B]">
                         Eight Google Ads formats we manage.
                     </h2>
@@ -79,10 +79,10 @@
                 </p>
 
                 <div class="pt-2 border-t border-[#D4D0C8] flex flex-col gap-3">
-                    <span class="font-mono text-[11.5px] uppercase tracking-[0.08em] text-[#52525B]">Technologies That We Use</span>
+                    <span class="font-jakarta text-[11.5px] uppercase tracking-[0.08em] text-[#52525B]">Technologies That We Use</span>
                     <div class="flex flex-wrap gap-2">
                         @foreach ($tools as $tool)
-                            <span class="px-3 py-1.5 bg-white border border-[#D4D0C8] font-mono text-[12px] text-[#18181B]">{{ $tool }}</span>
+                            <span class="px-3 py-1.5 bg-white border border-[#D4D0C8] font-jakarta text-[12px] text-[#18181B]">{{ $tool }}</span>
                         @endforeach
                     </div>
                 </div>
