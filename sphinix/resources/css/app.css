@@ -784,22 +784,19 @@ html.js-motion [data-reveal].is-revealed {
 /* Insights Page Interactive Hero & Rows */
 .pillar-word {
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: 700;
     font-size: clamp(3.4rem, 2.2rem + 4.8vw, 6.4rem);
     line-height: 0.92;
     letter-spacing: -0.03em;
-    /* Clean outlined text — color transparent + stroke avoids variable-font glyph-box artifacts */
-    color: transparent;
-    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.52);
-    paint-order: stroke fill;
-    transition: color 200ms var(--ease-editorial), -webkit-text-stroke-color 200ms var(--ease-editorial), transform 200ms var(--ease-editorial);
+    color: #FFFFFF;
+    opacity: 0.32;
+    transition: opacity 200ms var(--ease-editorial), transform 200ms var(--ease-editorial);
 }
 
 .pillar-word:hover,
 .pillar-word:focus-visible,
 .pillar-word.is-active {
-    color: #FFFFFF;
-    -webkit-text-stroke-color: transparent;
+    opacity: 1;
     transform: translateX(6px);
 }
 
