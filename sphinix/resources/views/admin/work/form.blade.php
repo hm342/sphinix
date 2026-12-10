@@ -12,9 +12,9 @@
 <x-admin.layouts.app :title="($isEdit ? 'Edit Case Study' : 'New Case Study') . ' — Sphinix CMS'" :heading="$isEdit ? 'Edit Case Study: ' . $project->name : 'Add Case Study'">
     <x-slot:actions>
         @if ($isEdit && $project->is_published)
-            <a href="{{ route('work.show', $project->slug) }}" target="_blank" rel="noopener" class="px-4 py-2 rounded-[6px] border border-[#D4D0C8] bg-white text-[13.5px] font-semibold">View Live ↗</a>
+            <a href="{{ route('work.show', $project->slug) }}" target="_blank" rel="noopener" class="admin-btn-secondary">View Live ↗</a>
         @endif
-        <a href="{{ route('admin.work.index') }}" class="px-4 py-2 rounded-[6px] border border-[#D4D0C8] bg-white text-[13.5px] font-semibold">← Back to Work</a>
+        <a href="{{ route('admin.work.index') }}" class="admin-btn-secondary">← Back to Work</a>
     </x-slot:actions>
 
     <form action="{{ $isEdit ? route('admin.work.update', $project) : route('admin.work.store') }}"
@@ -24,7 +24,7 @@
         @if ($isEdit) @method('PUT') @endif
 
         <!-- Step 1: Basic Project Details -->
-        <section class="bg-white border border-[#E4E4E7] rounded-lg p-6 md:p-7 flex flex-col gap-5">
+        <section class="admin-card p-6 md:p-7 flex flex-col gap-5">
             <div class="border-b border-[#E4E4E7] pb-3">
                 <h2 class="font-display font-bold text-[17px] text-[#18181B]">1. Project Details</h2>
                 <p class="text-[13px] text-[#52525B] mt-0.5">Basic information shown on the Work card and case study page.</p>
@@ -34,14 +34,14 @@
                 <div class="flex flex-col gap-1.5">
                     <label for="name" class="font-semibold text-[13px] text-[#18181B]">Client / Project Name *</label>
                     <input id="name" name="name" type="text" value="{{ old('name', $project->name) }}" required placeholder="e.g. Veer Jewellers"
-                           class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] text-[14px]">
+                           class="admin-input">
                     <span class="text-[12px] text-[#71717A]">Displayed as the main project title everywhere on the site.</span>
                 </div>
 
                 <div class="flex flex-col gap-1.5">
                     <label for="industry" class="font-semibold text-[13px] text-[#18181B]">Client Industry *</label>
                     <input id="industry" name="industry" type="text" value="{{ old('industry', $project->industry) }}" required placeholder="e.g. Jewelry & Retail"
-                           class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] text-[14px]">
+                           class="admin-input">
                     <span class="text-[12px] text-[#71717A]">Short sector label shown above the project title.</span>
                 </div>
             </div>
@@ -50,14 +50,14 @@
                 <div class="flex flex-col gap-1.5">
                     <label for="services_delivered" class="font-semibold text-[13px] text-[#18181B]">Work We Did (Tagline)</label>
                     <input id="services_delivered" name="services_delivered" type="text" value="{{ old('services_delivered', $project->services_delivered) }}" placeholder="e.g. Social Media Reels, Meta Ads & Branding"
-                           class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] text-[14px]">
+                           class="admin-input">
                     <span class="text-[12px] text-[#71717A]">Short comma-separated summary shown on preview cards.</span>
                 </div>
 
                 <div class="flex flex-col gap-1.5">
                     <label for="slug" class="font-semibold text-[13px] text-[#18181B]">Page Link Name (Optional)</label>
                     <input id="slug" name="slug" type="text" value="{{ old('slug', $project->slug) }}" placeholder="Leave blank to generate automatically"
-                           class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-jakarta text-[13.5px]">
+                           class="admin-input font-jakarta text-[13.5px]">
                     <span class="text-[12px] text-[#71717A]">Creates the page link like <code>/work/veer-jewellers</code>. Leave empty if unsure.</span>
                 </div>
             </div>
@@ -65,19 +65,19 @@
             <div class="flex flex-col gap-1.5">
                 <label for="description" class="font-semibold text-[13px] text-[#18181B]">Short Preview Description *</label>
                 <input id="description" name="description" type="text" value="{{ old('description', $project->description) }}" required placeholder="e.g. Festive campaign reels, jewelry photography, and social growth for Veer Jewellers."
-                       class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] text-[14px]">
+                       class="admin-input">
                 <span class="text-[12px] text-[#71717A]">1–2 short sentences used for preview cards and Google search snippets.</span>
             </div>
 
             <div class="flex flex-col gap-1.5">
                 <label for="summary" class="font-semibold text-[13px] text-[#18181B]">Full Project Story *</label>
-                <textarea id="summary" name="summary" rows="4" required placeholder="Describe what the client needed, what Sphinix Marketing built, and the results achieved." class="p-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] text-[14px]">{{ old('summary', $project->summary) }}</textarea>
+                <textarea id="summary" name="summary" rows="4" required placeholder="Describe what the client needed, what Sphinix Marketing built, and the results achieved." class="admin-textarea">{{ old('summary', $project->summary) }}</textarea>
                 <span class="text-[12px] text-[#71717A]">Shown inside the main overview paragraph on the case study page.</span>
             </div>
         </section>
 
         <!-- Step 2: Where This Project Appears -->
-        <section class="bg-white border border-[#E4E4E7] rounded-lg p-6 md:p-7 flex flex-col gap-5">
+        <section class="admin-card p-6 md:p-7 flex flex-col gap-5">
             <div class="border-b border-[#E4E4E7] pb-3">
                 <h2 class="font-display font-bold text-[17px] text-[#18181B]">2. Where Should This Project Appear?</h2>
                 <p class="text-[13px] text-[#52525B] mt-0.5">Choose which Service Pages and Work Page filters display this project.</p>
@@ -113,7 +113,7 @@
                 <div class="flex flex-col gap-1.5">
                     <label for="sort_order" class="font-semibold text-[13px] text-[#18181B]">Display Order</label>
                     <input id="sort_order" name="sort_order" type="number" min="0" value="{{ old('sort_order', $project->sort_order) }}" required
-                           class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] text-[14px]">
+                           class="admin-input">
                     <span class="text-[12px] text-[#71717A]">Smaller numbers appear first (e.g. 1, 2, 3).</span>
                 </div>
                 <label class="flex items-start gap-2.5 text-[13.5px] pt-1 sm:pt-7 cursor-pointer">
@@ -134,7 +134,7 @@
         </section>
 
         <!-- Step 3: Images & Gallery Posters -->
-        <section class="bg-white border border-[#E4E4E7] rounded-lg p-6 md:p-7 flex flex-col gap-5">
+        <section class="admin-card p-6 md:p-7 flex flex-col gap-5">
             <div class="border-b border-[#E4E4E7] pb-3">
                 <h2 class="font-display font-bold text-[17px] text-[#18181B]">3. Images &amp; Posters</h2>
                 <p class="text-[13px] text-[#52525B] mt-0.5">Upload the main project poster, optional client logo, and campaign gallery slides.</p>
@@ -171,7 +171,7 @@
         </section>
 
         <!-- Step 4: Optional Campaign Video -->
-        <section class="bg-white border border-[#E4E4E7] rounded-lg p-6 md:p-7 flex flex-col gap-5">
+        <section class="admin-card p-6 md:p-7 flex flex-col gap-5">
             <div class="border-b border-[#E4E4E7] pb-3">
                 <h2 class="font-display font-bold text-[17px] text-[#18181B]">4. Project Video (Optional)</h2>
                 <p class="text-[13px] text-[#52525B] mt-0.5">Skip this section if the project only uses poster images.</p>
@@ -181,7 +181,7 @@
                 <div class="flex flex-col gap-1.5">
                     <label for="video_url" class="font-semibold text-[13px] text-[#18181B]">Video Link (YouTube / Vimeo / MP4)</label>
                     <input id="video_url" name="video_url" type="text" value="{{ old('video_url', $project->video_url) }}" placeholder="https://www.youtube.com/watch?v=..."
-                           class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] text-[14px]">
+                           class="admin-input">
                     <span class="text-[12px] text-[#71717A]">Paste a link if the campaign reel is hosted on YouTube or Vimeo.</span>
                     @if ($project->video_url)
                         <label class="inline-flex items-center gap-1.5 text-[12px] text-[#BA1A1A] pt-1 cursor-pointer">
@@ -207,10 +207,10 @@
         </section>
 
         <div class="flex items-center gap-3">
-            <button type="submit" class="px-6 py-3 rounded-[6px] bg-[#A83300] hover:bg-[#18181B] text-white font-semibold text-[14.5px] transition-colors">
+            <button type="submit" class="admin-btn-primary h-10 px-6 text-[14px]">
                 {{ $isEdit ? 'Save Project Changes' : 'Create Project' }}
             </button>
-            <a href="{{ route('admin.work.index') }}" class="px-5 py-3 rounded-[6px] border border-[#D4D0C8] bg-white hover:border-[#18181B] text-[14px] font-medium text-[#18181B] transition-colors">
+            <a href="{{ route('admin.work.index') }}" class="admin-btn-secondary h-10 px-5">
                 Cancel
             </a>
         </div>
