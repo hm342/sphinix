@@ -60,7 +60,7 @@
                         </td>
                         <td class="py-3.5 px-4 text-right whitespace-nowrap">
                             <a href="{{ route('admin.work.edit', $cs) }}" class="text-[13px] font-semibold text-[#A83300] hover:underline mr-3">Edit</a>
-                            <form action="{{ route('admin.work.destroy', $cs) }}" method="POST" class="inline" onsubmit="return confirm('Delete this project and all its slides?');">
+                            <form action="{{ route('admin.work.destroy', $cs) }}" method="POST" class="inline" data-confirm="Delete this project and all its slides?">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="text-[13px] font-medium text-[#dc2626] hover:underline">Delete</button>

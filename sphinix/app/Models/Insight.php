@@ -2,12 +2,18 @@
 
 namespace App\Models;
 
+use App\Http\Controllers\SitemapController;
 use App\Support\Media;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Insight extends Model
 {
+    protected static function booted(): void
+    {
+        static::saved(static fn () => SitemapController::forgetCache());
+        static::deleted(static fn () => SitemapController::forgetCache());
+    }
     public const CATEGORIES = [
         'ads' => 'Paid Ads',
         'seo' => 'SEO & Organic',

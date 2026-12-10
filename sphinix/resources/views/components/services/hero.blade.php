@@ -56,6 +56,7 @@
                  class="w-full max-w-[440px] h-auto object-contain"
                  style="mix-blend-mode: multiply; filter: brightness(1.03) contrast(1.03);"
                  loading="eager"
+                 fetchpriority="high"
                  decoding="async">
         </div>
     </div>

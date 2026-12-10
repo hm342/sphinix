@@ -26,6 +26,16 @@
 <x-layouts.app
     title="Branding & Design — Sphinix Marketing | Identity, Packaging & Collateral"
     description="Logo design, brand identity & guidelines, packaging design, brochures, pitch decks, and social media graphics by Sphinix Marketing."
+    og-image="images/svc_04_branding.jpg"
+    og-image-alt="Branding and Graphic Design by Sphinix Marketing"
+    :structured-data="[
+        '@context' => 'https://schema.org',
+        '@type' => 'Service',
+        'name' => 'Branding & Graphic Design',
+        'provider' => ['@type' => 'Organization', 'name' => 'Sphinix Marketing'],
+        'areaServed' => ['Bhavnagar', 'Gujarat', 'India'],
+        'url' => route('services.branding'),
+    ]"
     active-nav="services">
 
     <x-services.hero

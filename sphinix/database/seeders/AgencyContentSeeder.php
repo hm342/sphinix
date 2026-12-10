@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Data\AgencyData;
+use App\Http\Controllers\SitemapController;
 use App\Models\CaseStudy;
 use App\Models\CaseStudySlide;
 use App\Models\ClientLogo;
@@ -24,6 +25,9 @@ class AgencyContentSeeder extends Seeder
         $this->seedInsights();
         $this->seedTestimonials();
         $this->seedFaqs();
+
+        Service::forgetCache();
+        SitemapController::forgetCache();
     }
 
     private function seedSettings(): void

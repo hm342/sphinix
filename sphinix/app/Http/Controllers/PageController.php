@@ -17,7 +17,7 @@ class PageController extends Controller
 {
     public function home(): View
     {
-        $services = Service::active()->get();
+        $services = Service::cachedActive();
         $caseStudies = CaseStudy::published()->take(6)->get();
 
         $marqueeRow1 = ClientLogo::active()
@@ -70,13 +70,23 @@ class PageController extends Controller
         ]);
     }
 
+    public function privacyPolicy(): View
+    {
+        return view('pages.privacy-policy', [
+            'settings' => SiteSetting::allMap(),
+        ]);
+    }
+
     public function downloadCompanyProfile(): Response
     {
         $path = ltrim((string) SiteSetting::getValue('company_profile_pdf', ''), '/');
-        abort_if($path === '', 404);
+        abort_if($path === '' || str_contains($path, '..'), 404);
 
         $filename = 'Sphinix-Marketing-Company-Profile.pdf';
-        $headers = ['Content-Type' => 'application/pdf'];
+        $headers = [
+            'Content-Type' => 'application/pdf',
+            'X-Content-Type-Options' => 'nosniff',
+        ];
 
         if (Storage::disk('public')->exists($path)) {
             return Storage::disk('public')->download($path, $filename, $headers);
@@ -92,7 +102,7 @@ class PageController extends Controller
     public function services(): View
     {
         return view('pages.services.index', [
-            'services' => Service::active()->get(),
+            'services' => Service::cachedActive(),
         ]);
     }
 

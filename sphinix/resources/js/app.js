@@ -725,7 +725,15 @@
         applyFilter(initialHash || 'all', false);
     }
 
+    function isSafeMediaUrl(url) {
+        const trimmed = (url || '').trim();
+        if (!trimmed) return false;
+        if (/^(?:javascript|vbscript|data):/i.test(trimmed)) return false;
+        return /^(?:https?:\/\/|\/(?!\/)|storage\/|images\/)/i.test(trimmed);
+    }
+
     function normalizeVideoEmbedUrl(url) {
+        if (!isSafeMediaUrl(url)) return '';
         const ytWatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/i);
         if (ytWatch && ytWatch[1]) {
             return `https://www.youtube.com/embed/${ytWatch[1]}?rel=0`;
@@ -742,12 +750,13 @@
             const rawSrc = (stage.dataset.videoSrc || '').trim();
             if (!rawSrc) return;
             const src = normalizeVideoEmbedUrl(rawSrc);
+            if (!src) return;
             const title = stage.dataset.videoTitle || 'Campaign Video';
             const poster = (stage.dataset.videoPoster || '').trim();
-            stage.innerHTML = '';
+            stage.replaceChildren();
             stage.classList.remove('p-8', 'text-center');
 
-            if (/youtube\.com|youtu\.be|vimeo\.com/i.test(src)) {
+            if (/^https:\/\/(?:www\.youtube\.com\/embed\/|player\.vimeo\.com\/video\/)/i.test(src)) {
                 const iframe = document.createElement('iframe');
                 iframe.src = src;
                 iframe.title = title;
@@ -762,7 +771,7 @@
                 video.controls = true;
                 video.playsInline = true;
                 video.preload = 'metadata';
-                if (poster) video.poster = poster;
+                if (poster && isSafeMediaUrl(poster)) video.poster = poster;
                 video.className = 'w-full h-full object-cover';
                 video.setAttribute('aria-label', title);
                 stage.appendChild(video);
@@ -835,19 +844,43 @@
             const PILLAR_CONTENT = {
                 why: {
                     top: '13%',
-                    html: '“We publish <strong>practical field notes</strong> instead of agency buzzwords—documenting what actually changes <strong>ad spend efficiency, search indexing, and conversion follow-up</strong>.”',
+                    segments: [
+                        ['“We publish ', false],
+                        ['practical field notes', true],
+                        [' instead of agency buzzwords—documenting what actually changes ', false],
+                        ['ad spend efficiency, search indexing, and conversion follow-up', true],
+                        ['.”', false],
+                    ],
                 },
                 how: {
                     top: '37%',
-                    html: '“From <strong>negative-keyword cleanups</strong> and <strong>technical SEO crawls</strong> to WhatsApp API routing in <strong>ChatBox 360 Suite</strong>, we share the exact checklists our Bhavnagar team uses.”',
+                    segments: [
+                        ['“From ', false],
+                        ['negative-keyword cleanups', true],
+                        [' and ', false],
+                        ['technical SEO crawls', true],
+                        [' to WhatsApp API routing in ', false],
+                        ['ChatBox 360 Suite', true],
+                        [', we share the exact checklists our Bhavnagar team uses.”', false],
+                    ],
                 },
                 what: {
                     top: '62%',
-                    html: '“Short breakdowns across <strong>Google Ads, Meta Ads, Local SEO, e-commerce feeds, and retention emails</strong>—written to be read in 5 minutes and applied immediately.”',
+                    segments: [
+                        ['“Short breakdowns across ', false],
+                        ['Google Ads, Meta Ads, Local SEO, e-commerce feeds, and retention emails', true],
+                        ['—written to be read in 5 minutes and applied immediately.”', false],
+                    ],
                 },
                 who: {
                     top: '85%',
-                    html: '“Built for <strong>business owners and marketing teams</strong> who want plain numbers from <strong>Google Ads, Meta campaigns, technical SEO, and WhatsApp workflows</strong> before scaling budget.”',
+                    segments: [
+                        ['“Built for ', false],
+                        ['business owners and marketing teams', true],
+                        [' who want plain numbers from ', false],
+                        ['Google Ads, Meta campaigns, technical SEO, and WhatsApp workflows', true],
+                        [' before scaling budget.”', false],
+                    ],
                 },
             };
 
@@ -863,7 +896,19 @@
                     btn.classList.toggle('is-active', active);
                     btn.setAttribute('aria-pressed', String(active));
                 });
-                if (pillarDesc) pillarDesc.innerHTML = data.html;
+                if (pillarDesc) {
+                    const frag = document.createDocumentFragment();
+                    data.segments.forEach(([text, bold]) => {
+                        if (bold) {
+                            const strong = document.createElement('strong');
+                            strong.textContent = text;
+                            frag.appendChild(strong);
+                        } else {
+                            frag.appendChild(document.createTextNode(text));
+                        }
+                    });
+                    pillarDesc.replaceChildren(frag);
+                }
                 if (pillarPointer) pillarPointer.style.top = data.top;
             }
 
@@ -1180,6 +1225,28 @@
         });
     }
 
+    function initAdminControls() {
+        const navToggle = document.getElementById('admin-nav-toggle');
+        const navDrawer = document.getElementById('admin-sidebar-drawer');
+        if (navToggle && navDrawer) {
+            navToggle.addEventListener('click', () => {
+                const isHidden = navDrawer.classList.contains('hidden');
+                navDrawer.classList.toggle('hidden', !isHidden);
+                navDrawer.classList.toggle('flex', isHidden);
+                navToggle.setAttribute('aria-expanded', String(isHidden));
+            });
+        }
+
+        document.querySelectorAll('form[data-confirm]').forEach((form) => {
+            form.addEventListener('submit', (e) => {
+                const msg = form.getAttribute('data-confirm') || 'Are you sure?';
+                if (!window.confirm(msg)) {
+                    e.preventDefault();
+                }
+            });
+        });
+    }
+
     initMotionChoreography();
     initHeroHeadlineRotator();
     initTabVisibilityAttention();
@@ -1193,4 +1260,5 @@
     initWorkFilters();
     initCaseStudyMedia();
     initInsightsBlog();
+    initAdminControls();
 })();

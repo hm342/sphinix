@@ -37,6 +37,16 @@
 <x-layouts.app
     title="Social Media Marketing — Sphinix Marketing"
     description="Consistent content calendars, viral reels, targeted social campaigns, and community growth across Instagram, Facebook, LinkedIn, YouTube, and X."
+    og-image="images/svc_01_social.jpg"
+    og-image-alt="Social Media Marketing by Sphinix Marketing"
+    :structured-data="[
+        '@context' => 'https://schema.org',
+        '@type' => 'Service',
+        'name' => 'Social Media Marketing',
+        'provider' => ['@type' => 'Organization', 'name' => 'Sphinix Marketing'],
+        'areaServed' => ['Bhavnagar', 'Gujarat', 'India'],
+        'url' => route('services.social'),
+    ]"
     active-nav="services">
 
     <!-- Warm Split Social Media Hero -->

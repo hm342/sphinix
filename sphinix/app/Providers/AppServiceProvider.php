@@ -5,9 +5,13 @@ namespace App\Providers;
 use App\Models\ContactInquiry;
 use App\Models\Service;
 use App\Models\SiteSetting;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -18,11 +22,31 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        Password::defaults(static function (): Password {
+            return Password::min(10)
+                ->letters()
+                ->mixedCase()
+                ->numbers()
+                ->symbols();
+        });
+
+        RateLimiter::for('admin-login', static function (Request $request): Limit {
+            return Limit::perMinutes(5, 25)->by($request->ip());
+        });
+
+        RateLimiter::for('contact-form', static function (Request $request): Limit {
+            return Limit::perMinute(10)->by($request->ip());
+        });
+
+        RateLimiter::for('newsletter-form', static function (Request $request): Limit {
+            return Limit::perMinute(10)->by($request->ip());
+        });
+
         View::composer(['components.site-header', 'components.site-footer', 'components.layouts.app'], static function ($view): void {
             $megaServices = collect();
             try {
                 if (Schema::hasTable('services')) {
-                    $megaServices = Service::active()->get();
+                    $megaServices = Service::cachedActive();
                 }
             } catch (\Throwable) {
                 $megaServices = collect();

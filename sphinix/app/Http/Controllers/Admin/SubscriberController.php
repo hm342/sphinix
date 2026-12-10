@@ -4,10 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\NewsletterSubscriber;
+use App\Support\InputSanitizer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\StreamedResponse;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class SubscriberController extends Controller
 {
@@ -15,10 +16,11 @@ class SubscriberController extends Controller
     {
         $search = trim((string) $request->query('q', ''));
         $status = (string) $request->query('status', 'all');
+        $escapedSearch = InputSanitizer::escapeLike($search);
 
         $subscribers = NewsletterSubscriber::query()
             ->when($status !== 'all' && array_key_exists($status, NewsletterSubscriber::STATUSES), static fn ($q) => $q->where('status', $status))
-            ->when($search !== '', static fn ($q) => $q->where('email', 'like', "%{$search}%"))
+            ->when($escapedSearch !== '', static fn ($q) => $q->where('email', 'like', "%{$escapedSearch}%"))
             ->latest()
             ->paginate(25)
             ->withQueryString();
@@ -49,10 +51,10 @@ class SubscriberController extends Controller
             foreach ($rows as $row) {
                 fputcsv($out, [
                     $row->id,
-                    $row->email,
-                    $row->status,
-                    $row->source_page ?? '',
-                    $row->subscribed_at?->toIso8601String() ?? $row->created_at?->toIso8601String() ?? '',
+                    InputSanitizer::sanitizeCsvCell($row->email),
+                    InputSanitizer::sanitizeCsvCell($row->status),
+                    InputSanitizer::sanitizeCsvCell($row->source_page ?? ''),
+                    InputSanitizer::sanitizeCsvCell($row->subscribed_at?->toIso8601String() ?? $row->created_at?->toIso8601String() ?? ''),
                 ]);
             }
             fclose($out);

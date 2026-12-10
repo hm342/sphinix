@@ -1,6 +1,23 @@
+@php
+    $contactFaqSchema = $faqs->isNotEmpty() ? [
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => $faqs->map(static fn ($faq) => [
+            '@type' => 'Question',
+            'name' => $faq->question,
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text' => $faq->answer,
+            ],
+        ])->values()->all(),
+    ] : null;
+@endphp
 <x-layouts.app
     title="Contact Us — Sphinix Marketing | Book a Consultation"
     description="Get in touch with Sphinix Marketing in Bhavnagar. Talk to our strategy team or chat directly on WhatsApp."
+    og-image="images/impact_collaboration.jpg"
+    og-image-alt="Consult with the Sphinix Marketing strategy team"
+    :structured-data="$contactFaqSchema"
     active-nav="contact">
 
     <section class="bg-[#F7F6F4] pt-32 pb-20 lg:pt-36 lg:pb-24 px-6 border-b border-[#E4E4E7]">
@@ -80,7 +97,7 @@
                         <p class="font-body text-[14.5px] leading-[1.6] text-white/75">
                             Connect with our strategy team immediately to get quick answers, check availability, or discuss urgent campaigns.
                         </p>
-                        <a href="https://wa.me/{{ $settings['whatsapp_number'] ?? '917048239155' }}?text=Hi%20Sphinix%20team,%20I%20would%20like%20to%20discuss%20a%20digital%20marketing%20project" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[6px] bg-success text-white font-semibold text-[15px] hover:bg-success/90 transition-colors">
+                        <a href="https://wa.me/{{ $settings['whatsapp_number'] ?? '917048239155' }}?text=Hi%20Sphinix%20team,%20I%20would%20like%20to%20discuss%20a%20digital%20marketing%20project" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[6px] bg-success text-white font-semibold text-[15px] hover:bg-success/90 transition-colors">
                             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
                             <span>Message {{ $settings['primary_phone'] ?? '+91 7048239155' }}</span>
                         </a>

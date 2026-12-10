@@ -7,6 +7,7 @@ use App\Models\Faq;
 use App\Models\NewsletterSubscriber;
 use App\Models\Service;
 use App\Models\SiteSetting;
+use App\Support\InputSanitizer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -47,7 +48,7 @@ class ContactController extends Controller
             'service' => trim($validated['service']),
             'message' => isset($validated['message']) ? trim($validated['message']) : null,
             'status' => 'new',
-            'source_page' => $request->headers->get('referer'),
+            'source_page' => InputSanitizer::safeReferer($request->headers->get('referer')),
             'ip_address' => $request->ip(),
             'user_agent' => substr((string) $request->userAgent(), 0, 500),
         ]);
@@ -78,7 +79,7 @@ class ContactController extends Controller
             ['email' => $email],
             [
                 'status' => 'active',
-                'source_page' => $request->headers->get('referer'),
+                'source_page' => InputSanitizer::safeReferer($request->headers->get('referer')),
                 'ip_address' => $request->ip(),
                 'subscribed_at' => now(),
             ]

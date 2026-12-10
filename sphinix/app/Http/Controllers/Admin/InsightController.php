@@ -120,7 +120,7 @@ class InsightController extends Controller
             'read_time' => ['required', 'string', 'max:60'],
             'published_at' => ['required', 'date'],
             'cta_label' => ['nullable', 'string', 'max:100'],
-            'external_url' => ['nullable', 'url', 'max:255'],
+            'external_url' => ['nullable', 'url:http,https', 'max:255'],
             'sort_order' => ['required', 'integer', 'min:0', 'max:9999'],
             'cover_image' => ['nullable', 'file', 'mimes:png,jpg,jpeg,webp', 'max:4096'],
         ]);

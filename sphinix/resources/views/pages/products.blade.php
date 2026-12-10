@@ -23,6 +23,8 @@
 <x-layouts.app
     title="Software Products — ChatBox 360 Suite, Aaj Ka Graphic, Social 360 | Sphinix Marketing"
     description="Proprietary SaaS and automation tools built by Sphinix Marketing: ChatBox 360 Suite WhatsApp Business API, Aaj Ka Graphic festival post maker, and Social 360 Suite."
+    og-image="images/svc_08_dev.jpg"
+    og-image-alt="ChatBox 360, Aaj Ka Graphic, and Social 360 software suites"
     active-nav="products">
 
     <section class="bg-[#F7F6F4] pt-32 pb-14 lg:pt-36 lg:pb-16 px-6 border-b border-[#E4E4E7]">
@@ -78,7 +80,7 @@
                     </div>
 
                     <div class="flex flex-wrap items-center gap-4">
-                        <a href="https://www.chatbox360suite.com" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-brand-charcoal transition-colors">
+                        <a href="https://www.chatbox360suite.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-brand-charcoal transition-colors">
                             <span>Experience ChatBox 360</span>
                             <span class="material-symbols-outlined text-title-sm">open_in_new</span>
                         </a>
@@ -121,7 +123,7 @@
                 </p>
 
                 <div class="flex flex-wrap items-center gap-4 pt-2">
-                    <a href="https://www.aajkagraphic.com" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-brand-charcoal text-light-on-secondary font-label text-label-lg hover:bg-light-primary transition-colors">
+                    <a href="https://www.aajkagraphic.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-brand-charcoal text-light-on-secondary font-label text-label-lg hover:bg-light-primary transition-colors">
                         <span>Visit Aaj Ka Graphic</span>
                         <span class="material-symbols-outlined text-title-sm">open_in_new</span>
                     </a>
@@ -157,7 +159,7 @@
                 </p>
 
                 <div class="pt-2">
-                    <a href="https://www.social360suite.in" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[6px] bg-[#A83300] hover:bg-white hover:text-[#18181B] text-white font-semibold text-[15px] transition-colors">
+                    <a href="https://www.social360suite.in" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[6px] bg-[#A83300] hover:bg-white hover:text-[#18181B] text-white font-semibold text-[15px] transition-colors">
                         <span>Experience Social 360 Suite</span>
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
                     </a>

@@ -1,6 +1,23 @@
+@php
+    $homeFaqSchema = $homeFaqs->isNotEmpty() ? [
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => $homeFaqs->map(static fn ($faq) => [
+            '@type' => 'Question',
+            'name' => $faq->question,
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text' => $faq->answer,
+            ],
+        ])->values()->all(),
+    ] : null;
+@endphp
 <x-layouts.app
     title="Sphinix Marketing — Results-Driven Digital Agency"
     description="Bhavnagar-based digital marketing agency and software studio (ChatBox 360, Social 360) working with 150+ businesses since 2017."
+    og-image="images/hero_agency_team.jpg"
+    og-image-alt="Sphinix Marketing strategist team in Bhavnagar"
+    :structured-data="$homeFaqSchema"
     active-nav="home"
     wrapper-class="min-h-[1024px] flex flex-col">
 
@@ -37,7 +54,7 @@
                         <span>Partner With Us</span>
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
                     </a>
-                    <a href="https://wa.me/{{ $settings['whatsapp_number'] ?? '917048239155' }}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 h-[48px] px-5 rounded-[10px] bg-[#EDEAE4]/90 hover:bg-[#24252C] text-[#24252C] hover:text-white font-display font-semibold text-[15px] transition-colors">
+                    <a href="https://wa.me/{{ $settings['whatsapp_number'] ?? '917048239155' }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 h-[48px] px-5 rounded-[10px] bg-[#EDEAE4]/90 hover:bg-[#24252C] text-[#24252C] hover:text-white font-display font-semibold text-[15px] transition-colors">
                         <span>WhatsApp Team</span>
                     </a>
                 </div>

@@ -22,6 +22,16 @@
 <x-layouts.app
     title="Email Marketing — Sphinix Marketing | Automated Flows & Retention"
     description="Promotional campaigns, automated drip sequences, abandoned cart recovery, newsletters, and transactional email setup by Sphinix Marketing."
+    og-image="images/svc_07_email.jpg"
+    og-image-alt="Email Marketing Automation by Sphinix Marketing"
+    :structured-data="[
+        '@context' => 'https://schema.org',
+        '@type' => 'Service',
+        'name' => 'Email Marketing',
+        'provider' => ['@type' => 'Organization', 'name' => 'Sphinix Marketing'],
+        'areaServed' => ['Bhavnagar', 'Gujarat', 'India'],
+        'url' => route('services.email'),
+    ]"
     active-nav="services">
 
     <x-services.hero

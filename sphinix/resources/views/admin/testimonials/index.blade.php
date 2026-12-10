@@ -32,7 +32,7 @@
                         </td>
                         <td class="py-3.5 px-4 text-right whitespace-nowrap">
                             <a href="{{ route('admin.testimonials.edit', $item) }}" class="text-[13px] font-semibold text-[#A83300] hover:underline mr-3">Edit</a>
-                            <form action="{{ route('admin.testimonials.destroy', $item) }}" method="POST" class="inline" onsubmit="return confirm('Delete this testimonial?');">
+                            <form action="{{ route('admin.testimonials.destroy', $item) }}" method="POST" class="inline" data-confirm="Delete this testimonial?">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="text-[13px] font-medium text-[#dc2626] hover:underline">Delete</button>

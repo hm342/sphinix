@@ -95,7 +95,7 @@ class ClientLogoController extends Controller
             'name' => ['required', 'string', 'max:120'],
             'subtitle' => ['nullable', 'string', 'max:120'],
             'industry' => ['nullable', 'string', 'max:120'],
-            'website_url' => ['nullable', 'url', 'max:255'],
+            'website_url' => ['nullable', 'url:http,https', 'max:255'],
             'case_study_slug' => ['nullable', 'string', 'max:120'],
             'carousel_row' => ['required', 'integer', 'in:1,2'],
             'sort_order' => ['required', 'integer', 'min:0', 'max:9999'],

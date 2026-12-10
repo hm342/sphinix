@@ -55,7 +55,7 @@
                                     {{ $sub->status === 'active' ? 'Unsubscribe' : 'Reactivate' }}
                                 </button>
                             </form>
-                            <form action="{{ route('admin.subscribers.destroy', $sub) }}" method="POST" class="inline" onsubmit="return confirm('Delete subscriber?');">
+                            <form action="{{ route('admin.subscribers.destroy', $sub) }}" method="POST" class="inline" data-confirm="Delete subscriber?">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="text-[13px] font-medium text-[#dc2626] hover:underline">Delete</button>

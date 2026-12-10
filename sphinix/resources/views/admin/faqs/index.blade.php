@@ -31,7 +31,7 @@
                         </td>
                         <td class="py-3.5 px-4 text-right whitespace-nowrap">
                             <a href="{{ route('admin.faqs.edit', $faq) }}" class="text-[13px] font-semibold text-[#A83300] hover:underline mr-3">Edit</a>
-                            <form action="{{ route('admin.faqs.destroy', $faq) }}" method="POST" class="inline" onsubmit="return confirm('Delete this FAQ?');">
+                            <form action="{{ route('admin.faqs.destroy', $faq) }}" method="POST" class="inline" data-confirm="Delete this FAQ?">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="text-[13px] font-medium text-[#dc2626] hover:underline">Delete</button>

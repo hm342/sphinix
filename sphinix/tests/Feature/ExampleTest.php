@@ -35,6 +35,7 @@ class ExampleTest extends TestCase
             '/work' => 'Selected',
             '/insights' => 'Latest Insights',
             '/contact' => 'Request a Consultation',
+            '/privacy-policy' => 'What personal data we collect and why we collect it',
         ];
 
         foreach ($pages as $uri => $expectedText) {

@@ -14,12 +14,14 @@
 <x-layouts.app
     title="About Us — Sphinix Marketing | Results Driven Agency"
     description="Founded in 2017 in Bhavnagar, Gujarat. 9+ years of proven excellence, 150+ clients worldwide, 700+ projects delivered across 15+ industries."
+    og-image="images/subpage_hero_agency.jpg"
+    og-image-alt="Sphinix Marketing team in Bhavnagar"
     active-nav="about">
 
     <!-- Unified Full-Section Illustrated About Hero -->
     <section class="relative bg-[#F7F6F4] border-b border-[#E4E4E7] overflow-hidden">
         <div class="relative min-h-[500px] lg:min-h-[580px] flex items-center">
-            <img src="{{ asset('images/subpage_hero_agency.jpg') }}" alt="Sphinix Marketing team in Bhavnagar" class="absolute inset-0 w-full h-full object-cover object-right lg:object-[75%_center]" loading="eager" decoding="async">
+            <img src="{{ asset('images/subpage_hero_agency.jpg') }}" alt="Sphinix Marketing team in Bhavnagar" class="absolute inset-0 w-full h-full object-cover object-right lg:object-[75%_center]" loading="eager" fetchpriority="high" decoding="async">
             <div class="absolute inset-0 bg-[#F7F6F4]/85 lg:hidden" aria-hidden="true"></div>
             <div class="hidden lg:block absolute inset-0" style="background: linear-gradient(90deg, #F7F6F4 0%, #F7F6F4 36%, rgba(247,246,244,0.92) 48%, rgba(247,246,244,0.52) 64%, rgba(247,246,244,0.08) 84%, rgba(247,246,244,0) 100%);" aria-hidden="true"></div>
 

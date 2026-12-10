@@ -1,6 +1,8 @@
 <x-layouts.app
     title="Services — Sphinix Marketing | Results Driven Digital Agency"
     description="Eight digital marketing and web services from Sphinix Marketing: social media, SEO, Google Ads, branding, video, e-commerce, email, and custom builds."
+    og-image="images/svc_01_social.jpg"
+    og-image-alt="Sphinix Marketing digital marketing and web services"
     active-nav="services"
     main-class="flex-1 bg-[#F7F6F4]">
 
@@ -76,7 +78,7 @@
                             <span>Partner With Us</span>
                             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
                         </a>
-                        <a href="https://wa.me/917048239155?text=Hi%20Sphinix%20team,%20I%20would%20like%20to%20discuss%20your%20services" target="_blank" rel="noopener" class="inline-flex items-center gap-1 font-body font-semibold text-[14px] text-[#A83300] hover:text-[#18181B] whitespace-nowrap transition-colors">
+                        <a href="https://wa.me/917048239155?text=Hi%20Sphinix%20team,%20I%20would%20like%20to%20discuss%20your%20services" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-body font-semibold text-[14px] text-[#A83300] hover:text-[#18181B] whitespace-nowrap transition-colors">
                             <span>Chat on WhatsApp</span>
                             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_outward</span>
                         </a>
