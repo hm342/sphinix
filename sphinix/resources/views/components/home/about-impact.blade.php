@@ -68,9 +68,21 @@
                     @endforeach
                 </div>
 
-                <a href="{{ route('about') }}" class="mt-2 inline-flex items-center justify-center h-[48px] px-6 rounded-[10px] bg-[#E5652F] hover:bg-[#24252C] text-white font-display font-semibold text-[15px] tracking-[-0.015em] transition-colors duration-200">
-                    Explore Our Agency
-                </a>
+                <div class="mt-2 flex flex-wrap items-center gap-3.5">
+                    <a href="{{ route('about') }}" class="inline-flex items-center justify-center h-[48px] px-6 rounded-[10px] bg-[#E5652F] hover:bg-[#24252C] text-white font-display font-semibold text-[15px] tracking-[-0.015em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5652F]">
+                        Explore Our Agency
+                    </a>
+                    @if (! empty($settings['company_profile_pdf']))
+                        <a href="{{ route('company-profile.download') }}"
+                           class="inline-flex items-center justify-center gap-2 h-[48px] px-5 rounded-[10px] border border-[#24252C]/20 bg-white hover:border-[#E5652F] text-[#24252C] hover:text-[#A83300] font-display font-semibold text-[15px] tracking-[-0.015em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5652F]">
+                            <svg class="w-[17px] h-[17px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/>
+                                <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                            </svg>
+                            <span>Download Company Profile</span>
+                        </a>
+                    @endif
+                </div>
             </div>
         </div>
     </div>

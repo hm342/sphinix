@@ -32,7 +32,17 @@
                     <p class="text-[17px] sm:text-[18px] leading-[1.6] text-[#3F3F46] max-w-[46ch]">
                         We started in Bhavnagar in 2017 to give small businesses affordable marketing and websites. Nine years on, we work with {{ $settings['clients_count_label'] ?? '150+' }} businesses worldwide.
                     </p>
-                    <div class="pt-2">
+                    <div class="pt-2 flex flex-wrap items-center gap-5">
+                        @if (! empty($settings['company_profile_pdf']))
+                            <a href="{{ route('company-profile.download') }}"
+                               class="inline-flex items-center justify-center gap-2 h-[48px] px-5 rounded-[10px] bg-[#E5652F] hover:bg-[#24252C] text-white font-display font-semibold text-[15px] tracking-[-0.015em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5652F]">
+                                <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/>
+                                    <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                                </svg>
+                                <span>Download Company Profile</span>
+                            </a>
+                        @endif
                         <a href="#our-story" class="group inline-flex items-center gap-2 pb-1 border-b border-[#18181B] hover:border-[#A83300] text-[#18181B] hover:text-[#A83300] font-semibold text-[16px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85C27]">
                             <span>Explore our story</span>
                             <span class="material-symbols-outlined text-[18px] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">arrow_outward</span>
