@@ -23,7 +23,7 @@
     </x-slot:actions>
 
     <!-- 4-Card KPI Strip (Numbers Only, Tabular Figures, One Highlighted Lead Metric) -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <a href="{{ route('admin.inquiries.index') }}" class="p-5 bg-white border border-black/[0.08] border-t-2 border-t-[#A83300] rounded-[12px] hover:border-black/[0.18] transition-colors flex flex-col justify-between gap-3">
             <span class="text-[13px] font-medium text-[#525252]">New inquiries</span>
             <span class="font-display font-medium text-[30px] leading-none text-[#171717] tabular-nums">{{ $stats['inquiries_new'] }}</span>
