@@ -7,8 +7,8 @@ use App\Models\NewsletterSubscriber;
 use App\Support\InputSanitizer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\StreamedResponse;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class SubscriberController extends Controller
 {

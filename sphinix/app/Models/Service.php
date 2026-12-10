@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Cache;
 
 class Service extends Model
 {
-    public const CACHE_KEY = 'sphinix.active_services';
+    public const CACHE_KEY = 'sphinix.active_services.v2';
 
     protected static function booted(): void
     {
@@ -28,10 +28,17 @@ class Service extends Model
      */
     public static function cachedActive(): Collection
     {
-        return Cache::remember(self::CACHE_KEY, now()->addHours(12), static function (): Collection {
-            return self::active()->get();
+        /** @var array<int, array<string, mixed>> $rows */
+        $rows = Cache::remember(self::CACHE_KEY, now()->addHours(12), static function (): array {
+            return self::active()
+                ->get()
+                ->map(static fn (self $service): array => $service->getAttributes())
+                ->all();
         });
+
+        return self::hydrate($rows);
     }
+
     protected $fillable = [
         'slug',
         'num',
