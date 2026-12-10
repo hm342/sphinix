@@ -6,6 +6,7 @@ use App\Models\ClientLogo;
 use App\Models\ContactInquiry;
 use App\Models\Insight;
 use App\Models\NewsletterSubscriber;
+use App\Models\SiteSetting;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -178,5 +179,65 @@ class BackendCmsTest extends TestCase
             ->assertRedirect();
 
         $this->get('/')->assertSee('175+');
+    }
+
+    public function test_admin_can_upload_preserve_and_remove_company_profile_pdf(): void
+    {
+        Storage::fake('public');
+
+        $this->get('/')->assertDontSee('Download Company Profile');
+        $this->get('/about')->assertDontSee('Download Company Profile');
+        $this->get('/company-profile/download')->assertStatus(404);
+
+        $basePayload = [
+            'years_label' => '9+',
+            'clients_count_label' => '150+',
+            'projects_count_label' => '700+',
+            'industries_count_label' => '15+',
+            'primary_email' => 'info@sphinixmarketing.com',
+            'primary_phone' => '+91 7048239155',
+            'studio_phone' => '+91 9081711900',
+            'whatsapp_number' => '917048239155',
+            'head_office_address' => 'Parimal Chowk, Bhavnagar',
+            'studio_address' => 'Mokhdaji Circle, Bhavnagar',
+            'studio_hours' => 'Mon - Sat · 10 AM - 7 PM',
+            'agency_reel_url' => '',
+        ];
+
+        $pdfFile = UploadedFile::fake()->create('company-profile.pdf', 120, 'application/pdf');
+
+        $this->actingAs($this->admin)
+            ->put('/admin/settings', array_merge($basePayload, ['company_profile_pdf' => $pdfFile]))
+            ->assertRedirect();
+
+        $storedPath = SiteSetting::getValue('company_profile_pdf');
+        $this->assertNotEmpty($storedPath);
+        Storage::disk('public')->assertExists($storedPath);
+
+        $this->get('/')->assertSee('Download Company Profile');
+        $this->get('/about')->assertSee('Download Company Profile');
+
+        $download = $this->get('/company-profile/download');
+        $download->assertStatus(200);
+        $this->assertStringContainsString('Sphinix-Marketing-Company-Profile.pdf', (string) $download->headers->get('content-disposition'));
+
+        // Updating unrelated setting preserves uploaded PDF
+        $this->actingAs($this->admin)
+            ->put('/admin/settings', array_merge($basePayload, ['clients_count_label' => '160+']))
+            ->assertRedirect();
+
+        $this->assertSame($storedPath, SiteSetting::getValue('company_profile_pdf'));
+        Storage::disk('public')->assertExists($storedPath);
+
+        // Removing brochure deletes file and hides public button
+        $this->actingAs($this->admin)
+            ->put('/admin/settings', array_merge($basePayload, ['remove_company_profile' => '1']))
+            ->assertRedirect();
+
+        $this->assertSame('', SiteSetting::getValue('company_profile_pdf'));
+        Storage::disk('public')->assertMissing($storedPath);
+        $this->get('/')->assertDontSee('Download Company Profile');
+        $this->get('/about')->assertDontSee('Download Company Profile');
+        $this->get('/company-profile/download')->assertStatus(404);
     }
 }
