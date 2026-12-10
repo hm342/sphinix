@@ -70,6 +70,13 @@ class PageController extends Controller
         ]);
     }
 
+    public function privacyPolicy(): View
+    {
+        return view('pages.privacy-policy', [
+            'settings' => SiteSetting::allMap(),
+        ]);
+    }
+
     public function downloadCompanyProfile(): Response
     {
         $path = ltrim((string) SiteSetting::getValue('company_profile_pdf', ''), '/');

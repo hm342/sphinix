@@ -59,6 +59,13 @@ class SeoAndSecurityTest extends TestCase
         $work->assertStatus(200);
         $work->assertSee('"@type":"CreativeWork"', false);
         $work->assertSee('"@type":"BreadcrumbList"', false);
+
+        $privacy = $this->get('/privacy-policy');
+        $privacy->assertStatus(200);
+        $privacy->assertSee('<link rel="canonical" href="'.url('/privacy-policy').'">', false);
+        $privacy->assertSee('info@sphinixmarketing.com', false);
+        $privacy->assertSee('"@type":"WebPage"', false);
+        $home->assertSee(route('privacy-policy'), false);
     }
 
     public function test_non_public_and_error_pages_emit_noindex_and_cache_control_headers(): void
@@ -101,6 +108,7 @@ class SeoAndSecurityTest extends TestCase
         $xmlContent = $sitemap->getContent();
         $this->assertStringContainsString('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', $xmlContent);
         $this->assertStringContainsString(url('/services/seo'), $xmlContent);
+        $this->assertStringContainsString(url('/privacy-policy'), $xmlContent);
         $this->assertStringContainsString(route('work.show', $publishedCaseStudy->slug), $xmlContent);
         $this->assertStringNotContainsString('draft-hidden-project', $xmlContent);
 

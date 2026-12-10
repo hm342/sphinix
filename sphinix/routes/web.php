@@ -22,6 +22,7 @@ Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/about', [PageController::class, 'about'])->name('about');
+Route::get('/privacy-policy', [PageController::class, 'privacyPolicy'])->name('privacy-policy');
 Route::get('/company-profile/download', [PageController::class, 'downloadCompanyProfile'])->name('company-profile.download');
 
 Route::prefix('services')->name('services.')->group(function (): void {

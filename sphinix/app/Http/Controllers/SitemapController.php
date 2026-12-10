@@ -35,6 +35,7 @@ class SitemapController extends Controller
                 ['loc' => route('work.index'), 'changefreq' => 'weekly', 'priority' => '0.9'],
                 ['loc' => route('insights.index'), 'changefreq' => 'weekly', 'priority' => '0.85'],
                 ['loc' => route('contact.show'), 'changefreq' => 'monthly', 'priority' => '0.8'],
+                ['loc' => route('privacy-policy'), 'changefreq' => 'yearly', 'priority' => '0.5'],
             ];
 
             foreach (CaseStudy::published()->get(['slug', 'updated_at']) as $study) {

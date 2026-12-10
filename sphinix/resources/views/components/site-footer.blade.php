@@ -10,6 +10,7 @@
         ['key' => 'work', 'label' => 'Work', 'href' => route('work.index')],
         ['key' => 'insights', 'label' => 'Insights', 'href' => route('insights.index')],
         ['key' => 'contact', 'label' => 'Contact', 'href' => route('contact.show')],
+        ['key' => 'privacy', 'label' => 'Privacy Policy', 'href' => route('privacy-policy')],
     ];
     $stripChannels = [
         ['label' => 'Social Media', 'href' => route('services.social')],
