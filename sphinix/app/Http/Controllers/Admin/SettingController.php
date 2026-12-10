@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\SiteSetting;
+use App\Support\Media;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -32,7 +33,23 @@ class SettingController extends Controller
             'studio_address' => ['required', 'string', 'max:300'],
             'studio_hours' => ['required', 'string', 'max:160'],
             'agency_reel_url' => ['nullable', 'string', 'max:500'],
+            'company_profile_pdf' => ['nullable', 'file', 'mimes:pdf', 'max:10240'],
         ]);
+
+        unset($validated['company_profile_pdf']);
+
+        $currentPdf = SiteSetting::getValue('company_profile_pdf', '');
+
+        if ($request->boolean('remove_company_profile') && $currentPdf) {
+            Media::deleteIfStored($currentPdf);
+            $validated['company_profile_pdf'] = '';
+            $currentPdf = '';
+        }
+
+        if ($request->hasFile('company_profile_pdf')) {
+            Media::deleteIfStored($currentPdf);
+            $validated['company_profile_pdf'] = $request->file('company_profile_pdf')->store('brochures', 'public');
+        }
 
         SiteSetting::setMany($validated, 'agency');
 

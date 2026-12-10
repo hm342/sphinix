@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/about', [PageController::class, 'about'])->name('about');
+Route::get('/company-profile/download', [PageController::class, 'downloadCompanyProfile'])->name('company-profile.download');
 
 Route::prefix('services')->name('services.')->group(function (): void {
     Route::get('/', [PageController::class, 'services'])->name('index');

@@ -73,6 +73,7 @@ class SiteSetting extends Model
             'studio_address' => 'Swastik Complex, Mokhdaji Circle, Bhavnagar, Gujarat, India',
             'studio_hours' => 'Mon - Sat · 10:00 AM - 7:00 PM IST',
             'agency_reel_url' => '',
+            'company_profile_pdf' => '',
         ];
     }
 }
