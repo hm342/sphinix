@@ -938,12 +938,12 @@
             faviconLink = document.createElement('link');
             faviconLink.id = 'site-favicon';
             faviconLink.rel = 'icon';
-            faviconLink.type = 'image/webp';
-            faviconLink.href = '/images/sphinix_logo.webp';
+            faviconLink.type = 'image/png';
+            faviconLink.href = '/images/sphinix-favicon.png';
             document.head.appendChild(faviconLink);
         }
-        const originalFavicon = faviconLink.getAttribute('href') || '/images/sphinix_logo.webp';
-        const originalType = faviconLink.getAttribute('type') || 'image/webp';
+        const originalFavicon = faviconLink.getAttribute('href') || '/images/sphinix-favicon.png';
+        const originalType = faviconLink.getAttribute('type') || 'image/png';
         const awayFavicon = 'data:image/svg+xml,' + encodeURIComponent(
             '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
             + '<circle cx="32" cy="32" r="28" fill="#FACC15"/>'
