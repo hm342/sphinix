@@ -225,7 +225,7 @@
                         <img src="{{ $slide->image_url }}" alt="{{ $slide->caption }}" class="w-full h-32 object-cover bg-[#F7F6F4]">
                         <div class="p-2 flex items-center justify-between gap-2 bg-white">
                             <span class="font-jakarta text-[11px] text-[#52525B] truncate">#{{ $loop->iteration }}</span>
-                            <form action="{{ route('admin.work.slides.destroy', [$project, $slide]) }}" method="POST" onsubmit="return confirm('Remove this slide?');">
+                            <form action="{{ route('admin.work.slides.destroy', [$project, $slide]) }}" method="POST" data-confirm="Remove this slide?">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="text-[12px] text-[#BA1A1A] hover:underline">Remove</button>

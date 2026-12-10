@@ -9,7 +9,7 @@ use Illuminate\Support\Str;
 final class Media
 {
     /**
-     * Resolve a stored media path or public asset path to a browser URL.
+     * Resolve a stored media path or public asset path to a safe browser URL.
      */
     public static function url(?string $path, ?string $fallback = null): ?string
     {
@@ -18,8 +18,16 @@ final class Media
             return null;
         }
 
-        if (Str::startsWith($candidate, ['http://', 'https://', '//', 'data:'])) {
-            return $candidate;
+        if (Str::startsWith(strtolower($candidate), ['http://', 'https://'])) {
+            return InputSanitizer::isSafeHttpUrl($candidate) ? $candidate : null;
+        }
+
+        if (Str::startsWith(strtolower($candidate), ['javascript:', 'vbscript:', 'data:text/html'])) {
+            return null;
+        }
+
+        if (str_contains($candidate, '..')) {
+            return null;
         }
 
         $normalized = ltrim($candidate, '/');
@@ -32,6 +40,21 @@ final class Media
     }
 
     /**
+     * Strip active scripting, dangerous elements, event handlers, and executable URI schemes from uploaded SVGs.
+     */
+    public static function sanitizeSvg(string $raw): string
+    {
+        $clean = preg_replace('/<\?(?:php|=).*?\?>/is', '', $raw) ?? $raw;
+        $dangerousTags = 'script|foreignObject|iframe|object|embed|applet|meta|link|base|handler|listener|animateMotion|set';
+        $clean = preg_replace('/<('.$dangerousTags.')\b[^>]*>.*?<\/\1\s*>/is', '', $clean) ?? $clean;
+        $clean = preg_replace('/<('.$dangerousTags.')\b[^>]*\/?>/is', '', $clean) ?? $clean;
+        $clean = preg_replace('/\son[a-z]+\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)/is', '', $clean) ?? $clean;
+        $clean = preg_replace('/(?:javascript|vbscript|data\s*:\s*text\/html|data\s*:\s*image\/svg\+xml)\s*:/is', 'blocked:', $clean) ?? $clean;
+
+        return trim($clean);
+    }
+
+    /**
      * Store an uploaded image/logo on the public disk (sanitizing SVG uploads).
      */
     public static function storeUploaded(UploadedFile $file, string $directory): string
@@ -40,9 +63,7 @@ final class Media
 
         if ($ext === 'svg') {
             $raw = file_get_contents($file->getRealPath()) ?: '';
-            $sanitized = preg_replace('/<script\b[^>]*>(.*?)<\/script>/is', '', $raw) ?? $raw;
-            $sanitized = preg_replace('/\son[a-z]+\s*=\s*(["\']).*?\1/is', '', $sanitized) ?? $sanitized;
-            $sanitized = preg_replace('/javascript\s*:/i', '', $sanitized) ?? $sanitized;
+            $sanitized = self::sanitizeSvg($raw);
 
             $relativePath = trim($directory, '/').'/'.Str::ulid().'.svg';
             Storage::disk('public')->put($relativePath, $sanitized);
@@ -54,17 +75,17 @@ final class Media
     }
 
     /**
-     * Delete a previously uploaded file from the public disk (never deletes bundled public/images assets).
+     * Delete a previously uploaded file from the public disk (never deletes bundled public/images assets or escapes root).
      */
     public static function deleteIfStored(?string $path): void
     {
-        if (! $path) {
+        if (! $path || str_contains($path, '..')) {
             return;
         }
 
         $normalized = ltrim($path, '/');
 
-        if (Str::startsWith($normalized, ['http://', 'https://', 'images/'])) {
+        if (Str::startsWith(strtolower($normalized), ['http://', 'https://', 'images/'])) {
             return;
         }
 

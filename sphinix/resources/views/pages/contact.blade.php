@@ -97,7 +97,7 @@
                         <p class="font-body text-[14.5px] leading-[1.6] text-white/75">
                             Connect with our strategy team immediately to get quick answers, check availability, or discuss urgent campaigns.
                         </p>
-                        <a href="https://wa.me/{{ $settings['whatsapp_number'] ?? '917048239155' }}?text=Hi%20Sphinix%20team,%20I%20would%20like%20to%20discuss%20a%20digital%20marketing%20project" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[6px] bg-success text-white font-semibold text-[15px] hover:bg-success/90 transition-colors">
+                        <a href="https://wa.me/{{ $settings['whatsapp_number'] ?? '917048239155' }}?text=Hi%20Sphinix%20team,%20I%20would%20like%20to%20discuss%20a%20digital%20marketing%20project" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[6px] bg-success text-white font-semibold text-[15px] hover:bg-success/90 transition-colors">
                             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
                             <span>Message {{ $settings['primary_phone'] ?? '+91 7048239155' }}</span>
                         </a>

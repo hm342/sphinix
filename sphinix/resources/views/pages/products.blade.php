@@ -80,7 +80,7 @@
                     </div>
 
                     <div class="flex flex-wrap items-center gap-4">
-                        <a href="https://www.chatbox360suite.com" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-brand-charcoal transition-colors">
+                        <a href="https://www.chatbox360suite.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-brand-charcoal transition-colors">
                             <span>Experience ChatBox 360</span>
                             <span class="material-symbols-outlined text-title-sm">open_in_new</span>
                         </a>
@@ -123,7 +123,7 @@
                 </p>
 
                 <div class="flex flex-wrap items-center gap-4 pt-2">
-                    <a href="https://www.aajkagraphic.com" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-brand-charcoal text-light-on-secondary font-label text-label-lg hover:bg-light-primary transition-colors">
+                    <a href="https://www.aajkagraphic.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-brand-charcoal text-light-on-secondary font-label text-label-lg hover:bg-light-primary transition-colors">
                         <span>Visit Aaj Ka Graphic</span>
                         <span class="material-symbols-outlined text-title-sm">open_in_new</span>
                     </a>
@@ -159,7 +159,7 @@
                 </p>
 
                 <div class="pt-2">
-                    <a href="https://www.social360suite.in" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[6px] bg-[#A83300] hover:bg-white hover:text-[#18181B] text-white font-semibold text-[15px] transition-colors">
+                    <a href="https://www.social360suite.in" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[6px] bg-[#A83300] hover:bg-white hover:text-[#18181B] text-white font-semibold text-[15px] transition-colors">
                         <span>Experience Social 360 Suite</span>
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
                     </a>

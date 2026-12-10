@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\CaseStudy;
 use App\Models\CaseStudySlide;
+use App\Support\InputSanitizer;
 use App\Support\Media;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -186,7 +187,21 @@ class CaseStudyController extends Controller
             'services_delivered' => ['nullable', 'string', 'max:255'],
             'description' => ['required', 'string', 'max:1000'],
             'summary' => ['required', 'string', 'max:3000'],
-            'video_url' => ['nullable', 'string', 'max:500'],
+            'video_url' => [
+                'nullable',
+                'string',
+                'max:500',
+                static function (string $attribute, mixed $value, \Closure $fail): void {
+                    $val = trim((string) $value);
+                    if ($val === '') {
+                        return;
+                    }
+                    $isStoredVideo = str_starts_with($val, 'work/videos/') && ! str_contains($val, '..');
+                    if (! $isStoredVideo && ! InputSanitizer::isSafeHttpUrl($val)) {
+                        $fail('The video link must be a valid http(s) URL.');
+                    }
+                },
+            ],
             'sort_order' => ['required', 'integer', 'min:0', 'max:9999'],
             'cover_image' => [$ignoreId ? 'nullable' : 'required', 'file', 'mimes:png,jpg,jpeg,webp', 'max:4096'],
             'client_logo' => ['nullable', 'file', 'mimes:png,jpg,jpeg,webp,svg', 'max:2048'],

@@ -30,11 +30,11 @@ class SettingController extends Controller
             'primary_email' => ['required', 'email', 'max:160'],
             'primary_phone' => ['required', 'string', 'max:40'],
             'studio_phone' => ['required', 'string', 'max:40'],
-            'whatsapp_number' => ['required', 'string', 'max:30'],
+            'whatsapp_number' => ['required', 'string', 'max:30', 'regex:/^\+?[0-9\s-]{6,25}$/'],
             'head_office_address' => ['required', 'string', 'max:300'],
             'studio_address' => ['required', 'string', 'max:300'],
             'studio_hours' => ['required', 'string', 'max:160'],
-            'agency_reel_url' => ['nullable', 'string', 'max:500'],
+            'agency_reel_url' => ['nullable', 'url:http,https', 'max:500'],
             'company_profile_pdf' => ['nullable', 'file', 'mimes:pdf', 'max:10240'],
         ]);
 

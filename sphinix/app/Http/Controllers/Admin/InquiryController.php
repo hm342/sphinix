@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\ContactInquiry;
+use App\Support\InputSanitizer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -15,15 +16,16 @@ class InquiryController extends Controller
     {
         $status = (string) $request->query('status', 'all');
         $search = trim((string) $request->query('q', ''));
+        $escapedSearch = InputSanitizer::escapeLike($search);
 
         $inquiries = ContactInquiry::query()
             ->when($status !== 'all' && array_key_exists($status, ContactInquiry::STATUSES), static fn ($q) => $q->where('status', $status))
-            ->when($search !== '', static function ($q) use ($search): void {
-                $q->where(static function ($inner) use ($search): void {
-                    $inner->where('name', 'like', "%{$search}%")
-                        ->orWhere('email', 'like', "%{$search}%")
-                        ->orWhere('phone', 'like', "%{$search}%")
-                        ->orWhere('service', 'like', "%{$search}%");
+            ->when($escapedSearch !== '', static function ($q) use ($escapedSearch): void {
+                $q->where(static function ($inner) use ($escapedSearch): void {
+                    $inner->where('name', 'like', "%{$escapedSearch}%")
+                        ->orWhere('email', 'like', "%{$escapedSearch}%")
+                        ->orWhere('phone', 'like', "%{$escapedSearch}%")
+                        ->orWhere('service', 'like', "%{$escapedSearch}%");
                 });
             })
             ->latest()

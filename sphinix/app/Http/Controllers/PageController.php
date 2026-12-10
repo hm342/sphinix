@@ -73,10 +73,13 @@ class PageController extends Controller
     public function downloadCompanyProfile(): Response
     {
         $path = ltrim((string) SiteSetting::getValue('company_profile_pdf', ''), '/');
-        abort_if($path === '', 404);
+        abort_if($path === '' || str_contains($path, '..'), 404);
 
         $filename = 'Sphinix-Marketing-Company-Profile.pdf';
-        $headers = ['Content-Type' => 'application/pdf'];
+        $headers = [
+            'Content-Type' => 'application/pdf',
+            'X-Content-Type-Options' => 'nosniff',
+        ];
 
         if (Storage::disk('public')->exists($path)) {
             return Storage::disk('public')->download($path, $filename, $headers);

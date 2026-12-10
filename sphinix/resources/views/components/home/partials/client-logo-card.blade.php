@@ -9,7 +9,7 @@
 
 @if ($href)
     <a href="{{ $href }}"
-       @if($isExternal) target="_blank" rel="noopener" @endif
+       @if($isExternal) target="_blank" rel="noopener noreferrer" @endif
        @if($isDuplicate) tabindex="-1" @endif
        aria-label="{{ $item->name }}"
        class="{{ $itemClasses }}">

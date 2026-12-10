@@ -171,19 +171,5 @@
             </main>
         </div>
     </div>
-
-    <script>
-        (function () {
-            const btn = document.getElementById('admin-nav-toggle');
-            const drawer = document.getElementById('admin-sidebar-drawer');
-            if (!btn || !drawer) return;
-            btn.addEventListener('click', () => {
-                const isHidden = drawer.classList.contains('hidden');
-                drawer.classList.toggle('hidden', !isHidden);
-                drawer.classList.toggle('flex', isHidden);
-                btn.setAttribute('aria-expanded', String(isHidden));
-            });
-        })();
-    </script>
 </body>
 </html>

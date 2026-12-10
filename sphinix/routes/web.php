@@ -73,21 +73,23 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
 
         Route::resource('logos', AdminClientLogoController::class)->except(['show']);
         Route::resource('work', AdminCaseStudyController::class)->except(['show']);
-        Route::delete('work/{work}/slides/{slide}', [AdminCaseStudyController::class, 'destroySlide'])->name('work.slides.destroy');
+        Route::delete('work/{work}/slides/{slide}', [AdminCaseStudyController::class, 'destroySlide'])
+            ->whereNumber('slide')
+            ->name('work.slides.destroy');
         Route::resource('insights', AdminInsightController::class)->except(['show']);
         Route::resource('services', AdminServiceController::class)->except(['show']);
         Route::resource('testimonials', AdminTestimonialController::class)->except(['show']);
         Route::resource('faqs', AdminFaqController::class)->except(['show']);
 
         Route::get('inquiries', [AdminInquiryController::class, 'index'])->name('inquiries.index');
-        Route::get('inquiries/{inquiry}', [AdminInquiryController::class, 'show'])->name('inquiries.show');
-        Route::patch('inquiries/{inquiry}', [AdminInquiryController::class, 'update'])->name('inquiries.update');
-        Route::delete('inquiries/{inquiry}', [AdminInquiryController::class, 'destroy'])->name('inquiries.destroy');
+        Route::get('inquiries/{inquiry}', [AdminInquiryController::class, 'show'])->whereNumber('inquiry')->name('inquiries.show');
+        Route::patch('inquiries/{inquiry}', [AdminInquiryController::class, 'update'])->whereNumber('inquiry')->name('inquiries.update');
+        Route::delete('inquiries/{inquiry}', [AdminInquiryController::class, 'destroy'])->whereNumber('inquiry')->name('inquiries.destroy');
 
         Route::get('subscribers', [AdminSubscriberController::class, 'index'])->name('subscribers.index');
         Route::get('subscribers/export', [AdminSubscriberController::class, 'export'])->name('subscribers.export');
-        Route::patch('subscribers/{subscriber}/toggle', [AdminSubscriberController::class, 'toggle'])->name('subscribers.toggle');
-        Route::delete('subscribers/{subscriber}', [AdminSubscriberController::class, 'destroy'])->name('subscribers.destroy');
+        Route::patch('subscribers/{subscriber}/toggle', [AdminSubscriberController::class, 'toggle'])->whereNumber('subscriber')->name('subscribers.toggle');
+        Route::delete('subscribers/{subscriber}', [AdminSubscriberController::class, 'destroy'])->whereNumber('subscriber')->name('subscribers.destroy');
 
         Route::get('settings', [AdminSettingController::class, 'edit'])->name('settings.edit');
         Route::put('settings', [AdminSettingController::class, 'update'])->name('settings.update');
