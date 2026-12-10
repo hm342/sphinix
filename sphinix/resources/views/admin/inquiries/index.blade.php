@@ -14,7 +14,7 @@
     <div class="bg-white border border-[#E4E4E7] rounded-lg overflow-x-auto">
         <table class="w-full text-left border-collapse">
             <thead>
-                <tr class="border-b border-[#E4E4E7] bg-[#FAF9F7] font-mono text-[11px] uppercase tracking-[0.06em] text-[#52525B]">
+                <tr class="border-b border-[#E4E4E7] bg-[#FAF9F7] font-jakarta text-[11px] uppercase tracking-[0.06em] text-[#52525B]">
                     <th class="py-3 px-4">Date</th>
                     <th class="py-3 px-4">Contact</th>
                     <th class="py-3 px-4">Service</th>
@@ -25,14 +25,14 @@
             <tbody class="divide-y divide-[#E4E4E7] text-[14px]">
                 @forelse ($inquiries as $inq)
                     <tr class="hover:bg-[#FAF9F7]">
-                        <td class="py-3 px-4 font-mono text-[12px] text-[#52525B] whitespace-nowrap">{{ $inq->created_at?->format('M j, Y H:i') }}</td>
+                        <td class="py-3 px-4 font-jakarta text-[12px] text-[#52525B] whitespace-nowrap">{{ $inq->created_at?->format('M j, Y H:i') }}</td>
                         <td class="py-3 px-4">
                             <p class="font-semibold text-[#18181B]">{{ $inq->name }}</p>
-                            <p class="font-mono text-[12px] text-[#52525B]">{{ $inq->email }} · {{ $inq->phone }}</p>
+                            <p class="font-jakarta text-[12px] text-[#52525B]">{{ $inq->email }} · {{ $inq->phone }}</p>
                         </td>
                         <td class="py-3 px-4 text-[13.5px]">{{ $inq->service }}</td>
                         <td class="py-3 px-4">
-                            <span class="px-2.5 py-0.5 rounded-full font-mono text-[11px] uppercase {{ $inq->status === 'new' ? 'bg-[#ec7a2d]/20 text-[#A83300]' : 'bg-[#F2F0EC] text-[#52525B]' }}">
+                            <span class="px-2.5 py-0.5 rounded-full font-jakarta text-[11px] uppercase {{ $inq->status === 'new' ? 'bg-[#ec7a2d]/20 text-[#A83300]' : 'bg-[#F2F0EC] text-[#52525B]' }}">
                                 {{ $statuses[$inq->status] ?? $inq->status }}
                             </span>
                         </td>

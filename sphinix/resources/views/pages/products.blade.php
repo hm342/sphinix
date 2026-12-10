@@ -167,7 +167,7 @@
             <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-2 border-t border-white/15">
                 @foreach ($socialModules as $mod)
                     <div class="py-6 border-b border-white/15 flex flex-col gap-2">
-                        <span class="font-mono text-[12px] font-semibold text-[#E85D2A]">{{ $mod['tag'] }}</span>
+                        <span class="font-jakarta text-[12px] font-semibold text-[#E85D2A]">{{ $mod['tag'] }}</span>
                         <h3 class="font-title font-bold text-[18px] text-white">{{ $mod['title'] }}</h3>
                         <p class="font-body text-[14.5px] leading-[1.6] text-white/70">{{ $mod['desc'] }}</p>
                     </div>

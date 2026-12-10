@@ -43,8 +43,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title }}</title>
-    <link id="site-favicon" rel="icon" type="image/webp" href="{{ asset('images/sphinix_logo.webp') }}">
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=Manrope:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link id="site-favicon" rel="icon" type="image/png" href="{{ asset('images/sphinix-favicon.png') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=Manrope:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -81,7 +81,7 @@
                                         <span>{{ $item['label'] }}</span>
                                     </span>
                                     @if (!empty($item['badge']))
-                                        <span class="font-mono text-[11px] tabular-nums text-[#E85D2A]">
+                                        <span class="font-jakarta text-[11px] tabular-nums text-[#E85D2A]">
                                             {{ $item['badge'] }}
                                         </span>
                                     @endif
@@ -95,7 +95,7 @@
             <div class="p-4 border-t border-white/[0.08] flex items-center justify-between gap-2">
                 <div class="min-w-0">
                     <p class="text-[13px] font-medium text-[#ededed] truncate">{{ auth()->user()?->name }}</p>
-                    <p class="font-mono text-[11px] text-[#85858b] truncate">{{ auth()->user()?->email }}</p>
+                    <p class="font-jakarta text-[11px] text-[#85858b] truncate">{{ auth()->user()?->email }}</p>
                 </div>
                 <form action="{{ route('admin.logout') }}" method="POST">
                     @csrf

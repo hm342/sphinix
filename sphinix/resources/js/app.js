@@ -6,26 +6,78 @@
     function initNavigation() {
         const siteHeader = document.getElementById('site-header');
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
         const mobileMenu = document.getElementById('mobile-menu');
+        const sideMenuBackdrop = document.getElementById('side-menu-backdrop');
+        const sideMenuPanel = document.getElementById('side-menu-panel');
+        const sideMenuClose = document.getElementById('side-menu-close');
+        let sideMenuCloseTimer = null;
+
+        function isSideMenuOpen() {
+            return Boolean(mobileMenu && !mobileMenu.classList.contains('hidden'));
+        }
 
         function updateHeader() {
             if (!siteHeader) return;
-            const mobileOpen = mobileMenu && !mobileMenu.classList.contains('hidden');
-            siteHeader.classList.toggle('header-scrolled', window.scrollY > 16 || mobileOpen);
+            siteHeader.classList.toggle('header-scrolled', window.scrollY > 16 || isSideMenuOpen());
+        }
+
+        function openSideMenu() {
+            if (!mobileMenu || !sideMenuPanel || !sideMenuBackdrop || !mobileMenuBtn) return;
+            clearTimeout(sideMenuCloseTimer);
+            mobileMenu.classList.remove('hidden');
+            mobileMenu.setAttribute('aria-hidden', 'false');
+            mobileMenuBtn.classList.add('is-open');
+            mobileMenuBtn.setAttribute('aria-expanded', 'true');
+            document.body.classList.add('overflow-hidden');
+            updateHeader();
+
+            requestAnimationFrame(() => {
+                sideMenuBackdrop.classList.remove('opacity-0');
+                sideMenuBackdrop.classList.add('opacity-100');
+                sideMenuPanel.classList.remove('-translate-x-full');
+                sideMenuPanel.classList.add('translate-x-0');
+            });
+
+            if (sideMenuClose) {
+                setTimeout(() => sideMenuClose.focus(), 80);
+            }
+        }
+
+        function closeSideMenu() {
+            if (!mobileMenu || !sideMenuPanel || !sideMenuBackdrop || !mobileMenuBtn || !isSideMenuOpen()) return;
+            sideMenuBackdrop.classList.add('opacity-0');
+            sideMenuBackdrop.classList.remove('opacity-100');
+            sideMenuPanel.classList.add('-translate-x-full');
+            sideMenuPanel.classList.remove('translate-x-0');
+            mobileMenuBtn.classList.remove('is-open');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            mobileMenu.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('overflow-hidden');
+
+            const delay = reducedMotionQuery.matches ? 0 : 260;
+            clearTimeout(sideMenuCloseTimer);
+            sideMenuCloseTimer = setTimeout(() => {
+                mobileMenu.classList.add('hidden');
+                updateHeader();
+            }, delay);
         }
 
         window.addEventListener('scroll', updateHeader, { passive: true });
         updateHeader();
 
-        if (mobileMenuBtn && mobileMenu && mobileMenuIcon) {
+        if (mobileMenuBtn && mobileMenu) {
             mobileMenuBtn.addEventListener('click', () => {
-                const isOpen = !mobileMenu.classList.contains('hidden');
-                mobileMenu.classList.toggle('hidden', isOpen);
-                mobileMenuIcon.textContent = isOpen ? 'menu' : 'close';
-                mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
-                updateHeader();
+                isSideMenuOpen() ? closeSideMenu() : openSideMenu();
             });
+        }
+        if (sideMenuClose) {
+            sideMenuClose.addEventListener('click', () => {
+                closeSideMenu();
+                mobileMenuBtn?.focus();
+            });
+        }
+        if (sideMenuBackdrop) {
+            sideMenuBackdrop.addEventListener('click', closeSideMenu);
         }
 
         const mobileServicesBtn = document.getElementById('mobile-services-btn');
@@ -38,6 +90,7 @@
                 mobileServicesPanel.classList.toggle('flex', !isOpen);
                 mobileServicesPanel.classList.toggle('flex-col', !isOpen);
                 mobileServicesChevron.style.transform = isOpen ? '' : 'rotate(180deg)';
+                mobileServicesBtn.setAttribute('aria-expanded', String(!isOpen));
             });
         }
 
@@ -87,11 +140,9 @@
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
                     closeMega();
-                    if (mobileMenu && mobileMenuIcon && mobileMenuBtn && !mobileMenu.classList.contains('hidden')) {
-                        mobileMenu.classList.add('hidden');
-                        mobileMenuIcon.textContent = 'menu';
-                        mobileMenuBtn.setAttribute('aria-expanded', 'false');
-                        updateHeader();
+                    if (isSideMenuOpen()) {
+                        closeSideMenu();
+                        mobileMenuBtn?.focus();
                     }
                 }
             });
@@ -264,16 +315,15 @@
             tabs.forEach((tab, idx) => {
                 const active = idx === index;
                 tab.setAttribute('aria-selected', String(active));
-                tab.classList.toggle('bg-light-primary', active);
-                tab.classList.toggle('text-light-on-primary', active);
-                tab.classList.toggle('bg-light-surface-container-low', !active);
-                tab.classList.toggle('text-light-on-surface-variant', !active);
+                tab.classList.toggle('bg-[#E5652F]', active);
+                tab.classList.toggle('text-white', active);
+                tab.classList.toggle('text-[#24252C]/80', !active);
             });
 
             dots.forEach((dot, idx) => {
                 const active = idx === index;
-                dot.classList.toggle('bg-light-primary', active);
-                dot.classList.toggle('bg-light-outline-variant', !active);
+                dot.classList.toggle('bg-[#E5652F]', active);
+                dot.classList.toggle('bg-[#888889]/25', !active);
             });
         }
 
@@ -735,7 +785,7 @@
                 currentSlide = ((idx % totalSlides) + totalSlides) % totalSlides;
                 galleryTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
                 if (galleryCounter) {
-                    galleryCounter.textContent = `${String(currentSlide + 1).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
+                    galleryCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
                 }
                 galleryDots.forEach((dot, dIdx) => {
                     const active = dIdx === currentSlide;
@@ -850,10 +900,10 @@
 
                 filterPills.forEach((pill) => {
                     const isMatch = pill.dataset.blogFilter === activeFilter;
-                    pill.classList.toggle('border-[#A83300]', isMatch);
-                    pill.classList.toggle('text-[#A83300]', isMatch);
+                    pill.classList.toggle('border-[#E5652F]', isMatch);
+                    pill.classList.toggle('text-[#E5652F]', isMatch);
                     pill.classList.toggle('border-transparent', !isMatch);
-                    pill.classList.toggle('text-[#18181B]', !isMatch);
+                    pill.classList.toggle('text-[#24252C]', !isMatch);
                     if (isMatch) pill.setAttribute('aria-current', 'page');
                     else pill.removeAttribute('aria-current');
                 });
@@ -939,12 +989,12 @@
             faviconLink = document.createElement('link');
             faviconLink.id = 'site-favicon';
             faviconLink.rel = 'icon';
-            faviconLink.type = 'image/webp';
-            faviconLink.href = '/images/sphinix_logo.webp';
+            faviconLink.type = 'image/png';
+            faviconLink.href = '/images/sphinix-favicon.png';
             document.head.appendChild(faviconLink);
         }
-        const originalFavicon = faviconLink.getAttribute('href') || '/images/sphinix_logo.webp';
-        const originalType = faviconLink.getAttribute('type') || 'image/webp';
+        const originalFavicon = faviconLink.getAttribute('href') || '/images/sphinix-favicon.png';
+        const originalType = faviconLink.getAttribute('type') || 'image/png';
         const awayFavicon = 'data:image/svg+xml,' + encodeURIComponent(
             '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
             + '<circle cx="32" cy="32" r="28" fill="#FACC15"/>'
@@ -1090,6 +1140,46 @@
         startRotation();
     }
 
+    function initHomeWorkShowcase() {
+        const list = document.getElementById('work-raid-list');
+        const cover = document.getElementById('work-raid-cover');
+        const coverLink = document.getElementById('work-raid-cover-link');
+        const industry = document.getElementById('work-raid-industry');
+        const services = document.getElementById('work-raid-services');
+        const title = document.getElementById('work-raid-title');
+        const desc = document.getElementById('work-raid-desc');
+        const cta = document.getElementById('work-raid-cta');
+        if (!list || !cover || !coverLink || !industry || !services || !title || !desc || !cta) return;
+
+        const tabs = Array.from(list.querySelectorAll('.work-raid-tab'));
+        if (tabs.length === 0) return;
+
+        function selectWork(tab) {
+            tabs.forEach((btn) => {
+                const active = btn === tab;
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-selected', String(active));
+            });
+
+            const href = tab.dataset.workHref || '#';
+            const name = tab.dataset.workName || '';
+            cover.src = tab.dataset.workCover || cover.src;
+            cover.alt = name ? `${name} case study visual` : cover.alt;
+            coverLink.setAttribute('href', href);
+            cta.setAttribute('href', href);
+            industry.textContent = tab.dataset.workIndustry || '';
+            services.textContent = tab.dataset.workServices || '';
+            title.textContent = name;
+            desc.textContent = tab.dataset.workDesc || '';
+        }
+
+        tabs.forEach((tab) => {
+            tab.addEventListener('mouseenter', () => selectWork(tab));
+            tab.addEventListener('focus', () => selectWork(tab));
+            tab.addEventListener('click', () => selectWork(tab));
+        });
+    }
+
     initMotionChoreography();
     initHeroHeadlineRotator();
     initTabVisibilityAttention();
@@ -1097,6 +1187,7 @@
     initNewsletterForms();
     initContactForm();
     initHomeTestimonials();
+    initHomeWorkShowcase();
     initHomeJournalSpread();
     initServicesAccordion();
     initWorkFilters();

@@ -23,22 +23,23 @@
     $row1Items = $padTrack($row1Collection);
     $row2Items = $padTrack($row2Collection);
 @endphp
-<section id="client-family" class="py-20 px-6 bg-light-surface border-b border-light-outline-variant overflow-x-clip">
+<section id="client-family" class="py-20 px-6 bg-white border-b border-[#888889]/[0.16] overflow-x-clip">
     <div class="max-w-7xl mx-auto flex flex-col gap-12">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div class="flex flex-col gap-3 max-w-2xl">
-                <h2 class="font-display font-bold tracking-[-0.025em] text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
-                    Worked with <span class="text-brand-orange tabular-nums">{{ $clientsCount }}</span> businesses.
+            <div class="flex flex-col gap-2.5 max-w-2xl">
+                <span class="font-jakarta font-medium text-[14.5px] text-[#262722]/80">Global Partnerships</span>
+                <h2 class="font-display font-semibold tracking-[-0.03em] text-[34px] sm:text-[42px] leading-[1.08] text-[#24252C] text-balance">
+                    Worked with <span class="text-[#E5652F] tabular-nums">{{ $clientsCount }}</span> businesses.
                 </h2>
-                <p class="font-body text-body-md text-light-on-surface-variant">
+                <p class="font-jakarta text-[15.5px] leading-[1.6] text-[#262722]/75">
                     Over 9+ years, Sphinix Marketing has worked with businesses across 15+ industries on websites, social media, search, and paid ads.
                 </p>
             </div>
 
-            <div class="flex items-center gap-4 shrink-0">
-                <span class="px-3.5 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface tabular-nums">{{ $clientsCount }} Clients</span>
-                <a href="{{ route('work.index') }}" class="font-body font-semibold text-[14px] text-[#A83300] hover:underline whitespace-nowrap">
-                    Explore portfolio →
+            <div class="flex items-center shrink-0">
+                <a href="{{ route('work.index') }}" class="inline-flex items-center gap-2 font-display font-semibold text-[15px] text-[#E5652F] hover:text-[#24252C] transition-colors whitespace-nowrap">
+                    <span>Explore portfolio</span>
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">arrow_forward</span>
                 </a>
             </div>
         </div>

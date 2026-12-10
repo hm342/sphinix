@@ -9,12 +9,12 @@
     <div class="max-w-6xl mx-auto flex flex-col gap-5">
         <div class="flex flex-wrap items-end justify-between gap-4 pb-3 border-b border-[#D4D0C8]">
             <div class="flex flex-col gap-1">
-                <span class="font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#A83300]">Campaign Film</span>
+                <span class="font-jakarta text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#A83300]">Campaign Film</span>
                 <h2 class="font-display font-bold text-[24px] sm:text-[28px] leading-[1.15] tracking-[-0.02em] text-[#18181B]">
                     {{ $company }} Video Showcase
                 </h2>
             </div>
-            <div class="flex items-center gap-3 font-mono text-[11.5px] text-[#52525B]">
+            <div class="flex items-center gap-3 font-jakarta text-[11.5px] text-[#52525B]">
                 @if ($industry)
                     <span>{{ $industry }}</span>
                     <span>·</span>
@@ -37,7 +37,7 @@
                     <span class="material-symbols-outlined text-[26px] text-[#ec7a2d]">play_arrow</span>
                 </span>
                 <div class="flex flex-col gap-1.5">
-                    <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#FF9F7A]">Campaign Reel</span>
+                    <span class="font-jakarta text-[11px] uppercase tracking-[0.12em] text-[#FF9F7A]">Campaign Reel</span>
                     <p class="font-display font-bold text-[22px] sm:text-[26px] leading-[1.2] text-white text-balance">
                         {{ $company }} Motion &amp; Visual Highlights
                     </p>

@@ -28,7 +28,7 @@
             <div class="flex flex-col gap-1.5">
                 <label for="slug" class="font-semibold text-[13px]">URL Slug</label>
                 <input id="slug" name="slug" type="text" value="{{ old('slug', $project->slug) }}" placeholder="auto-from-name"
-                       class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-mono text-[13px]">
+                       class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-jakarta text-[13px]">
             </div>
             <div class="flex flex-col gap-1.5">
                 <label for="industry" class="font-semibold text-[13px]">Industry *</label>
@@ -148,7 +148,7 @@
                     <div class="border border-[#E4E4E7] rounded overflow-hidden flex flex-col">
                         <img src="{{ $slide->image_url }}" alt="{{ $slide->caption }}" class="w-full h-32 object-cover bg-[#F7F6F4]">
                         <div class="p-2 flex items-center justify-between gap-2 bg-white">
-                            <span class="font-mono text-[11px] text-[#52525B] truncate">#{{ $loop->iteration }}</span>
+                            <span class="font-jakarta text-[11px] text-[#52525B] truncate">#{{ $loop->iteration }}</span>
                             <form action="{{ route('admin.work.slides.destroy', [$project, $slide]) }}" method="POST" onsubmit="return confirm('Remove this slide?');">
                                 @csrf
                                 @method('DELETE')

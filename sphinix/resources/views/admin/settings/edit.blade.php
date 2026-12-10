@@ -6,19 +6,19 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div class="flex flex-col gap-1.5">
                 <label for="years_label" class="font-semibold text-[13px]">Years Label</label>
-                <input id="years_label" name="years_label" type="text" value="{{ old('years_label', $settings['years_label']) }}" required class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-mono text-[14px]">
+                <input id="years_label" name="years_label" type="text" value="{{ old('years_label', $settings['years_label']) }}" required class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-jakarta text-[14px]">
             </div>
             <div class="flex flex-col gap-1.5">
                 <label for="clients_count_label" class="font-semibold text-[13px]">Clients Label</label>
-                <input id="clients_count_label" name="clients_count_label" type="text" value="{{ old('clients_count_label', $settings['clients_count_label']) }}" required class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-mono text-[14px]">
+                <input id="clients_count_label" name="clients_count_label" type="text" value="{{ old('clients_count_label', $settings['clients_count_label']) }}" required class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-jakarta text-[14px]">
             </div>
             <div class="flex flex-col gap-1.5">
                 <label for="projects_count_label" class="font-semibold text-[13px]">Projects Label</label>
-                <input id="projects_count_label" name="projects_count_label" type="text" value="{{ old('projects_count_label', $settings['projects_count_label']) }}" required class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-mono text-[14px]">
+                <input id="projects_count_label" name="projects_count_label" type="text" value="{{ old('projects_count_label', $settings['projects_count_label']) }}" required class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-jakarta text-[14px]">
             </div>
             <div class="flex flex-col gap-1.5">
                 <label for="industries_count_label" class="font-semibold text-[13px]">Industries Label</label>
-                <input id="industries_count_label" name="industries_count_label" type="text" value="{{ old('industries_count_label', $settings['industries_count_label']) }}" required class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-mono text-[14px]">
+                <input id="industries_count_label" name="industries_count_label" type="text" value="{{ old('industries_count_label', $settings['industries_count_label']) }}" required class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-jakarta text-[14px]">
             </div>
         </div>
 
@@ -29,15 +29,15 @@
             </div>
             <div class="flex flex-col gap-1.5">
                 <label for="whatsapp_number" class="font-semibold text-[13px]">WhatsApp Number (Digits with country code) *</label>
-                <input id="whatsapp_number" name="whatsapp_number" type="text" value="{{ old('whatsapp_number', $settings['whatsapp_number']) }}" required class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-mono text-[14px]">
+                <input id="whatsapp_number" name="whatsapp_number" type="text" value="{{ old('whatsapp_number', $settings['whatsapp_number']) }}" required class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-jakarta text-[14px]">
             </div>
             <div class="flex flex-col gap-1.5">
                 <label for="primary_phone" class="font-semibold text-[13px]">Head Office Phone *</label>
-                <input id="primary_phone" name="primary_phone" type="text" value="{{ old('primary_phone', $settings['primary_phone']) }}" required class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-mono text-[14px]">
+                <input id="primary_phone" name="primary_phone" type="text" value="{{ old('primary_phone', $settings['primary_phone']) }}" required class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-jakarta text-[14px]">
             </div>
             <div class="flex flex-col gap-1.5">
                 <label for="studio_phone" class="font-semibold text-[13px]">Creative Studio Phone *</label>
-                <input id="studio_phone" name="studio_phone" type="text" value="{{ old('studio_phone', $settings['studio_phone']) }}" required class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-mono text-[14px]">
+                <input id="studio_phone" name="studio_phone" type="text" value="{{ old('studio_phone', $settings['studio_phone']) }}" required class="h-10 px-3 rounded border border-[#D4D0C8] bg-[#F7F6F4] font-jakarta text-[14px]">
             </div>
         </div>
 

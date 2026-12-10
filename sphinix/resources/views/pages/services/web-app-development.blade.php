@@ -8,7 +8,19 @@
         ['num' => '06', 'title' => 'Custom Development', 'desc' => 'Tailored integrations linking your website, WhatsApp Business API (ChatBox 360), payment gateways, and ERP systems.'],
         ['num' => '07', 'title' => 'Game Development', 'desc' => 'Interactive branded mini-games and engaging gamified customer experiences built for mobile and web.'],
     ];
-    $technologies = ['WordPress', 'Angular', 'Java', 'Bootstrap', 'Node.js', 'Firebase', 'Shopify', 'Flutter', 'PHP', 'React', 'AWS', '& More Technologies'];
+    $technologies = [
+        ['key' => 'wordpress', 'name' => 'WordPress', 'logo' => 'wordpress.svg'],
+        ['key' => 'angular', 'name' => 'Angular', 'logo' => 'angular.svg'],
+        ['key' => 'java', 'name' => 'Java', 'logo' => 'java.svg'],
+        ['key' => 'bootstrap', 'name' => 'Bootstrap', 'logo' => 'bootstrap.svg'],
+        ['key' => 'nodejs', 'name' => 'Node.js', 'logo' => 'nodejs.svg'],
+        ['key' => 'firebase', 'name' => 'Firebase', 'logo' => 'firebase.svg'],
+        ['key' => 'shopify', 'name' => 'Shopify', 'logo' => 'shopify.svg'],
+        ['key' => 'flutter', 'name' => 'Flutter', 'logo' => 'flutter.svg'],
+        ['key' => 'php', 'name' => 'PHP', 'logo' => 'php.svg'],
+        ['key' => 'react', 'name' => 'React', 'logo' => 'react.svg'],
+        ['key' => 'aws', 'name' => 'AWS', 'logo' => 'aws.svg'],
+    ];
     $steps = [
         ['num' => '01', 'title' => 'Planning & Analysis', 'desc' => 'Scope user flows, data structures, integration endpoints, and milestone timelines upfront.'],
         ['num' => '02', 'title' => 'Designing & Content Creation', 'desc' => 'Establish clean wireframes, UI components, typography, and structured page copy.'],
@@ -37,7 +49,7 @@
         <div class="max-w-7xl mx-auto flex flex-col gap-12">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <div class="flex flex-col gap-2 max-w-2xl">
-                    <span class="font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#A83300]">Web &amp; Product Engineering</span>
+                    <span class="font-jakarta text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#A83300]">Web &amp; Product Engineering</span>
                     <h2 data-reveal class="font-display font-bold text-[30px] sm:text-[36px] leading-[1.12] tracking-[-0.025em] text-[#18181B]">
                         Seven development capabilities in-house.
                     </h2>
@@ -50,7 +62,6 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 border-t border-[#D4D0C8]">
                 @foreach ($capabilities as $idx => $item)
                     <div data-reveal style="--stagger: {{ $idx % 4 }};" class="py-7 border-b border-[#D4D0C8] flex flex-col gap-2">
-                        <span class="font-mono text-[12px] font-semibold text-[#A83300]">{{ $item['num'] }}</span>
                         <h3 class="font-title font-bold text-[21px] text-[#18181B]">{{ $item['title'] }}</h3>
                         <p class="font-body text-[15px] leading-[1.6] text-[#52525B]">{{ $item['desc'] }}</p>
                     </div>
@@ -60,24 +71,43 @@
     </section>
 
     <!-- Tech Stack -->
-    <section class="py-20 px-6 bg-light-surface border-b border-light-outline-variant">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-5 flex flex-col gap-4">
-                <h2 data-reveal class="font-headline text-headline-lg text-light-on-surface">
+    <section id="tech-stack-band" class="py-16 lg:py-20 px-6 bg-[#F7F6F4] border-b border-[#888889]/[0.16]">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-5 flex flex-col gap-3">
+                <span class="font-jakarta font-medium text-[14px] text-[#A83300]">Technology Stack</span>
+                <h2 class="font-display font-semibold text-[30px] sm:text-[36px] leading-[1.08] tracking-[-0.03em] text-[#24252C] text-balance">
                     Technologies that we build with.
                 </h2>
-                <p class="font-body text-body-md text-light-on-surface-variant">
+                <p class="font-jakarta text-[15.5px] leading-[1.6] text-[#262722]/75 max-w-[42ch] pt-1">
                     We select the right stack for your maintainability and growth goals—whether a fast marketing site, Shopify storefront, Flutter mobile app, or custom Laravel/Node platform.
                 </p>
             </div>
 
-            <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3">
-                @foreach ($technologies as $idx => $tech)
-                    <div data-reveal style="--stagger: {{ $idx % 4 }};" class="p-4 bg-white border border-light-outline-variant font-mono text-[13px] font-medium text-[#18181B] flex items-center gap-2">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#A83300] shrink-0" aria-hidden="true"></span>
-                        <span>{{ $tech }}</span>
+            <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3">
+                @foreach ($technologies as $tech)
+                    <div class="group flex items-center gap-3 px-3.5 py-3 rounded-[12px] bg-white border border-[#888889]/[0.18] hover:border-[#E5652F]/55 hover:bg-[#FFF9F6] transition-[border-color,background-color] duration-150">
+                        <span class="w-9 h-9 rounded-[8px] bg-[#F7F6F4] border border-[#888889]/[0.14] group-hover:bg-white group-hover:border-[#E5652F]/35 flex items-center justify-center shrink-0 overflow-hidden p-1.5 transition-colors duration-150" aria-hidden="true">
+                            <img src="{{ asset('images/brands/' . $tech['logo']) }}" alt="" class="w-full h-full object-contain" loading="lazy" decoding="async">
+                        </span>
+                        <span class="font-jakarta font-semibold text-[14px] leading-[1.3] text-[#24252C]">
+                            {{ $tech['name'] }}
+                        </span>
                     </div>
                 @endforeach
+
+                <a href="{{ route('contact.show') }}"
+                   class="group flex items-center gap-3 px-3.5 py-3 rounded-[12px] bg-white/80 border border-dashed border-[#888889]/[0.35] hover:border-solid hover:border-[#E5652F]/60 hover:bg-white transition-[border-color,background-color] duration-150">
+                    <span class="w-9 h-9 rounded-[8px] bg-[#F7F6F4] group-hover:bg-[#FFF7F2] flex items-center justify-center shrink-0 text-[#A83300] transition-colors duration-150" aria-hidden="true">
+                        <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 4l8 4.5-8 4.5-8-4.5L12 4z"/>
+                            <path d="M4 12.5l8 4.5 8-4.5"/>
+                            <path d="M4 16.5l8 4.5 8-4.5"/>
+                        </svg>
+                    </span>
+                    <span class="font-jakarta font-semibold text-[13px] sm:text-[13.5px] leading-[1.25] text-[#24252C] group-hover:text-[#A83300] transition-colors">
+                        &amp; More Technologies
+                    </span>
+                </a>
             </div>
         </div>
     </section>

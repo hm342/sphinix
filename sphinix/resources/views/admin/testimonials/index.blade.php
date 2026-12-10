@@ -8,7 +8,7 @@
     <div class="bg-white border border-[#E4E4E7] rounded-lg overflow-x-auto">
         <table class="w-full text-left border-collapse">
             <thead>
-                <tr class="border-b border-[#E4E4E7] bg-[#FAF9F7] font-mono text-[11px] uppercase tracking-[0.06em] text-[#52525B]">
+                <tr class="border-b border-[#E4E4E7] bg-[#FAF9F7] font-jakarta text-[11px] uppercase tracking-[0.06em] text-[#52525B]">
                     <th class="py-3 px-4">Tab Label</th>
                     <th class="py-3 px-4">Quote</th>
                     <th class="py-3 px-4">Author</th>
@@ -26,7 +26,7 @@
                             <p class="text-[12px] text-[#71717A]">{{ $item->author_role }}</p>
                         </td>
                         <td class="py-3 px-4">
-                            <span class="px-2 py-0.5 rounded font-mono text-[11px] {{ $item->is_active ? 'bg-green-100 text-green-900' : 'bg-zinc-200 text-zinc-700' }}">
+                            <span class="px-2 py-0.5 rounded font-jakarta text-[11px] {{ $item->is_active ? 'bg-green-100 text-green-900' : 'bg-zinc-200 text-zinc-700' }}">
                                 {{ $item->is_active ? 'Active' : 'Hidden' }}
                             </span>
                         </td>

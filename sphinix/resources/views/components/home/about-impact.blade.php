@@ -1,48 +1,76 @@
 @props([
     'settings' => [],
 ])
-<section class="bg-light-surface border-b border-light-outline-variant">
+@php
+    $highlights = [
+        [
+            'title' => 'How we manage every campaign in-house',
+            'desc' => 'Copywriters, designers, video editors, Google Ads buyers, and full-stack developers work out of our Parimal Chowk office and Mokhdaji Circle studio with zero outsourcing.',
+            'open' => true,
+        ],
+        [
+            'title' => 'Clients & industries we partner with',
+            'desc' => ($settings['clients_count_label'] ?? '150+') . ' Clients Worldwide across healthcare, e-commerce, jewelry, real estate, and industrial manufacturing.',
+            'open' => false,
+        ],
+        [
+            'title' => 'In-house software built alongside client services',
+            'desc' => 'ChatBox 360 · Social 360 · Aaj Ka Graphic — purpose-built automation tools running natively alongside client marketing accounts.',
+            'open' => false,
+        ],
+    ];
+@endphp
+<section class="bg-[rgba(154,146,119,0.08)] border-b border-[#888889]/[0.16] overflow-x-clip">
     <div class="grid grid-cols-1 lg:grid-cols-2">
-        <!-- Left Image + Dual Stat Cards -->
-        <div class="relative min-h-96 overflow-hidden bg-brand-charcoal">
+        <!-- Left Image + Flush-Bottom Ohio Overlay Stat Cards -->
+        <div class="relative min-h-[400px] lg:min-h-[600px] overflow-hidden bg-[#EAE3D8]">
             <img src="{{ asset('images/impact_collaboration.jpg') }}" alt="Sphinix Marketing team reviewing client campaigns in Bhavnagar" class="w-full h-full object-cover object-center" loading="lazy" decoding="async">
-            <div data-reveal style="--stagger: 1;" class="absolute left-4 sm:left-16 right-4 bottom-3 sm:bottom-4 grid grid-cols-1 sm:grid-cols-2 items-stretch">
-                <div class="bg-light-primary/95 text-light-on-primary p-6 sm:p-8 flex flex-col justify-center gap-3">
-                    <div class="flex items-center gap-3">
-                        <span class="font-display font-bold text-display-lg tabular-nums">{{ $settings['projects_count_label'] ?? '700+' }}</span>
-                    </div>
-                    <p class="font-body text-body-md text-light-on-primary">Projects delivered across {{ $settings['industries_count_label'] ?? '15+' }} industries.</p>
+            <div class="pointer-events-none hidden sm:block absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#24252C]/25 to-transparent" aria-hidden="true"></div>
+
+            <div data-reveal style="--stagger: 1;" class="sm:absolute sm:left-[12%] sm:right-0 sm:bottom-0 grid grid-cols-1 sm:grid-cols-2 items-stretch">
+                <div class="bg-[#E5652F]/[0.92] backdrop-blur-sm text-white px-7 py-7 sm:px-8 sm:py-8 flex flex-col justify-center gap-3">
+                    <span class="hero-stat-value tabular-nums">{{ $settings['projects_count_label'] ?? '700+' }}</span>
+                    <p class="font-jakarta font-medium text-[14.5px] leading-[1.45] text-white/85">Projects delivered across {{ $settings['industries_count_label'] ?? '15+' }} industries.</p>
                 </div>
-                <div class="bg-brand-charcoal/90 backdrop-blur-sm border-t sm:border-t-0 sm:border-l border-white/10 text-light-on-secondary p-6 sm:p-8 flex flex-col justify-center">
-                    <p class="font-body text-body-md text-light-on-secondary">Affordable marketing and web builds for small businesses since 2017.</p>
+                <div class="bg-[#24252C]/[0.92] backdrop-blur-md text-white px-7 py-7 sm:px-8 sm:py-8 flex flex-col justify-center">
+                    <p class="font-jakarta text-[15px] leading-[1.58] text-white/80">
+                        Affordable <strong class="font-semibold text-white">digital marketing and web builds</strong> for small businesses &amp; corporate teams since 2017.
+                    </p>
                 </div>
             </div>
         </div>
 
-        <!-- Right Story & Verified Pillars -->
-        <div data-reveal style="--stagger: 2;" class="flex flex-col justify-center px-6 py-16 lg:px-16 lg:py-24">
-            <div class="max-w-xl flex flex-col gap-6">
-                <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
-                    Digital marketing and web builds since 2017.
-                </h2>
-                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
-                    We started in 2017 with a practical goal: give small businesses affordable digital marketing and websites that actually generate leads. Today we work with both small companies and corporate teams.
+        <!-- Right Story + Contained Accordion -->
+        <div data-reveal style="--stagger: 2;" class="flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-16 xl:px-20 lg:py-20">
+            <div class="max-w-xl flex flex-col items-start gap-6">
+                <div class="flex flex-col gap-2.5">
+                    <span class="font-jakarta font-medium text-[14.5px] text-[#262722]/80">Our Expertise</span>
+                    <h2 class="font-display font-semibold text-[34px] sm:text-[42px] leading-[1.06] tracking-[-0.035em] text-[#24252C] text-balance">
+                        Built in Bhavnagar <span class="text-[#E5652F]">since 2017.</span>
+                    </h2>
+                </div>
+
+                <p class="font-jakarta text-[16px] leading-[1.65] text-[#262722]/80 text-pretty">
+                    We started in 2017 with a practical goal: give growing companies marketing systems and websites that generate measurable leads without enterprise agency bloat.
                 </p>
 
-                <div class="flex flex-col divide-y divide-light-outline-variant border-y border-light-outline-variant pt-1">
-                    <div class="py-3.5 flex items-center justify-between gap-4">
-                        <span class="font-label text-label-lg text-light-on-surface">In-House Team</span>
-                        <span class="font-body text-[13px] text-light-on-surface-variant">Bhavnagar Head Office &amp; Studio</span>
-                    </div>
-                    <div class="py-3.5 flex items-center justify-between gap-4">
-                        <span class="font-label text-label-lg text-light-on-surface">Client Base</span>
-                        <span class="font-body text-[13px] text-light-on-surface-variant">{{ $settings['clients_count_label'] ?? '150+' }} Clients Worldwide</span>
-                    </div>
-                    <div class="py-3.5 flex items-center justify-between gap-4">
-                        <span class="font-label text-label-lg text-light-on-surface">In-House Software</span>
-                        <span class="font-body text-[13px] text-light-on-surface-variant">ChatBox 360 · Social 360 · Aaj Ka Graphic</span>
-                    </div>
+                <div class="w-full flex flex-col gap-2.5">
+                    @foreach ($highlights as $item)
+                        <details name="about-expertise" class="group rounded-[16px] transition-colors open:bg-white/85 border border-transparent open:border-[#888889]/[0.14]" @if($item['open']) open @endif>
+                            <summary class="px-5 py-4 flex items-center justify-between gap-4 cursor-pointer list-none font-display font-semibold text-[16px] text-[#24252C]">
+                                <span>{{ $item['title'] }}</span>
+                                <span class="material-symbols-outlined text-[20px] text-[#24252C]/70 shrink-0 transition-transform duration-200 group-open:rotate-45" aria-hidden="true">add</span>
+                            </summary>
+                            <div class="px-5 pb-5">
+                                <p class="font-jakarta text-[14.5px] leading-[1.6] text-[#262722]/80">{{ $item['desc'] }}</p>
+                            </div>
+                        </details>
+                    @endforeach
                 </div>
+
+                <a href="{{ route('about') }}" class="mt-2 inline-flex items-center justify-center h-[48px] px-6 rounded-[10px] bg-[#E5652F] hover:bg-[#24252C] text-white font-display font-semibold text-[15px] tracking-[-0.015em] transition-colors duration-200">
+                    Explore Our Agency
+                </a>
             </div>
         </div>
     </div>

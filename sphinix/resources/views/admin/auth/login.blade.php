@@ -5,15 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Admin Sign In — Sphinix Marketing</title>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Manrope:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link id="site-favicon" rel="icon" type="image/png" href="{{ asset('images/sphinix-favicon.png') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Manrope:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-[#F7F6F4] text-[#18181B] font-body antialiased min-h-screen flex items-center justify-center p-6">
     <div class="w-full max-w-md bg-white border border-[#E4E4E7] rounded-xl p-8 flex flex-col gap-6">
         <div class="flex flex-col gap-2">
             <div class="flex items-center justify-between">
-                <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#A83300] font-semibold">Sphinix Backend</span>
-                <a href="{{ route('home') }}" class="font-mono text-[11px] text-[#52525B] hover:text-[#18181B]">← Website</a>
+                <span class="font-jakarta text-[11px] uppercase tracking-[0.08em] text-[#A83300] font-semibold">Sphinix Backend</span>
+                <a href="{{ route('home') }}" class="font-jakarta text-[11px] text-[#52525B] hover:text-[#18181B]">← Website</a>
             </div>
             <h1 class="font-display font-extrabold text-[28px] tracking-[-0.025em] text-[#18181B]">
                 Sign in to CMS

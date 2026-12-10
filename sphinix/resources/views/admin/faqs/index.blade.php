@@ -8,7 +8,7 @@
     <div class="bg-white border border-[#E4E4E7] rounded-lg overflow-x-auto">
         <table class="w-full text-left border-collapse">
             <thead>
-                <tr class="border-b border-[#E4E4E7] bg-[#FAF9F7] font-mono text-[11px] uppercase tracking-[0.06em] text-[#52525B]">
+                <tr class="border-b border-[#E4E4E7] bg-[#FAF9F7] font-jakarta text-[11px] uppercase tracking-[0.06em] text-[#52525B]">
                     <th class="py-3 px-4">Placement</th>
                     <th class="py-3 px-4">Question</th>
                     <th class="py-3 px-4">Status</th>
@@ -18,10 +18,10 @@
             <tbody class="divide-y divide-[#E4E4E7] text-[14px]">
                 @forelse ($faqs as $faq)
                     <tr class="hover:bg-[#FAF9F7]">
-                        <td class="py-3 px-4 font-mono text-[12px] uppercase text-[#A83300]">{{ $faq->placement }}</td>
+                        <td class="py-3 px-4 font-jakarta text-[12px] uppercase text-[#A83300]">{{ $faq->placement }}</td>
                         <td class="py-3 px-4 font-medium">{{ $faq->question }}</td>
                         <td class="py-3 px-4">
-                            <span class="px-2 py-0.5 rounded font-mono text-[11px] {{ $faq->is_active ? 'bg-green-100 text-green-900' : 'bg-zinc-200 text-zinc-700' }}">
+                            <span class="px-2 py-0.5 rounded font-jakarta text-[11px] {{ $faq->is_active ? 'bg-green-100 text-green-900' : 'bg-zinc-200 text-zinc-700' }}">
                                 {{ $faq->is_active ? 'Active' : 'Hidden' }}
                             </span>
                         </td>

@@ -69,7 +69,7 @@
                         150+ businesses in our <span class="text-[#E85D2A]">client family.</span>
                     </h2>
                 </div>
-                <span class="font-mono text-[12px] text-[#52525B]">+100 More Brand Partners</span>
+                <span class="font-jakarta text-[12px] text-[#52525B]">+100 More Brand Partners</span>
             </div>
 
             <ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-6 border-t border-[#D4D0C8]">

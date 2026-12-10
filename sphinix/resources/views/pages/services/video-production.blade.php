@@ -39,7 +39,7 @@
         <div class="max-w-7xl mx-auto flex flex-col gap-12">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <div class="flex flex-col gap-2 max-w-2xl">
-                    <span class="font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#A83300]">Creative Studio · Mokhdaji Circle</span>
+                    <span class="font-jakarta text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#A83300]">Creative Studio · Mokhdaji Circle</span>
                     <h2 data-reveal class="font-display font-bold text-[30px] sm:text-[36px] leading-[1.12] tracking-[-0.025em] text-[#18181B]">
                         Eight video &amp; motion formats.
                     </h2>
@@ -52,7 +52,6 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 border-t border-[#D4D0C8]">
                 @foreach ($formats as $idx => $item)
                     <div data-reveal style="--stagger: {{ $idx % 4 }};" class="py-7 border-b border-[#D4D0C8] flex flex-col gap-2">
-                        <span class="font-mono text-[12px] font-semibold text-[#A83300]">{{ $item['num'] }}</span>
                         <h3 class="font-title font-bold text-[21px] text-[#18181B]">{{ $item['title'] }}</h3>
                         <p class="font-body text-[15px] leading-[1.6] text-[#52525B]">{{ $item['desc'] }}</p>
                     </div>
@@ -74,10 +73,10 @@
             </div>
 
             <div class="lg:col-span-6 bg-white border border-[#D4D0C8] p-8 flex flex-col gap-4">
-                <span class="font-mono text-[11.5px] uppercase tracking-[0.08em] text-[#52525B]">Technologies That We Use</span>
+                <span class="font-jakarta text-[11.5px] uppercase tracking-[0.08em] text-[#52525B]">Technologies That We Use</span>
                 <div class="flex flex-wrap gap-2">
                     @foreach ($tools as $tool)
-                        <span class="px-3.5 py-2 bg-[#F7F6F4] border border-[#E4E4E7] font-mono text-[12.5px] text-[#18181B]">{{ $tool }}</span>
+                        <span class="px-3.5 py-2 bg-[#F7F6F4] border border-[#E4E4E7] font-jakarta text-[12.5px] text-[#18181B]">{{ $tool }}</span>
                     @endforeach
                 </div>
             </div>

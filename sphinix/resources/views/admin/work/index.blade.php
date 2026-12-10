@@ -8,7 +8,7 @@
     <div class="bg-white border border-[#E4E4E7] rounded-lg overflow-x-auto">
         <table class="w-full text-left border-collapse">
             <thead>
-                <tr class="border-b border-[#E4E4E7] bg-[#FAF9F7] font-mono text-[11px] uppercase tracking-[0.06em] text-[#52525B]">
+                <tr class="border-b border-[#E4E4E7] bg-[#FAF9F7] font-jakarta text-[11px] uppercase tracking-[0.06em] text-[#52525B]">
                     <th class="py-3 px-4">Cover</th>
                     <th class="py-3 px-4">Project</th>
                     <th class="py-3 px-4">Categories</th>
@@ -27,12 +27,12 @@
                         </td>
                         <td class="py-3 px-4">
                             <p class="font-semibold text-[#18181B]">{{ $cs->name }}</p>
-                            <p class="font-mono text-[11.5px] text-[#52525B]">/work/{{ $cs->slug }} · {{ $cs->industry }}</p>
+                            <p class="font-jakarta text-[11.5px] text-[#52525B]">/work/{{ $cs->slug }} · {{ $cs->industry }}</p>
                         </td>
-                        <td class="py-3 px-4 font-mono text-[12px] text-[#52525B]">{{ $cs->categories }}</td>
-                        <td class="py-3 px-4 font-mono text-[12.5px] tabular-nums">{{ $cs->slides_count }} slides</td>
+                        <td class="py-3 px-4 font-jakarta text-[12px] text-[#52525B]">{{ $cs->categories }}</td>
+                        <td class="py-3 px-4 font-jakarta text-[12.5px] tabular-nums">{{ $cs->slides_count }} slides</td>
                         <td class="py-3 px-4">
-                            <span class="px-2 py-0.5 rounded font-mono text-[11px] {{ $cs->is_published ? 'bg-green-100 text-green-900' : 'bg-zinc-200 text-zinc-700' }}">
+                            <span class="px-2 py-0.5 rounded font-jakarta text-[11px] {{ $cs->is_published ? 'bg-green-100 text-green-900' : 'bg-zinc-200 text-zinc-700' }}">
                                 {{ $cs->is_published ? 'Published' : 'Draft' }}
                             </span>
                         </td>
