@@ -23,6 +23,8 @@
 <x-layouts.app
     title="Software Products — ChatBox 360 Suite, Aaj Ka Graphic, Social 360 | Sphinix Marketing"
     description="Proprietary SaaS and automation tools built by Sphinix Marketing: ChatBox 360 Suite WhatsApp Business API, Aaj Ka Graphic festival post maker, and Social 360 Suite."
+    og-image="images/svc_08_dev.jpg"
+    og-image-alt="ChatBox 360, Aaj Ka Graphic, and Social 360 software suites"
     active-nav="products">
 
     <section class="bg-[#F7F6F4] pt-32 pb-14 lg:pt-36 lg:pb-16 px-6 border-b border-[#E4E4E7]">

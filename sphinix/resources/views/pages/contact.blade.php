@@ -1,6 +1,23 @@
+@php
+    $contactFaqSchema = $faqs->isNotEmpty() ? [
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => $faqs->map(static fn ($faq) => [
+            '@type' => 'Question',
+            'name' => $faq->question,
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text' => $faq->answer,
+            ],
+        ])->values()->all(),
+    ] : null;
+@endphp
 <x-layouts.app
     title="Contact Us — Sphinix Marketing | Book a Consultation"
     description="Get in touch with Sphinix Marketing in Bhavnagar. Talk to our strategy team or chat directly on WhatsApp."
+    og-image="images/impact_collaboration.jpg"
+    og-image-alt="Consult with the Sphinix Marketing strategy team"
+    :structured-data="$contactFaqSchema"
     active-nav="contact">
 
     <section class="bg-[#F7F6F4] pt-32 pb-20 lg:pt-36 lg:pb-24 px-6 border-b border-[#E4E4E7]">

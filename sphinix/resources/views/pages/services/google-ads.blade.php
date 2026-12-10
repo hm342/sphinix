@@ -27,6 +27,16 @@
 <x-layouts.app
     title="Google Ads Management — Sphinix Marketing | Performance Campaigns"
     description="Search, Display, Video, Gmail, App Installs, Shopping, Remarketing, and Dynamic Google Ads managed by Sphinix Marketing."
+    og-image="images/svc_03_ads.jpg"
+    og-image-alt="Google Ads Management by Sphinix Marketing"
+    :structured-data="[
+        '@context' => 'https://schema.org',
+        '@type' => 'Service',
+        'name' => 'Google Ads Management',
+        'provider' => ['@type' => 'Organization', 'name' => 'Sphinix Marketing'],
+        'areaServed' => ['Bhavnagar', 'Gujarat', 'India'],
+        'url' => route('services.google-ads'),
+    ]"
     active-nav="services">
 
     <x-services.hero

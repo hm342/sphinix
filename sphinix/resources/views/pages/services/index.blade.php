@@ -1,6 +1,8 @@
 <x-layouts.app
     title="Services — Sphinix Marketing | Results Driven Digital Agency"
     description="Eight digital marketing and web services from Sphinix Marketing: social media, SEO, Google Ads, branding, video, e-commerce, email, and custom builds."
+    og-image="images/svc_01_social.jpg"
+    og-image-alt="Sphinix Marketing digital marketing and web services"
     active-nav="services"
     main-class="flex-1 bg-[#F7F6F4]">
 

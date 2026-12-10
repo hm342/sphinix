@@ -14,6 +14,8 @@
 <x-layouts.app
     title="About Us — Sphinix Marketing | Results Driven Agency"
     description="Founded in 2017 in Bhavnagar, Gujarat. 9+ years of proven excellence, 150+ clients worldwide, 700+ projects delivered across 15+ industries."
+    og-image="images/subpage_hero_agency.jpg"
+    og-image-alt="Sphinix Marketing team in Bhavnagar"
     active-nav="about">
 
     <!-- Unified Full-Section Illustrated About Hero -->

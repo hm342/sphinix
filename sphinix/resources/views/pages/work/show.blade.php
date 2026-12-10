@@ -1,9 +1,35 @@
 @php
     $clientLogoUrl = $project->resolved_client_logo_url ?? $project->client_logo_url;
+    $workSchema = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'CreativeWork',
+                'name' => $project->name . ' Case Study',
+                'description' => $project->description,
+                'image' => $project->cover_url,
+                'about' => $project->industry,
+                'creator' => ['@type' => 'Organization', 'name' => 'Sphinix Marketing'],
+                'url' => route('work.show', $project->slug),
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Work', 'item' => route('work.index')],
+                    ['@type' => 'ListItem', 'position' => 3, 'name' => $project->name, 'item' => route('work.show', $project->slug)],
+                ],
+            ],
+        ],
+    ];
 @endphp
 <x-layouts.app
     :title="$project->name . ' Case Study — Sphinix Marketing'"
     :description="$project->description"
+    og-type="article"
+    :og-image="$project->cover_url"
+    :og-image-alt="$project->name . ' case study visual'"
+    :structured-data="$workSchema"
     active-nav="work">
 
     <!-- Section 1: Unboxed Editorial Case Study Header & Spec Rail -->

@@ -11,6 +11,8 @@
 <x-layouts.app
     title="Work & Clients — Sphinix Marketing | 150+ Brand Partners"
     description="Work and case studies from Sphinix Marketing across 150+ clients worldwide: aabo., WeConnect Care, Saurashtra Group, Veer Jewellers, Kothari Agencies, and Riyom Jewels."
+    og-image="images/video_showcase_reel.jpg"
+    og-image-alt="Selected work and case studies from Sphinix Marketing"
     active-nav="work"
     wrapper-class="min-h-[1024px] flex flex-col">
 

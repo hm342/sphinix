@@ -1,6 +1,51 @@
+@php
+    $publishedIso = ($insight->published_at ?? $insight->created_at)?->toAtomString();
+    $modifiedIso = ($insight->updated_at ?? $insight->published_at ?? $insight->created_at)?->toAtomString();
+    $articleSchema = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'Article',
+                'headline' => $insight->title,
+                'description' => $insight->excerpt,
+                'image' => $insight->cover_url,
+                'datePublished' => $publishedIso,
+                'dateModified' => $modifiedIso,
+                'author' => [
+                    '@type' => 'Organization',
+                    'name' => $insight->author_name ?: 'Sphinix Marketing',
+                ],
+                'publisher' => [
+                    '@type' => 'Organization',
+                    'name' => 'Sphinix Marketing',
+                    'logo' => [
+                        '@type' => 'ImageObject',
+                        'url' => asset('images/sphinix-favicon.png'),
+                    ],
+                ],
+                'mainEntityOfPage' => route('insights.show', $insight->slug),
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Insights', 'item' => route('insights.index')],
+                    ['@type' => 'ListItem', 'position' => 3, 'name' => $insight->title, 'item' => route('insights.show', $insight->slug)],
+                ],
+            ],
+        ],
+    ];
+@endphp
 <x-layouts.app
     :title="$insight->title . ' — Sphinix Marketing Insights'"
     :description="$insight->excerpt"
+    og-type="article"
+    :og-image="$insight->cover_url"
+    :og-image-alt="$insight->cover_alt ?: $insight->title"
+    :published-time="$publishedIso"
+    :modified-time="$modifiedIso"
+    :author="$insight->author_name ?: 'Sphinix Marketing'"
+    :structured-data="$articleSchema"
     active-nav="insights"
     :header-solid="true"
     main-class="flex-1 bg-[#FFFFFF]">

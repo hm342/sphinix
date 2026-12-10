@@ -15,6 +15,8 @@
 <x-layouts.app
     title="Insights & Articles — Sphinix Marketing | Growth Playbooks"
     description="Notes from Sphinix Marketing on Google Ads, Meta Ads, SEO, and WhatsApp business workflows."
+    og-image="images/insight_featured_cover.jpg"
+    og-image-alt="Sphinix Marketing studio notes and growth insights"
     active-nav="insights"
     main-class="flex-1 relative">
 

@@ -1,6 +1,7 @@
 <x-layouts.app
     title="Page Not Found — Sphinix Marketing"
     description="The page you are looking for cannot be found on Sphinix Marketing."
+    robots="noindex, nofollow"
     active-nav="none"
     main-class="flex-1 hero-canvas relative flex items-center justify-center pt-36 pb-20 px-6 overflow-x-clip">
 

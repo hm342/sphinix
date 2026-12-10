@@ -21,6 +21,16 @@
 <x-layouts.app
     title="Video Production — Sphinix Marketing | Reels, Corporate Films & Motion"
     description="Social media reels, corporate films, video ads, explainer videos, motion graphics, UGC, podcasts, and AI filmmaking from Sphinix Marketing."
+    og-image="images/svc_05_video.jpg"
+    og-image-alt="Video Production and Reels Studio by Sphinix Marketing"
+    :structured-data="[
+        '@context' => 'https://schema.org',
+        '@type' => 'Service',
+        'name' => 'Video Production',
+        'provider' => ['@type' => 'Organization', 'name' => 'Sphinix Marketing'],
+        'areaServed' => ['Bhavnagar', 'Gujarat', 'India'],
+        'url' => route('services.video'),
+    ]"
     active-nav="services">
 
     <x-services.hero

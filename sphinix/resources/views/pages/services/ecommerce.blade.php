@@ -28,6 +28,16 @@
 <x-layouts.app
     title="E-commerce Management — Sphinix Marketing | Marketplace Growth"
     description="End-to-end e-commerce management on Amazon, Flipkart, JioMart, Meesho, Etsy, and Nykaa: catalogs, A+ content, brand stores, and sponsored ads."
+    og-image="images/svc_06_ecommerce.jpg"
+    og-image-alt="E-Commerce Marketplace Management by Sphinix Marketing"
+    :structured-data="[
+        '@context' => 'https://schema.org',
+        '@type' => 'Service',
+        'name' => 'E-Commerce Management',
+        'provider' => ['@type' => 'Organization', 'name' => 'Sphinix Marketing'],
+        'areaServed' => ['Bhavnagar', 'Gujarat', 'India'],
+        'url' => route('services.ecommerce'),
+    ]"
     active-nav="services">
 
     <x-services.hero

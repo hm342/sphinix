@@ -31,6 +31,16 @@
 <x-layouts.app
     title="Web & App Development — Sphinix Marketing | Websites, Apps & Software"
     description="Responsive web design, mobile app development, e-commerce builds, custom software, and full-stack engineering by Sphinix Marketing."
+    og-image="images/svc_08_dev.jpg"
+    og-image-alt="Web and App Development by Sphinix Marketing"
+    :structured-data="[
+        '@context' => 'https://schema.org',
+        '@type' => 'Service',
+        'name' => 'Web & App Development',
+        'provider' => ['@type' => 'Organization', 'name' => 'Sphinix Marketing'],
+        'areaServed' => ['Bhavnagar', 'Gujarat', 'India'],
+        'url' => route('services.dev'),
+    ]"
     active-nav="services">
 
     <x-services.hero

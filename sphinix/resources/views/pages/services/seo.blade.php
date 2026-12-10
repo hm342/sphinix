@@ -24,6 +24,16 @@
 <x-layouts.app
     title="SEO Services — Sphinix Marketing | Search Engine Optimization"
     description="Technical SEO, on-page SEO, off-page authority link building, local SEO, eCommerce SEO, and Mobile App Store Optimization (ASO)."
+    og-image="images/svc_02_seo.jpg"
+    og-image-alt="Search Engine Optimization Services by Sphinix Marketing"
+    :structured-data="[
+        '@context' => 'https://schema.org',
+        '@type' => 'Service',
+        'name' => 'SEO Services (Search Engine Optimization)',
+        'provider' => ['@type' => 'Organization', 'name' => 'Sphinix Marketing'],
+        'areaServed' => ['Bhavnagar', 'Gujarat', 'India'],
+        'url' => route('services.seo'),
+    ]"
     active-nav="services">
 
     <section class="bg-[#F7F6F4] pt-32 pb-16 lg:pt-36 lg:pb-20 px-6 border-b border-[#E4E4E7]">
