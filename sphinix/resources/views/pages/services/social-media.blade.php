@@ -121,10 +121,10 @@
                         <span class="font-jakarta text-[13px] font-medium text-[#262722]/60 tabular-nums shrink-0">8 platforms</span>
                     </div>
 
-                    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3">
+                    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-2 gap-3">
                         @foreach ($channels as $channel)
-                            <div class="group flex items-center gap-3 px-4 py-3 rounded-[12px] bg-[#F7F6F4] border border-[#888889]/[0.18] hover:border-[#E5652F]/55 hover:bg-[#FFF9F6] transition-[border-color,background-color] duration-150">
-                                <span class="w-9 h-9 rounded-[8px] bg-white border border-[#888889]/[0.16] group-hover:border-[#E5652F]/35 flex items-center justify-center shrink-0 text-[#24252C] group-hover:text-[#A83300] transition-colors duration-150" aria-hidden="true">
+                            <div class="group flex items-center gap-2.5 lg:gap-3 px-3 lg:px-4 py-3 rounded-[12px] bg-[#F7F6F4] border border-[#888889]/[0.18] hover:border-[#E5652F]/55 hover:bg-[#FFF9F6] transition-[border-color,background-color] duration-150">
+                                <span class="w-8 h-8 lg:w-9 lg:h-9 rounded-[8px] bg-white border border-[#888889]/[0.16] group-hover:border-[#E5652F]/35 flex items-center justify-center shrink-0 text-[#24252C] group-hover:text-[#A83300] transition-colors duration-150" aria-hidden="true">
                                     @switch($channel['key'])
                                         @case('instagram')
                                             <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -172,7 +172,7 @@
                                             </svg>
                                     @endswitch
                                 </span>
-                                <span class="font-jakarta font-medium text-[14.5px] leading-[1.3] text-[#24252C] truncate">
+                                <span class="font-jakarta font-medium text-[13px] lg:text-[14.5px] leading-[1.3] text-[#24252C]">
                                     {{ $channel['name'] }}
                                 </span>
                             </div>
