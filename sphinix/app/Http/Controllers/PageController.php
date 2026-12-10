@@ -17,7 +17,7 @@ class PageController extends Controller
 {
     public function home(): View
     {
-        $services = Service::active()->get();
+        $services = Service::cachedActive();
         $caseStudies = CaseStudy::published()->take(6)->get();
 
         $marqueeRow1 = ClientLogo::active()
@@ -95,7 +95,7 @@ class PageController extends Controller
     public function services(): View
     {
         return view('pages.services.index', [
-            'services' => Service::active()->get(),
+            'services' => Service::cachedActive(),
         ]);
     }
 

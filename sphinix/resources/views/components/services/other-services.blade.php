@@ -2,7 +2,7 @@
     'currentSlug' => '',
 ])
 @php
-    $allServices = \App\Models\Service::active()->get()->filter(static fn ($s) => $s->slug !== $currentSlug)->values();
+    $allServices = \App\Models\Service::cachedActive()->filter(static fn ($s) => $s->slug !== $currentSlug)->values();
 @endphp
 @if ($allServices->isNotEmpty())
 <section class="py-16 px-6 bg-[#F7F6F4] border-b border-[#E4E4E7]">

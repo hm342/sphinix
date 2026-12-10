@@ -46,7 +46,7 @@ class AppServiceProvider extends ServiceProvider
             $megaServices = collect();
             try {
                 if (Schema::hasTable('services')) {
-                    $megaServices = Service::active()->get();
+                    $megaServices = Service::cachedActive();
                 }
             } catch (\Throwable) {
                 $megaServices = collect();

@@ -4,10 +4,34 @@ namespace App\Models;
 
 use App\Support\Media;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 
 class Service extends Model
 {
+    public const CACHE_KEY = 'sphinix.active_services';
+
+    protected static function booted(): void
+    {
+        static::saved(static fn () => self::forgetCache());
+        static::deleted(static fn () => self::forgetCache());
+    }
+
+    public static function forgetCache(): void
+    {
+        Cache::forget(self::CACHE_KEY);
+    }
+
+    /**
+     * @return Collection<int, Service>
+     */
+    public static function cachedActive(): Collection
+    {
+        return Cache::remember(self::CACHE_KEY, now()->addHours(12), static function (): Collection {
+            return self::active()->get();
+        });
+    }
     protected $fillable = [
         'slug',
         'num',

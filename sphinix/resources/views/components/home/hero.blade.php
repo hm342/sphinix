@@ -23,7 +23,7 @@
         <!-- Left Column: Full-Bleed Photography + Flush Overlapping Stat Panels -->
         <div class="relative flex flex-col justify-end lg:min-h-[575px] bg-[#EAE3D8]">
             <div class="relative w-full h-[320px] sm:h-[420px] lg:h-full overflow-hidden bg-[#EAE3D8]">
-                <img src="{{ asset('images/hero_agency_team.jpg') }}" alt="Sphinix Marketing strategist working at a sunlit agency desk" class="hero-pose-img w-full h-full object-cover object-[50%_22%]" loading="eager" decoding="async">
+                <img src="{{ asset('images/hero_agency_team.jpg') }}" alt="Sphinix Marketing strategist working at a sunlit agency desk" class="hero-pose-img w-full h-full object-cover object-[50%_22%]" loading="eager" fetchpriority="high" decoding="async">
                 <div class="pointer-events-none hidden sm:block absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#24252C]/25 to-transparent" aria-hidden="true"></div>
             </div>
 
