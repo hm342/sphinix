@@ -86,7 +86,7 @@
                         <input type="checkbox" name="remove_cover_image" value="1"> Reset to category default image
                     </label>
                 @endif
-                <input id="cover_image" name="cover_image" type="file" accept=".png,.jpg,.jpeg,.webp" class="text-[13px]">
+                <x-admin.file-input name="cover_image" id="cover_image" accept=".png,.jpg,.jpeg,.webp" hint="Click “Choose file” to upload an editorial cover (PNG, JPG, WebP — max 4 MB)." />
             </div>
             <div class="flex flex-col gap-1.5">
                 <label for="cover_alt" class="font-semibold text-[13px]">Image Alt Text</label>

@@ -79,11 +79,7 @@
                 @endif
             </div>
 
-            <input id="company_profile_pdf"
-                   name="company_profile_pdf"
-                   type="file"
-                   accept=".pdf,application/pdf"
-                   class="block w-full text-[13.5px] text-[#171717] file:mr-4 file:py-2 file:px-4 file:rounded-[6px] file:border file:border-[#D4D0C8] file:bg-white file:text-[13px] file:font-semibold file:text-[#171717] hover:file:border-[#A83300]">
+            <x-admin.file-input name="company_profile_pdf" id="company_profile_pdf" accept=".pdf,application/pdf" hint="Click “Choose file” to upload your Company Profile brochure PDF (max 10 MB)." />
 
             @if (! empty($settings['company_profile_pdf']))
                 <label class="inline-flex items-center gap-2 text-[13px] text-[#52525B] cursor-pointer w-fit">

@@ -113,13 +113,13 @@
         <input type="hidden" name="dot_color" value="{{ old('dot_color', $service->dot_color) }}">
         <input type="hidden" name="detail_route" value="{{ old('detail_route', $service->detail_route) }}">
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-center">
-            <div class="p-4 rounded border border-[#E4E4E7] bg-[#FAF9F7] flex flex-col gap-2">
-                <label for="image" class="font-semibold text-[13px]">Service Visual</label>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
+            <div class="p-4 rounded-lg border border-[#E4E4E7] bg-[#FAF9F7] flex flex-col gap-2.5">
+                <label for="image" class="font-semibold text-[13px] text-[#18181B]">Service Visual</label>
                 @if ($service->image_url)
-                    <img src="{{ $service->image_url }}" alt="" class="w-32 h-20 object-cover border border-[#E4E4E7]">
+                    <img src="{{ $service->image_url }}" alt="" class="w-32 h-20 object-cover border border-[#E4E4E7] rounded bg-white">
                 @endif
-                <input id="image" name="image" type="file" accept=".png,.jpg,.jpeg,.webp" class="text-[12.5px]">
+                <x-admin.file-input name="image" id="image" accept=".png,.jpg,.jpeg,.webp" hint="Click “Choose file” to upload a PNG, JPG or WebP image (max 2 MB)." />
             </div>
             <div class="flex flex-col gap-1.5">
                 <label for="sort_order" class="font-semibold text-[13px]">Sort Order</label>

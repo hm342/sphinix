@@ -147,7 +147,7 @@
                     @if ($project->cover_url)
                         <img src="{{ $project->cover_url }}" alt="" class="w-24 h-32 object-cover border border-[#E4E4E7] rounded">
                     @endif
-                    <input id="cover_image" name="cover_image" type="file" accept=".png,.jpg,.jpeg,.webp" class="text-[12.5px]">
+                    <x-admin.file-input name="cover_image" id="cover_image" accept=".png,.jpg,.jpeg,.webp" hint="Click “Choose file” to upload the 3:4 cover poster (PNG, JPG, WebP — max 4 MB)." />
                 </div>
 
                 <div class="p-4 rounded-lg border border-[#E4E4E7] bg-[#FAF9F7] flex flex-col gap-2.5">
@@ -159,14 +159,14 @@
                             <input type="checkbox" name="remove_client_logo" value="1"> Remove current logo
                         </label>
                     @endif
-                    <input id="client_logo" name="client_logo" type="file" accept=".png,.jpg,.jpeg,.webp,.svg" class="text-[12.5px]">
+                    <x-admin.file-input name="client_logo" id="client_logo" accept=".png,.jpg,.jpeg,.webp,.svg" hint="Click “Choose file” to upload a transparent client logo (PNG/SVG — max 2 MB)." />
                 </div>
             </div>
 
             <div class="p-4 rounded-lg border border-[#E4E4E7] bg-[#FAF9F7] flex flex-col gap-2.5">
                 <label for="slides" class="font-semibold text-[13px] text-[#18181B]">Extra Gallery Slides / Posters (Optional — multiple allowed)</label>
                 <p class="text-[12px] text-[#71717A]">Upload additional posters, social creatives, or screenshots displayed inside the project gallery slider.</p>
-                <input id="slides" name="slides[]" type="file" multiple accept=".png,.jpg,.jpeg,.webp" class="text-[13px]">
+                <x-admin.file-input name="slides[]" id="slides" accept=".png,.jpg,.jpeg,.webp" :multiple="true" hint="Click “Choose file” to pick one or multiple poster images at once." />
             </div>
         </section>
 
@@ -192,8 +192,7 @@
 
                 <div class="flex flex-col gap-1.5">
                     <label for="video_file" class="font-semibold text-[13px] text-[#18181B]">Or Upload MP4 Video File (max 50 MB)</label>
-                    <input id="video_file" name="video_file" type="file" accept=".mp4,.webm,.mov" class="text-[13px] pt-1.5">
-                    <span class="text-[12px] text-[#71717A]">Only needed if you want to upload an MP4/WebM directly instead of a link.</span>
+                    <x-admin.file-input name="video_file" id="video_file" accept=".mp4,.webm,.mov" hint="Click “Choose file” to upload an MP4, WebM or MOV video directly." />
                 </div>
             </div>
 
@@ -203,7 +202,7 @@
                 @if ($project->video_poster_url)
                     <img src="{{ $project->video_poster_url }}" alt="" class="h-16 w-28 object-cover border border-[#E4E4E7] rounded">
                 @endif
-                <input id="video_poster" name="video_poster" type="file" accept=".png,.jpg,.jpeg,.webp" class="text-[12.5px]">
+                <x-admin.file-input name="video_poster" id="video_poster" accept=".png,.jpg,.jpeg,.webp" hint="Click “Choose file” to upload a video thumbnail image (PNG, JPG, WebP)." />
             </div>
         </section>
 

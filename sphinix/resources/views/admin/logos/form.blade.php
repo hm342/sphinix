@@ -39,8 +39,7 @@
                     </label>
                 </div>
             @endif
-            <input id="logo" name="logo" type="file" accept=".png,.jpg,.jpeg,.webp,.svg"
-                   class="text-[13.5px] file:mr-3 file:py-2 file:px-4 file:rounded file:border-0 file:bg-[#18181B] file:text-white file:text-[13px] file:font-semibold">
+            <x-admin.file-input name="logo" id="logo" accept=".png,.jpg,.jpeg,.webp,.svg" hint="Click “Choose file” to attach a PNG, WebP, JPG or SVG logo (max 2 MB)." />
             <p class="text-[12px] text-[#52525B]">When attached, this logo renders automatically in the home page carousel cards.</p>
         </div>
 
