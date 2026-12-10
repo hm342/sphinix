@@ -10,12 +10,12 @@
         ['num' => '08', 'title' => 'Account & Operations Management', 'desc' => 'Day-to-day account health checks, suppressed listing fixes, claim support, and performance reviews.'],
     ];
     $marketplaces = [
-        ['key' => 'amazon', 'name' => 'Amazon', 'badge' => 'A'],
-        ['key' => 'flipkart', 'name' => 'Flipkart', 'badge' => 'F'],
-        ['key' => 'jiomart', 'name' => 'JioMart', 'badge' => 'J'],
-        ['key' => 'meesho', 'name' => 'Meesho', 'badge' => 'M'],
-        ['key' => 'etsy', 'name' => 'Etsy', 'badge' => 'E'],
-        ['key' => 'nykaa', 'name' => 'Nykaa', 'badge' => 'N'],
+        ['key' => 'amazon', 'name' => 'Amazon', 'logo' => 'amazon.svg'],
+        ['key' => 'flipkart', 'name' => 'Flipkart', 'logo' => 'flipkart.svg'],
+        ['key' => 'jiomart', 'name' => 'JioMart', 'logo' => 'jiomart.svg'],
+        ['key' => 'meesho', 'name' => 'Meesho', 'logo' => 'meesho.png'],
+        ['key' => 'etsy', 'name' => 'Etsy', 'logo' => 'etsy.svg'],
+        ['key' => 'nykaa', 'name' => 'Nykaa', 'logo' => 'nykaa.svg'],
     ];
     $steps = [
         ['num' => '01', 'title' => 'Account Setup & Audit', 'desc' => 'Review current catalog structure, suppressed SKUs, brand approvals, and account health metrics.'],
@@ -83,42 +83,8 @@
             <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3">
                 @foreach ($marketplaces as $mp)
                     <div class="group flex items-center gap-3 px-4 py-3.5 rounded-[12px] bg-white border border-[#888889]/[0.18] hover:border-[#E5652F]/55 hover:bg-[#FFF9F6] transition-[border-color,background-color] duration-150">
-                        <span class="w-9 h-9 rounded-[8px] bg-[#F7F6F4] border border-[#888889]/[0.14] group-hover:bg-white group-hover:border-[#E5652F]/35 flex items-center justify-center shrink-0 font-display font-bold text-[15px] text-[#24252C] group-hover:text-[#A83300] transition-colors duration-150" aria-hidden="true">
-                            @if ($mp['key'] === 'amazon')
-                                <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M8.5 14.5V9.8a3.5 3.5 0 0 1 7 0v4.7"/>
-                                    <path d="M8.5 12h7"/>
-                                    <path d="M4.5 17.5c4.5 2.7 10.5 2.7 15 0"/>
-                                    <path d="M17.5 16.5l2.5.8-.9 2.4"/>
-                                </svg>
-                            @elseif ($mp['key'] === 'flipkart')
-                                <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M6 8h12l-1 12H7L6 8z"/>
-                                    <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
-                                    <path d="M10.5 12.5h3.5M10.5 12.5v4M10.5 14.5h2.5"/>
-                                </svg>
-                            @elseif ($mp['key'] === 'jiomart')
-                                <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="9" cy="19" r="1.4"/>
-                                    <circle cx="17" cy="19" r="1.4"/>
-                                    <path d="M3 5h2.5l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.4-1.1L20 8.5H6.3"/>
-                                </svg>
-                            @elseif ($mp['key'] === 'meesho')
-                                <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M5 17V9.5a2.5 2.5 0 0 1 5 0V17"/>
-                                    <path d="M10 11.5a2.5 2.5 0 0 1 5 0V17"/>
-                                    <path d="M15 11.5a2 2 0 0 1 4 0V17"/>
-                                </svg>
-                            @elseif ($mp['key'] === 'etsy')
-                                <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M16.5 6.5H8.5v11h8"/>
-                                    <path d="M8.5 12h6"/>
-                                </svg>
-                            @else
-                                <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M7 18V6l10 12V6"/>
-                                </svg>
-                            @endif
+                        <span class="w-9 h-9 rounded-[8px] bg-[#F7F6F4] border border-[#888889]/[0.14] group-hover:bg-white group-hover:border-[#E5652F]/35 flex items-center justify-center shrink-0 overflow-hidden p-1.5 transition-colors duration-150" aria-hidden="true">
+                            <img src="{{ asset('images/brands/' . $mp['logo']) }}" alt="" class="w-full h-full object-contain" loading="lazy" decoding="async">
                         </span>
                         <span class="font-jakarta font-semibold text-[14.5px] leading-[1.3] text-[#24252C]">
                             {{ $mp['name'] }}
