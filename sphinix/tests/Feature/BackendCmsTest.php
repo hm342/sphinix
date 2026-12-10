@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\CaseStudy;
 use App\Models\ClientLogo;
 use App\Models\ContactInquiry;
 use App\Models\Insight;
@@ -239,5 +240,50 @@ class BackendCmsTest extends TestCase
         $this->get('/')->assertDontSee('Download Company Profile');
         $this->get('/about')->assertDontSee('Download Company Profile');
         $this->get('/company-profile/download')->assertStatus(404);
+    }
+
+    public function test_service_pages_display_assigned_case_studies_managed_in_admin(): void
+    {
+        Storage::fake('public');
+
+        $serviceRoutes = [
+            '/services/social-media-marketing' => 'Recent Social Media projects.',
+            '/services/seo' => 'Recent SEO projects.',
+            '/services/google-ads' => 'Recent Google Ads projects.',
+            '/services/branding' => 'Recent Branding &amp; Design projects.',
+            '/services/video-production' => 'Recent Video Production projects.',
+            '/services/ecommerce' => 'Recent E-Commerce projects.',
+            '/services/email-marketing' => 'Recent Email Marketing projects.',
+            '/services/web-app-development' => 'Recent Web &amp; App projects.',
+        ];
+
+        foreach ($serviceRoutes as $uri => $heading) {
+            $this->get($uri)->assertStatus(200)->assertSee($heading, false);
+        }
+
+        $cover = UploadedFile::fake()->create('solar-cover.png', 20, 'image/png');
+
+        $this->actingAs($this->admin)
+            ->post('/admin/work', [
+                'name' => 'Apex Solar Tech',
+                'slug' => 'apex-solar-tech',
+                'industry' => 'Clean Energy',
+                'category_list' => ['industrial'],
+                'service_slugs' => ['seo', 'email'],
+                'services_delivered' => 'Technical SEO & Lifecycle Email Flows',
+                'description' => 'Organic lead growth for Apex Solar Tech.',
+                'summary' => 'Rebuilt site architecture and lead nurture automation.',
+                'sort_order' => 0,
+                'is_published' => '1',
+                'cover_image' => $cover,
+            ])
+            ->assertRedirect();
+
+        $created = CaseStudy::query()->where('slug', 'apex-solar-tech')->firstOrFail();
+        $this->assertEqualsCanonicalizing(['seo', 'email'], $created->service_slugs);
+
+        $this->get('/services/seo')->assertStatus(200)->assertSee('Apex Solar Tech');
+        $this->get('/services/email-marketing')->assertStatus(200)->assertSee('Apex Solar Tech');
+        $this->get('/services/video-production')->assertStatus(200)->assertDontSee('Apex Solar Tech');
     }
 }

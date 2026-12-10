@@ -24,7 +24,7 @@
     };
 @endphp
 @if ($projects->isNotEmpty())
-<section class="py-16 lg:py-20 px-6 bg-white border-b border-[#888889]/[0.16]">
+<section id="service-related-work" class="py-16 lg:py-20 px-6 bg-white border-b border-[#888889]/[0.16]">
     <div class="max-w-7xl mx-auto flex flex-col gap-10">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div class="flex flex-col gap-2 max-w-2xl">
@@ -51,7 +51,7 @@
                         <img src="{{ $project->cover_url ?: asset('images/hero_agency_team.jpg') }}"
                              alt="{{ $project->name }} project cover"
                              class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                             loading="lazy"
+                             loading="eager"
                              decoding="async">
                     </div>
 
