@@ -193,6 +193,8 @@
         </div>
     </section>
 
+    <x-services.category-work service-slug="social-media" label="Social Media" />
+
     <x-services.other-services current-slug="social-media" />
 
     <x-section-cta

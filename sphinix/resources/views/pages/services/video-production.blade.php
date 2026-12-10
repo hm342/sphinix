@@ -88,6 +88,8 @@
         :steps="$steps"
         note="(Note: Video production timelines may vary depending on project scope, shoot requirements and revision cycles.)" />
 
+    <x-services.category-work service-slug="video" label="Video Production" />
+
     <x-services.other-services current-slug="video" />
 
     <x-section-cta

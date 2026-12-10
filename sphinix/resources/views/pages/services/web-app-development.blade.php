@@ -117,6 +117,8 @@
         :steps="$steps"
         note="(Note: Development process may vary depending on the specific goals, industry, and requirements.)" />
 
+    <x-services.category-work service-slug="dev" label="Web & App" />
+
     <x-services.other-services current-slug="dev" />
 
     <x-section-cta

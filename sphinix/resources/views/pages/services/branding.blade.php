@@ -115,6 +115,8 @@
         heading="The 4-step branding & design process."
         :steps="$steps" />
 
+    <x-services.category-work service-slug="branding" label="Branding & Design" />
+
     <x-services.other-services current-slug="branding" />
 
     <x-section-cta
