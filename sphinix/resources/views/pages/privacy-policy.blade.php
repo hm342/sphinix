@@ -1,15 +1,11 @@
 @php
-    $primaryEmail = $settings['primary_email'] ?? 'info@sphinixmarketing.com';
-    $primaryPhone = $settings['primary_phone'] ?? '+91 7048239155';
-    $headOffice = $settings['head_office_address'] ?? 'B-3, Shantiniketan Complex, Parimal Chowk, Waghawadi Road, Bhavnagar - 364001, Gujarat, India';
-
     $sections = [
         ['id' => 'who-we-are', 'label' => 'Who we are'],
-        ['id' => 'personal-data', 'label' => 'Personal data we collect'],
-        ['id' => 'data-sharing', 'label' => 'Who we share data with'],
-        ['id' => 'data-retention', 'label' => 'How long we retain data'],
-        ['id' => 'data-rights', 'label' => 'Your data rights'],
-        ['id' => 'data-transfers', 'label' => 'Where we send data'],
+        ['id' => 'personal-data', 'label' => 'What personal data we collect'],
+        ['id' => 'data-sharing', 'label' => 'Who we share your data with'],
+        ['id' => 'data-retention', 'label' => 'How long we retain your data'],
+        ['id' => 'data-rights', 'label' => 'What rights you have over your data'],
+        ['id' => 'data-transfers', 'label' => 'Where we send your data'],
         ['id' => 'contact-information', 'label' => 'Your contact information'],
         ['id' => 'additional-information', 'label' => 'Additional information'],
     ];
@@ -21,7 +17,7 @@
                 '@type' => 'WebPage',
                 'name' => 'Privacy Policy — Sphinix Marketing',
                 'url' => route('privacy-policy'),
-                'description' => 'Privacy Policy explaining how Sphinix Marketing collects, uses, retains, and protects personal data submitted through our website.',
+                'description' => 'Privacy Policy for Sphinix Marketing (https://sphinixmarketing.com).',
                 'isPartOf' => ['@id' => url('/').'#website'],
             ],
             [
@@ -36,7 +32,7 @@
 @endphp
 <x-layouts.app
     title="Privacy Policy — Sphinix Marketing"
-    description="Read the Sphinix Marketing Privacy Policy covering inquiry forms, newsletter signups, cookies, embedded content, data retention, rights, and contact information."
+    description="Privacy Policy for Sphinix Marketing (https://sphinixmarketing.com) covering comments, media, cookies, embedded content, data retention, and your rights."
     og-image="images/hero_agency_team.jpg"
     og-image-alt="Sphinix Marketing Privacy Policy"
     :structured-data="$privacySchema"
@@ -54,10 +50,6 @@
             <h1 class="font-display font-extrabold text-[36px] sm:text-[46px] lg:text-[52px] leading-[1.06] tracking-[-0.028em] text-[#18181B] text-balance">
                 Privacy Policy
             </h1>
-
-            <p class="font-body text-[16.5px] sm:text-[17.5px] leading-[1.65] text-[#3F3F46] max-w-[60ch]">
-                How Sphinix Marketing collects, uses, retains, and protects information you share on <strong class="font-semibold text-[#18181B]">sphinixmarketing.com</strong>.
-            </p>
         </div>
     </section>
 
@@ -78,13 +70,12 @@
                 </nav>
             </aside>
 
-            <!-- Right Editorial Legal Copy -->
+            <!-- Right Editorial Legal Copy (Exact copy from sphinixmarketing.com/privacy-policy/) -->
             <div class="lg:col-span-8 flex flex-col divide-y divide-[#E4E4E7] font-body text-[15.5px] leading-[1.75] text-[#3F3F46]">
 
                 <article id="who-we-are" class="pb-8 first:pt-0 flex flex-col gap-3 scroll-mt-28">
                     <h2 class="font-display font-bold text-[24px] leading-[1.2] tracking-[-0.02em] text-[#18181B]">Who we are</h2>
-                    <p>Our website address is: <a href="{{ url('/') }}" class="font-medium text-[#A83300] hover:underline">https://sphinixmarketing.com</a>.</p>
-                    <p>Sphinix Marketing is a digital marketing agency and software studio headquartered in Bhavnagar, Gujarat, India.</p>
+                    <p>Our website address is: https://sphinixmarketing.com.</p>
                 </article>
 
                 <article id="personal-data" class="py-8 flex flex-col gap-6 scroll-mt-28">
@@ -93,7 +84,7 @@
                     <div class="flex flex-col gap-2">
                         <h3 class="font-display font-semibold text-[18px] text-[#18181B]">Comments</h3>
                         <p>When visitors leave comments on the site we collect the data shown in the comments form, and also the visitor’s IP address and browser user agent string to help spam detection.</p>
-                        <p>An anonymised string created from your email address (also called a hash) may be provided to the Gravatar service to see if you are using it. The Gravatar service Privacy Policy is available here: <a href="https://automattic.com/privacy/" target="_blank" rel="noopener noreferrer" class="text-[#A83300] hover:underline">https://automattic.com/privacy/</a>. After approval of your comment, your profile picture is visible to the public in the context of your comment.</p>
+                        <p>An anonymised string created from your email address (also called a hash) may be provided to the Gravatar service to see if you are using it. The Gravatar service Privacy Policy is available here: https://automattic.com/privacy/. After approval of your comment, your profile picture is visible to the public in the context of your comment.</p>
                     </div>
 
                     <div class="flex flex-col gap-2">
@@ -103,112 +94,62 @@
 
                     <div class="flex flex-col gap-2">
                         <h3 class="font-display font-semibold text-[18px] text-[#18181B]">Contact forms</h3>
-                        <p>When you submit our consultation form or newsletter signup, we collect the name, work email address, phone number, selected service, optional message, source page URL, IP address, and browser user agent string so our Bhavnagar team can respond directly to your project inquiry and protect forms against automated spam.</p>
                     </div>
 
                     <div class="flex flex-col gap-2">
                         <h3 class="font-display font-semibold text-[18px] text-[#18181B]">Cookies</h3>
                         <p>If you leave a comment on our site you may opt in to saving your name, email address and website in cookies. These are for your convenience so that you do not have to fill in your details again when you leave another comment. These cookies will last for one year.</p>
                         <p>If you visit our login page, we will set a temporary cookie to determine if your browser accepts cookies. This cookie contains no personal data and is discarded when you close your browser.</p>
-                        <p>When administrators sign in, we also set encrypted HTTP-only session and CSRF protection cookies to keep login state secure across requests. If you select “Keep me signed in”, your login session persists according to the configured session lifetime. If you log out of your account, the session cookies are invalidated.</p>
-                        <p>If you edit or publish content in the CMS, temporary session tokens protect form submissions and expire after the session ends.</p>
+                        <p>When you log in, we will also set up several cookies to save your login information and your screen display choices. Login cookies last for two days, and screen options cookies last for a year. If you select “Remember Me”, your login will persist for two weeks. If you log out of your account, the login cookies will be removed.</p>
+                        <p>If you edit or publish an article, an additional cookie will be saved in your browser. This cookie includes no personal data and simply indicates the post ID of the article you just edited. It expires after 1 day.</p>
                     </div>
 
                     <div class="flex flex-col gap-2">
                         <h3 class="font-display font-semibold text-[18px] text-[#18181B]">Embedded content from other websites</h3>
-                        <p>Articles and case studies on this site may include embedded content (e.g. videos, images, articles, etc.). Embedded content from other websites behaves in the exact same way as if the visitor has visited the other website.</p>
+                        <p>Articles on this site may include embedded content (e.g. videos, images, articles, etc.). Embedded content from other websites behaves in the exact same way as if the visitor has visited the other website.</p>
                         <p>These websites may collect data about you, use cookies, embed additional third-party tracking, and monitor your interaction with that embedded content, including tracking your interaction with the embedded content if you have an account and are logged in to that website.</p>
                     </div>
 
                     <div class="flex flex-col gap-2">
                         <h3 class="font-display font-semibold text-[18px] text-[#18181B]">Analytics</h3>
-                        <p>We review aggregated website traffic and campaign performance metrics to understand service demand and improve page speed and usability without selling visitor browsing profiles.</p>
                     </div>
                 </article>
 
                 <article id="data-sharing" class="py-8 flex flex-col gap-3 scroll-mt-28">
                     <h2 class="font-display font-bold text-[24px] leading-[1.2] tracking-[-0.02em] text-[#18181B]">Who we share your data with</h2>
-                    <p>We do not sell, rent, or trade visitor or client inquiry data to third-party brokers. Information submitted through inquiry or newsletter forms is accessed only by authorized Sphinix Marketing team members and essential hosting/infrastructure providers bound by confidentiality.</p>
                 </article>
 
                 <article id="data-retention" class="py-8 flex flex-col gap-3 scroll-mt-28">
                     <h2 class="font-display font-bold text-[24px] leading-[1.2] tracking-[-0.02em] text-[#18181B]">How long we retain your data</h2>
                     <p>If you leave a comment, the comment and its metadata are retained indefinitely. This is so we can recognise and approve any follow-up comments automatically instead of holding them in a moderation queue.</p>
-                    <p>For consultation inquiries and newsletter subscribers, we retain records for as long as needed to handle active business communication, provide requested updates, or comply with legal and accounting obligations, until you request removal.</p>
                     <p>For users that register on our website (if any), we also store the personal information they provide in their user profile. All users can see, edit, or delete their personal information at any time (except they cannot change their username). Website administrators can also see and edit that information.</p>
                 </article>
 
                 <article id="data-rights" class="py-8 flex flex-col gap-3 scroll-mt-28">
                     <h2 class="font-display font-bold text-[24px] leading-[1.2] tracking-[-0.02em] text-[#18181B]">What rights you have over your data</h2>
-                    <p>If you have an account on this site, have left comments, or have submitted an inquiry or newsletter request, you can request to receive an exported file of the personal data we hold about you, including any data you have provided to us. You can also request that we erase any personal data we hold about you. This does not include any data we are obliged to keep for administrative, legal, or security purposes.</p>
+                    <p>If you have an account on this site, or have left comments, you can request to receive an exported file of the personal data we hold about you, including any data you have provided to us. You can also request that we erase any personal data we hold about you. This does not include any data we are obliged to keep for administrative, legal, or security purposes.</p>
                 </article>
 
                 <article id="data-transfers" class="py-8 flex flex-col gap-3 scroll-mt-28">
                     <h2 class="font-display font-bold text-[24px] leading-[1.2] tracking-[-0.02em] text-[#18181B]">Where we send your data</h2>
-                    <p>Visitor comments and form submissions may be checked through automated spam and rate-limit protections and stored on secure application servers.</p>
+                    <p>Visitor comments may be checked through an automated spam detection service.</p>
                 </article>
 
                 <article id="contact-information" class="py-8 flex flex-col gap-3 scroll-mt-28">
                     <h2 class="font-display font-bold text-[24px] leading-[1.2] tracking-[-0.02em] text-[#18181B]">Your contact information</h2>
-                    <p>For any privacy questions, data export requests, or deletion requests, please reach our team directly:</p>
-                    <dl class="mt-2 border-t border-[#E4E4E7] divide-y divide-[#E4E4E7] text-[14.5px]">
-                        <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-2">
-                            <dt class="font-jakarta font-semibold text-[#18181B]">Email</dt>
-                            <dd class="sm:col-span-2">
-                                <a href="mailto:{{ $primaryEmail }}" class="font-medium text-[#A83300] hover:underline">{{ $primaryEmail }}</a>
-                            </dd>
-                        </div>
-                        <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-2">
-                            <dt class="font-jakarta font-semibold text-[#18181B]">Phone</dt>
-                            <dd class="sm:col-span-2 tabular-nums">
-                                <a href="tel:{{ preg_replace('/[^0-9+]/', '', $primaryPhone) }}" class="hover:text-[#A83300]">{{ $primaryPhone }}</a>
-                            </dd>
-                        </div>
-                        <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-2">
-                            <dt class="font-jakarta font-semibold text-[#18181B]">Head Office</dt>
-                            <dd class="sm:col-span-2">{{ $headOffice }}</dd>
-                        </div>
-                    </dl>
                 </article>
 
-                <article id="additional-information" class="pt-8 flex flex-col gap-6 scroll-mt-28">
+                <article id="additional-information" class="pt-8 flex flex-col gap-4 scroll-mt-28">
                     <h2 class="font-display font-bold text-[24px] leading-[1.2] tracking-[-0.02em] text-[#18181B]">Additional information</h2>
-
-                    <div class="flex flex-col gap-2">
-                        <h3 class="font-display font-semibold text-[18px] text-[#18181B]">How we protect your data</h3>
-                        <p>We use HTTPS transport encryption, CSRF request verification, HTTP security headers (including strict Content Security Policy rules), rate-limited form and login endpoints, parameterized database queries, and adaptive bcrypt password hashing for administrative accounts.</p>
-                    </div>
-
-                    <div class="flex flex-col gap-2">
-                        <h3 class="font-display font-semibold text-[18px] text-[#18181B]">What data breach procedures we have in place</h3>
-                        <p>If an unauthorized access incident affecting stored inquiry or account data is identified, we investigate affected logs immediately, revoke compromised credentials, patch the root cause, and notify impacted contacts where appropriate.</p>
-                    </div>
-
-                    <div class="flex flex-col gap-2">
-                        <h3 class="font-display font-semibold text-[18px] text-[#18181B]">What third parties we receive data from</h3>
-                        <p>We do not purchase consumer lead databases or receive personal tracking dossiers from third-party brokers. Inbound inquiries come directly from users who contact us through our site, phone, or WhatsApp.</p>
-                    </div>
-
-                    <div class="flex flex-col gap-2">
-                        <h3 class="font-display font-semibold text-[18px] text-[#18181B]">What automated decision making and/or profiling we do with user data</h3>
-                        <p>We do not perform automated legal or financial profiling decisions on website visitors or consultation leads.</p>
-                    </div>
-
-                    <div class="flex flex-col gap-2">
-                        <h3 class="font-display font-semibold text-[18px] text-[#18181B]">Industry regulatory disclosure requirements</h3>
-                        <p>This Privacy Policy may be updated as applicable digital privacy regulations or Sphinix Marketing services evolve. Inquiries submitted under prior versions remain protected under our core non-sale confidentiality commitment.</p>
-                    </div>
+                    <h3 class="font-display font-semibold text-[18px] text-[#18181B]">How we protect your data</h3>
+                    <h3 class="font-display font-semibold text-[18px] text-[#18181B]">What data breach procedures we have in place</h3>
+                    <h3 class="font-display font-semibold text-[18px] text-[#18181B]">What third parties we receive data from</h3>
+                    <h3 class="font-display font-semibold text-[18px] text-[#18181B]">What automated decision making and/or profiling we do with user data</h3>
+                    <h3 class="font-display font-semibold text-[18px] text-[#18181B]">Industry regulatory disclosure requirements</h3>
                 </article>
 
             </div>
         </div>
     </section>
-
-    <x-section-cta
-        variant="warm"
-        title="Questions about how we handle data?"
-        description="Contact our Bhavnagar team directly to review, export, or remove any inquiry information."
-        primary-label="Contact Our Team"
-        :primary-href="route('contact.show')" />
 
 </x-layouts.app>

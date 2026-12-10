@@ -63,7 +63,7 @@ class SeoAndSecurityTest extends TestCase
         $privacy = $this->get('/privacy-policy');
         $privacy->assertStatus(200);
         $privacy->assertSee('<link rel="canonical" href="'.url('/privacy-policy').'">', false);
-        $privacy->assertSee('info@sphinixmarketing.com', false);
+        $privacy->assertSee('Our website address is: https://sphinixmarketing.com.', false);
         $privacy->assertSee('"@type":"WebPage"', false);
         $home->assertSee(route('privacy-policy'), false);
     }
