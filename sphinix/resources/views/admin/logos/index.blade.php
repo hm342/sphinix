@@ -1,18 +1,18 @@
 <x-admin.layouts.app title="Company Logos — Sphinix CMS" heading="Company Logos (150+ Businesses Carousel)">
     <x-slot:actions>
-        <a href="{{ route('admin.logos.create') }}" class="px-4 py-2 rounded-[6px] bg-[#A83300] hover:bg-[#18181B] text-white font-semibold text-[13.5px] transition-colors">
+        <a href="{{ route('admin.logos.create') }}" class="admin-btn-primary">
             + Add Company Logo
         </a>
     </x-slot:actions>
 
-    <p class="text-[14px] text-[#52525B]">
-        Attach a logo image (PNG, WebP, JPG, or SVG) to any client below. Every active logo marked <strong>Show in Marquee</strong> automatically appears in the <em>“Worked with 150+ businesses.”</em> carousel on the home page.
+    <p class="text-[13.5px] text-[#525252]">
+        Attach a logo image (PNG, WebP, JPG, or SVG) to any client below. Active logos marked <strong>Show in Home Carousel</strong> automatically appear in the <em>“Worked with 150+ businesses.”</em> marquee on the home page.
     </p>
 
-    <div class="bg-white border border-[#E4E4E7] rounded-lg overflow-x-auto">
+    <div class="admin-card overflow-x-auto">
         <table class="w-full text-left border-collapse">
             <thead>
-                <tr class="border-b border-[#E4E4E7] bg-[#FAF9F7] font-jakarta text-[11px] uppercase tracking-[0.06em] text-[#52525B]">
+                <tr class="border-b border-black/[0.08] bg-[#fafafa] text-[12px] font-semibold text-[#525252]">
                     <th class="py-3 px-4">Preview</th>
                     <th class="py-3 px-4">Company</th>
                     <th class="py-3 px-4">Carousel Row</th>
@@ -22,57 +22,59 @@
                     <th class="py-3 px-4 text-right">Actions</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-[#E4E4E7] text-[14px]">
+            <tbody class="divide-y divide-black/[0.06] text-[13.5px]">
                 @forelse ($logos as $logo)
-                    <tr class="hover:bg-[#FAF9F7]">
-                        <td class="py-3 px-4">
-                            <div class="w-28 h-12 rounded border border-[#E4E4E7] bg-white flex items-center justify-center px-2 overflow-hidden">
+                    <tr class="hover:bg-[#fafafa] transition-colors">
+                        <td class="py-3.5 px-4">
+                            <div class="w-28 h-12 rounded-[8px] border border-black/[0.08] bg-white flex items-center justify-center px-2 overflow-hidden">
                                 @if ($logo->logo_url)
                                     <img src="{{ $logo->logo_url }}" alt="{{ $logo->name }}" class="max-h-9 w-auto object-contain">
                                 @else
-                                    <span class="font-jakarta text-[11px] text-[#71717A]">Text Only</span>
+                                    <span class="text-[11.5px] text-[#737373]">Text only</span>
                                 @endif
                             </div>
                         </td>
-                        <td class="py-3 px-4">
-                            <p class="font-semibold text-[#18181B]">{{ $logo->name }}</p>
-                            <p class="text-[12px] text-[#52525B]">{{ $logo->subtitle }}</p>
+                        <td class="py-3.5 px-4">
+                            <p class="font-semibold text-[#171717]">{{ $logo->name }}</p>
+                            @if ($logo->subtitle)
+                                <p class="text-[12px] text-[#737373]">{{ $logo->subtitle }}</p>
+                            @endif
                         </td>
-                        <td class="py-3 px-4 font-jakarta text-[12px]">
-                            {{ $logo->carousel_row === 1 ? 'Row 1 (LTR)' : 'Row 2 (RTL)' }}
+                        <td class="py-3.5 px-4 text-[12.5px] text-[#525252] whitespace-nowrap">
+                            {{ $logo->carousel_row === 1 ? 'Row 1 (Left → Right)' : 'Row 2 (Right → Left)' }}
                         </td>
-                        <td class="py-3 px-4 text-[12.5px]">
+                        <td class="py-3.5 px-4">
                             <div class="flex flex-wrap gap-1.5">
-                                @if (!$logo->is_active)
-                                    <span class="px-2 py-0.5 rounded bg-zinc-200 text-zinc-700 font-jakarta text-[11px]">Hidden</span>
+                                @if (! $logo->is_active)
+                                    <span class="px-2.5 py-0.5 rounded-full bg-[#f4f4f5] text-[#525252] text-[11.5px] font-medium">Hidden</span>
                                 @else
                                     @if ($logo->show_in_marquee)
-                                        <span class="px-2 py-0.5 rounded bg-orange-100 text-[#A83300] font-jakarta text-[11px]">Marquee</span>
+                                        <span class="px-2.5 py-0.5 rounded-full bg-[#FFF4EE] text-[#A83300] text-[11.5px] font-medium">Carousel</span>
                                     @endif
                                     @if ($logo->show_in_directory)
-                                        <span class="px-2 py-0.5 rounded bg-zinc-100 text-[#18181B] font-jakarta text-[11px]">Directory</span>
+                                        <span class="px-2.5 py-0.5 rounded-full bg-[#f4f4f5] text-[#171717] text-[11.5px] font-medium">Directory</span>
                                     @endif
                                 @endif
                             </div>
                         </td>
-                        <td class="py-3 px-4 font-jakarta text-[12px] text-[#52525B]">
+                        <td class="py-3.5 px-4 text-[12.5px] text-[#525252]">
                             {{ $logo->case_study_slug ?: '—' }}
                         </td>
-                        <td class="py-3 px-4 font-jakarta text-[12.5px] tabular-nums">
+                        <td class="py-3.5 px-4 text-[12.5px] text-[#525252] tabular-nums">
                             {{ $logo->sort_order }}
                         </td>
-                        <td class="py-3 px-4 text-right whitespace-nowrap">
+                        <td class="py-3.5 px-4 text-right whitespace-nowrap">
                             <a href="{{ route('admin.logos.edit', $logo) }}" class="text-[13px] font-semibold text-[#A83300] hover:underline mr-3">Edit</a>
                             <form action="{{ route('admin.logos.destroy', $logo) }}" method="POST" class="inline" onsubmit="return confirm('Delete this client logo?');">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="text-[13px] text-[#BA1A1A] hover:underline">Delete</button>
+                                <button type="submit" class="text-[13px] font-medium text-[#dc2626] hover:underline">Delete</button>
                             </form>
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" class="py-10 text-center text-[#52525B]">No company logos added yet.</td>
+                        <td colspan="7" class="py-12 text-center text-[#737373]">No company logos added yet.</td>
                     </tr>
                 @endforelse
             </tbody>
