@@ -117,4 +117,38 @@
             </button>
         </div>
     </form>
+
+    <!-- 4. Admin Account Password & Security -->
+    <form action="{{ route('admin.settings.password') }}" method="POST" class="flex flex-col gap-5 max-w-5xl mt-6">
+        @csrf
+        @method('PUT')
+
+        <section class="admin-card p-6 md:p-7 flex flex-col gap-5">
+            <div class="border-b border-black/[0.08] pb-3">
+                <h2 class="font-display font-semibold text-[17px] text-[#171717]">4. Admin Password &amp; Security</h2>
+                <p class="text-[13px] text-[#525252] mt-0.5">Update your administrator password. Passwords are stored using strong adaptive hashing (bcrypt) and require at least 10 characters with uppercase, lowercase, numbers, and symbols.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <div class="flex flex-col gap-1.5">
+                    <label for="current_password" class="font-semibold text-[13px] text-[#171717]">Current Password *</label>
+                    <input id="current_password" name="current_password" type="password" required autocomplete="current-password" class="admin-input">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                    <label for="new_password" class="font-semibold text-[13px] text-[#171717]">New Strong Password *</label>
+                    <input id="new_password" name="password" type="password" required minlength="10" autocomplete="new-password" class="admin-input">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                    <label for="password_confirmation" class="font-semibold text-[13px] text-[#171717]">Confirm New Password *</label>
+                    <input id="password_confirmation" name="password_confirmation" type="password" required minlength="10" autocomplete="new-password" class="admin-input">
+                </div>
+            </div>
+
+            <div>
+                <button type="submit" class="admin-btn-secondary h-10 px-5 text-[13.5px]">
+                    Update Admin Password
+                </button>
+            </div>
+        </section>
+    </form>
 </x-admin.layouts.app>

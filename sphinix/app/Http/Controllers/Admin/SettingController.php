@@ -7,6 +7,8 @@ use App\Models\SiteSetting;
 use App\Support\Media;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 
 class SettingController extends Controller
@@ -54,5 +56,23 @@ class SettingController extends Controller
         SiteSetting::setMany($validated, 'agency');
 
         return back()->with('status', 'Agency settings updated.');
+    }
+
+    public function updatePassword(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'current_password' => ['required', 'string', 'current_password'],
+            'password' => ['required', 'confirmed', Password::defaults()],
+        ]);
+
+        $user = $request->user();
+        $user->forceFill([
+            'password' => Hash::make($validated['password']),
+        ])->save();
+
+        $request->session()->regenerate();
+        $request->session()->regenerateToken();
+
+        return back()->with('status', 'Admin password updated and securely hashed.');
     }
 }

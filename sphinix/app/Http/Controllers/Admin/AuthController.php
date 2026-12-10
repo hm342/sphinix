@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -24,14 +25,21 @@ class AuthController extends Controller
     public function login(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required', 'string'],
+            'email' => ['required', 'email', 'max:160'],
+            'password' => ['required', 'string', 'max:200'],
         ]);
 
-        $throttleKey = Str::transliterate(Str::lower($credentials['email']).'|'.$request->ip());
+        $email = Str::lower(trim($credentials['email']));
+        $credentials['email'] = $email;
 
-        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
-            $seconds = RateLimiter::availableIn($throttleKey);
+        $throttleKey = Str::transliterate($email.'|'.$request->ip());
+        $ipKey = 'admin-login-ip|'.$request->ip();
+
+        if (RateLimiter::tooManyAttempts($throttleKey, 5) || RateLimiter::tooManyAttempts($ipKey, 20)) {
+            $seconds = max(
+                RateLimiter::availableIn($throttleKey),
+                RateLimiter::availableIn($ipKey)
+            );
 
             return back()
                 ->withInput($request->only('email'))
@@ -40,22 +48,33 @@ class AuthController extends Controller
 
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
             RateLimiter::hit($throttleKey, 60);
+            RateLimiter::hit($ipKey, 900);
 
             return back()
                 ->withInput($request->only('email'))
                 ->withErrors(['email' => 'The provided credentials do not match our records.']);
         }
 
-        if (! $request->user()?->is_admin) {
+        $user = $request->user();
+
+        if (! $user || ! $user->is_admin) {
             Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
             RateLimiter::hit($throttleKey, 60);
+            RateLimiter::hit($ipKey, 900);
 
             return back()
                 ->withInput($request->only('email'))
                 ->withErrors(['email' => 'This account does not have admin access.']);
         }
 
+        if (Hash::needsRehash($user->password)) {
+            $user->forceFill(['password' => Hash::make($credentials['password'])])->save();
+        }
+
         RateLimiter::clear($throttleKey);
+        RateLimiter::clear($ipKey);
         $request->session()->regenerate();
 
         return redirect()->intended(route('admin.dashboard'));

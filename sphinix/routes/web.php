@@ -54,12 +54,18 @@ Route::prefix('insights')->name('insights.')->group(function (): void {
 Route::redirect('/blog', '/insights', 301)->name('blog.redirect');
 
 Route::get('/contact', [ContactController::class, 'show'])->name('contact.show');
-Route::post('/contact', [ContactController::class, 'submit'])->name('contact.submit');
-Route::post('/newsletter', [ContactController::class, 'subscribe'])->name('newsletter.subscribe');
+Route::post('/contact', [ContactController::class, 'submit'])
+    ->middleware('throttle:contact-form')
+    ->name('contact.submit');
+Route::post('/newsletter', [ContactController::class, 'subscribe'])
+    ->middleware('throttle:newsletter-form')
+    ->name('newsletter.subscribe');
 
 Route::prefix('admin')->name('admin.')->group(function (): void {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+    Route::post('/login', [AuthController::class, 'login'])
+        ->middleware('throttle:admin-login')
+        ->name('login.submit');
 
     Route::middleware(['auth', 'admin'])->group(function (): void {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
@@ -85,5 +91,6 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
 
         Route::get('settings', [AdminSettingController::class, 'edit'])->name('settings.edit');
         Route::put('settings', [AdminSettingController::class, 'update'])->name('settings.update');
+        Route::put('settings/password', [AdminSettingController::class, 'updatePassword'])->name('settings.password');
     });
 });
