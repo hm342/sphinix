@@ -92,6 +92,8 @@
         heading="The 6-step email marketing process."
         :steps="$steps" />
 
+    <x-services.category-work service-slug="email" label="Email Marketing" />
+
     <x-services.other-services current-slug="email" />
 
     <x-section-cta

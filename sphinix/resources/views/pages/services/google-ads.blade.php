@@ -104,6 +104,8 @@
         :steps="$steps"
         note="(Note: Google Ads campaign process may vary depending on the specific goals and requirements.)" />
 
+    <x-services.category-work service-slug="google-ads" label="Google Ads" />
+
     <x-services.other-services current-slug="google-ads" />
 
     <x-section-cta

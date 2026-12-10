@@ -126,6 +126,8 @@
         </div>
     </section>
 
+    <x-services.category-work service-slug="seo" label="SEO" />
+
     <x-services.other-services current-slug="seo" />
 
     <x-section-cta

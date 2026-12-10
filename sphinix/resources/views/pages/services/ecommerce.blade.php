@@ -124,6 +124,8 @@
         :steps="$steps"
         note="(Note: Listing and optimization process may vary depending on marketplace policies and product category requirements.)" />
 
+    <x-services.category-work service-slug="ecommerce" label="E-Commerce" />
+
     <x-services.other-services current-slug="ecommerce" />
 
     <x-section-cta

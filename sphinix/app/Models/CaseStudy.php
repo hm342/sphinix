@@ -6,6 +6,7 @@ use App\Support\Media;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
 
 class CaseStudy extends Model
 {
@@ -15,6 +16,17 @@ class CaseStudy extends Model
         'ecommerce' => 'Retail & E-Commerce',
         'industrial' => 'Manufacturing & Trade',
         'jewelry' => 'Jewelry & Lifestyle',
+    ];
+
+    public const SERVICE_LABELS = [
+        'social-media' => 'Social Media Marketing',
+        'seo' => 'SEO & Organic',
+        'google-ads' => 'Google Ads',
+        'branding' => 'Branding & Design',
+        'video' => 'Video Production',
+        'ecommerce' => 'E-Commerce Management',
+        'email' => 'Email Marketing',
+        'dev' => 'Web & App Development',
     ];
 
     protected $fillable = [
@@ -51,6 +63,56 @@ class CaseStudy extends Model
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('is_published', true)->orderBy('sort_order')->orderBy('id');
+    }
+
+    public function scopeForService(Builder $query, string $serviceSlug): Builder
+    {
+        return $query->whereExists(function ($sub) use ($serviceSlug): void {
+            $sub->selectRaw('1')
+                ->from('case_study_service')
+                ->whereColumn('case_study_service.case_study_id', 'case_studies.id')
+                ->where('case_study_service.service_slug', $serviceSlug);
+        });
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    public function getServiceSlugsAttribute(): array
+    {
+        if (! $this->exists) {
+            return [];
+        }
+
+        return DB::table('case_study_service')
+            ->where('case_study_id', $this->id)
+            ->pluck('service_slug')
+            ->all();
+    }
+
+    /**
+     * @param  array<int, string>  $serviceSlugs
+     */
+    public function syncServices(array $serviceSlugs): void
+    {
+        if (! $this->exists) {
+            return;
+        }
+
+        $clean = array_values(array_unique(array_filter(array_map('strval', $serviceSlugs))));
+
+        DB::table('case_study_service')->where('case_study_id', $this->id)->delete();
+
+        if ($clean === []) {
+            return;
+        }
+
+        $rows = array_map(fn (string $slug): array => [
+            'case_study_id' => $this->id,
+            'service_slug' => $slug,
+        ], $clean);
+
+        DB::table('case_study_service')->insert($rows);
     }
 
     public function getCoverUrlAttribute(): ?string

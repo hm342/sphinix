@@ -2,10 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Models\CaseStudy;
 use App\Models\ClientLogo;
 use App\Models\ContactInquiry;
 use App\Models\Insight;
 use App\Models\NewsletterSubscriber;
+use App\Models\SiteSetting;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -178,5 +180,110 @@ class BackendCmsTest extends TestCase
             ->assertRedirect();
 
         $this->get('/')->assertSee('175+');
+    }
+
+    public function test_admin_can_upload_preserve_and_remove_company_profile_pdf(): void
+    {
+        Storage::fake('public');
+
+        $this->get('/')->assertDontSee('Download Company Profile');
+        $this->get('/about')->assertDontSee('Download Company Profile');
+        $this->get('/company-profile/download')->assertStatus(404);
+
+        $basePayload = [
+            'years_label' => '9+',
+            'clients_count_label' => '150+',
+            'projects_count_label' => '700+',
+            'industries_count_label' => '15+',
+            'primary_email' => 'info@sphinixmarketing.com',
+            'primary_phone' => '+91 7048239155',
+            'studio_phone' => '+91 9081711900',
+            'whatsapp_number' => '917048239155',
+            'head_office_address' => 'Parimal Chowk, Bhavnagar',
+            'studio_address' => 'Mokhdaji Circle, Bhavnagar',
+            'studio_hours' => 'Mon - Sat · 10 AM - 7 PM',
+            'agency_reel_url' => '',
+        ];
+
+        $pdfFile = UploadedFile::fake()->create('company-profile.pdf', 120, 'application/pdf');
+
+        $this->actingAs($this->admin)
+            ->put('/admin/settings', array_merge($basePayload, ['company_profile_pdf' => $pdfFile]))
+            ->assertRedirect();
+
+        $storedPath = SiteSetting::getValue('company_profile_pdf');
+        $this->assertNotEmpty($storedPath);
+        Storage::disk('public')->assertExists($storedPath);
+
+        $this->get('/')->assertSee('Download Company Profile');
+        $this->get('/about')->assertSee('Download Company Profile');
+
+        $download = $this->get('/company-profile/download');
+        $download->assertStatus(200);
+        $this->assertStringContainsString('Sphinix-Marketing-Company-Profile.pdf', (string) $download->headers->get('content-disposition'));
+
+        // Updating unrelated setting preserves uploaded PDF
+        $this->actingAs($this->admin)
+            ->put('/admin/settings', array_merge($basePayload, ['clients_count_label' => '160+']))
+            ->assertRedirect();
+
+        $this->assertSame($storedPath, SiteSetting::getValue('company_profile_pdf'));
+        Storage::disk('public')->assertExists($storedPath);
+
+        // Removing brochure deletes file and hides public button
+        $this->actingAs($this->admin)
+            ->put('/admin/settings', array_merge($basePayload, ['remove_company_profile' => '1']))
+            ->assertRedirect();
+
+        $this->assertSame('', SiteSetting::getValue('company_profile_pdf'));
+        Storage::disk('public')->assertMissing($storedPath);
+        $this->get('/')->assertDontSee('Download Company Profile');
+        $this->get('/about')->assertDontSee('Download Company Profile');
+        $this->get('/company-profile/download')->assertStatus(404);
+    }
+
+    public function test_service_pages_display_assigned_case_studies_managed_in_admin(): void
+    {
+        Storage::fake('public');
+
+        $serviceRoutes = [
+            '/services/social-media-marketing' => 'Recent Social Media projects.',
+            '/services/seo' => 'Recent SEO projects.',
+            '/services/google-ads' => 'Recent Google Ads projects.',
+            '/services/branding' => 'Recent Branding &amp; Design projects.',
+            '/services/video-production' => 'Recent Video Production projects.',
+            '/services/ecommerce' => 'Recent E-Commerce projects.',
+            '/services/email-marketing' => 'Recent Email Marketing projects.',
+            '/services/web-app-development' => 'Recent Web &amp; App projects.',
+        ];
+
+        foreach ($serviceRoutes as $uri => $heading) {
+            $this->get($uri)->assertStatus(200)->assertSee($heading, false);
+        }
+
+        $cover = UploadedFile::fake()->create('solar-cover.png', 20, 'image/png');
+
+        $this->actingAs($this->admin)
+            ->post('/admin/work', [
+                'name' => 'Apex Solar Tech',
+                'slug' => 'apex-solar-tech',
+                'industry' => 'Clean Energy',
+                'category_list' => ['industrial'],
+                'service_slugs' => ['seo', 'email'],
+                'services_delivered' => 'Technical SEO & Lifecycle Email Flows',
+                'description' => 'Organic lead growth for Apex Solar Tech.',
+                'summary' => 'Rebuilt site architecture and lead nurture automation.',
+                'sort_order' => 0,
+                'is_published' => '1',
+                'cover_image' => $cover,
+            ])
+            ->assertRedirect();
+
+        $created = CaseStudy::query()->where('slug', 'apex-solar-tech')->firstOrFail();
+        $this->assertEqualsCanonicalizing(['seo', 'email'], $created->service_slugs);
+
+        $this->get('/services/seo')->assertStatus(200)->assertSee('Apex Solar Tech');
+        $this->get('/services/email-marketing')->assertStatus(200)->assertSee('Apex Solar Tech');
+        $this->get('/services/video-production')->assertStatus(200)->assertDontSee('Apex Solar Tech');
     }
 }

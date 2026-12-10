@@ -9,7 +9,9 @@ use App\Models\Insight;
 use App\Models\Service;
 use App\Models\SiteSetting;
 use App\Models\Testimonial;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\Response;
 
 class PageController extends Controller
 {
@@ -66,6 +68,25 @@ class PageController extends Controller
         return view('pages.about', [
             'settings' => SiteSetting::allMap(),
         ]);
+    }
+
+    public function downloadCompanyProfile(): Response
+    {
+        $path = ltrim((string) SiteSetting::getValue('company_profile_pdf', ''), '/');
+        abort_if($path === '', 404);
+
+        $filename = 'Sphinix-Marketing-Company-Profile.pdf';
+        $headers = ['Content-Type' => 'application/pdf'];
+
+        if (Storage::disk('public')->exists($path)) {
+            return Storage::disk('public')->download($path, $filename, $headers);
+        }
+
+        if (is_file(public_path($path))) {
+            return response()->download(public_path($path), $filename, $headers);
+        }
+
+        abort(404);
     }
 
     public function services(): View
