@@ -217,10 +217,14 @@
 #site-header.header-solid,
 #site-header.header-scrolled {
     height: 88px;
-    background-color: rgba(255, 255, 255, 0.85);
-    backdrop-filter: saturate(180%) blur(5px);
-    -webkit-backdrop-filter: saturate(180%) blur(5px);
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
     border-bottom-color: rgba(136, 136, 137, 0.14);
+}
+
+#side-menu-panel {
+    transition-timing-function: var(--ease-editorial);
 }
 
 #nav-pill {

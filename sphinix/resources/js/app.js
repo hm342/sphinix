@@ -6,26 +6,78 @@
     function initNavigation() {
         const siteHeader = document.getElementById('site-header');
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
         const mobileMenu = document.getElementById('mobile-menu');
+        const sideMenuBackdrop = document.getElementById('side-menu-backdrop');
+        const sideMenuPanel = document.getElementById('side-menu-panel');
+        const sideMenuClose = document.getElementById('side-menu-close');
+        let sideMenuCloseTimer = null;
+
+        function isSideMenuOpen() {
+            return Boolean(mobileMenu && !mobileMenu.classList.contains('hidden'));
+        }
 
         function updateHeader() {
             if (!siteHeader) return;
-            const mobileOpen = mobileMenu && !mobileMenu.classList.contains('hidden');
-            siteHeader.classList.toggle('header-scrolled', window.scrollY > 16 || mobileOpen);
+            siteHeader.classList.toggle('header-scrolled', window.scrollY > 16 || isSideMenuOpen());
+        }
+
+        function openSideMenu() {
+            if (!mobileMenu || !sideMenuPanel || !sideMenuBackdrop || !mobileMenuBtn) return;
+            clearTimeout(sideMenuCloseTimer);
+            mobileMenu.classList.remove('hidden');
+            mobileMenu.setAttribute('aria-hidden', 'false');
+            mobileMenuBtn.classList.add('is-open');
+            mobileMenuBtn.setAttribute('aria-expanded', 'true');
+            document.body.classList.add('overflow-hidden');
+            updateHeader();
+
+            requestAnimationFrame(() => {
+                sideMenuBackdrop.classList.remove('opacity-0');
+                sideMenuBackdrop.classList.add('opacity-100');
+                sideMenuPanel.classList.remove('-translate-x-full');
+                sideMenuPanel.classList.add('translate-x-0');
+            });
+
+            if (sideMenuClose) {
+                setTimeout(() => sideMenuClose.focus(), 80);
+            }
+        }
+
+        function closeSideMenu() {
+            if (!mobileMenu || !sideMenuPanel || !sideMenuBackdrop || !mobileMenuBtn || !isSideMenuOpen()) return;
+            sideMenuBackdrop.classList.add('opacity-0');
+            sideMenuBackdrop.classList.remove('opacity-100');
+            sideMenuPanel.classList.add('-translate-x-full');
+            sideMenuPanel.classList.remove('translate-x-0');
+            mobileMenuBtn.classList.remove('is-open');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            mobileMenu.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('overflow-hidden');
+
+            const delay = reducedMotionQuery.matches ? 0 : 260;
+            clearTimeout(sideMenuCloseTimer);
+            sideMenuCloseTimer = setTimeout(() => {
+                mobileMenu.classList.add('hidden');
+                updateHeader();
+            }, delay);
         }
 
         window.addEventListener('scroll', updateHeader, { passive: true });
         updateHeader();
 
-        if (mobileMenuBtn && mobileMenu && mobileMenuIcon) {
+        if (mobileMenuBtn && mobileMenu) {
             mobileMenuBtn.addEventListener('click', () => {
-                const isOpen = !mobileMenu.classList.contains('hidden');
-                mobileMenu.classList.toggle('hidden', isOpen);
-                mobileMenuBtn.classList.toggle('is-open', !isOpen);
-                mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
-                updateHeader();
+                isSideMenuOpen() ? closeSideMenu() : openSideMenu();
             });
+        }
+        if (sideMenuClose) {
+            sideMenuClose.addEventListener('click', () => {
+                closeSideMenu();
+                mobileMenuBtn?.focus();
+            });
+        }
+        if (sideMenuBackdrop) {
+            sideMenuBackdrop.addEventListener('click', closeSideMenu);
         }
 
         const mobileServicesBtn = document.getElementById('mobile-services-btn');
@@ -38,6 +90,7 @@
                 mobileServicesPanel.classList.toggle('flex', !isOpen);
                 mobileServicesPanel.classList.toggle('flex-col', !isOpen);
                 mobileServicesChevron.style.transform = isOpen ? '' : 'rotate(180deg)';
+                mobileServicesBtn.setAttribute('aria-expanded', String(!isOpen));
             });
         }
 
@@ -87,11 +140,9 @@
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
                     closeMega();
-                    if (mobileMenu && mobileMenuBtn && !mobileMenu.classList.contains('hidden')) {
-                        mobileMenu.classList.add('hidden');
-                        mobileMenuBtn.classList.remove('is-open');
-                        mobileMenuBtn.setAttribute('aria-expanded', 'false');
-                        updateHeader();
+                    if (isSideMenuOpen()) {
+                        closeSideMenu();
+                        mobileMenuBtn?.focus();
                     }
                 }
             });
