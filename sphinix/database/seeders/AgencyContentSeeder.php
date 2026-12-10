@@ -71,26 +71,32 @@ class AgencyContentSeeder extends Seeder
             'aabo' => [
                 'services' => 'Brand Visuals, Social Media Creatives, Campaign Reels & Product Launch',
                 'summary' => 'Creative campaign production, digital product storytelling, and social poster systems crafted by Sphinix Marketing for aabo.',
+                'service_slugs' => ['social-media', 'branding', 'video', 'dev'],
             ],
             'weconnect-care' => [
                 'services' => 'Healthcare Video Production, Social Media Management & Lead Campaigns',
                 'summary' => 'Patient-centric healthcare communication, video showcase reels, and awareness creatives built with WeConnect Care.',
+                'service_slugs' => ['social-media', 'google-ads', 'video', 'email'],
             ],
             'saurashtra-group' => [
                 'services' => 'Industrial Branding, Corporate Collateral & Digital Presence',
                 'summary' => 'Structured corporate visual identity, product showcase creatives, and multi-channel communication for Saurashtra Group.',
+                'service_slugs' => ['seo', 'branding', 'dev', 'email'],
             ],
             'veer-jewellers' => [
                 'services' => 'Jewelry Photography Direction, Festive Reels & Meta Ad Creatives',
                 'summary' => 'Collection showcase posters, festive campaign visuals, and social media storytelling tailored for Veer Jewellers.',
+                'service_slugs' => ['social-media', 'video', 'ecommerce', 'google-ads'],
             ],
             'kothari-agencies' => [
                 'services' => 'Trade Marketing Creatives, Catalog Visuals & Digital Campaigns',
                 'summary' => 'Consistent trade branding, dealer communication posters, and campaign visuals delivered for Kothari Agencies.',
+                'service_slugs' => ['seo', 'google-ads', 'ecommerce', 'branding'],
             ],
             'riyom-jewels' => [
                 'services' => 'Editorial Jewelry Creatives, Social Calendars & Campaign Posters',
                 'summary' => 'Refined jewelry campaign direction, seasonal posters, and social media creative assets for Riyom Jewels.',
+                'service_slugs' => ['social-media', 'branding', 'ecommerce', 'seo'],
             ],
         ];
 
@@ -117,6 +123,10 @@ class AgencyContentSeeder extends Seeder
                     'sort_order' => $index,
                 ]
             );
+
+            if ($caseStudy->service_slugs === [] && isset($meta['service_slugs'])) {
+                $caseStudy->syncServices($meta['service_slugs']);
+            }
 
             if ($caseStudy->slides()->count() === 0) {
                 foreach ($item['slides'] as $slideIdx => $slidePath) {
