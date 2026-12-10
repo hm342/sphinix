@@ -110,7 +110,7 @@
                         </div>
                         <form action="{{ route('admin.logout') }}" method="POST">
                             @csrf
-                            <button type="submit" class="h-8 px-2.5 rounded-[6px] border border-white/[0.12] text-[12px] font-medium text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#19191b] transition-colors">
+                            <button type="submit" class="h-8 px-2.5 rounded-[6px] border border-white/[0.12] text-[12px] font-medium text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#19191b] whitespace-nowrap shrink-0 transition-colors">
                                 Sign out
                             </button>
                         </form>
@@ -125,7 +125,7 @@
                 </div>
                 <form action="{{ route('admin.logout') }}" method="POST">
                     @csrf
-                    <button type="submit" class="h-8 px-2.5 rounded-[6px] border border-white/[0.12] text-[12px] font-medium text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#19191b] transition-colors">
+                    <button type="submit" class="h-8 px-2.5 rounded-[6px] border border-white/[0.12] text-[12px] font-medium text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#19191b] whitespace-nowrap shrink-0 transition-colors">
                         Sign out
                     </button>
                 </form>
