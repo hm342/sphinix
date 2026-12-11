@@ -24,16 +24,10 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 border-t border-[#888889]/[0.18]">
-            @foreach ($items as $idx => $item)
-                @php
-                    $num = $item['num'] ?? str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT);
-                @endphp
-                <div class="py-7 border-b border-[#888889]/[0.18] flex items-start gap-5">
-                    <span class="font-jakarta font-semibold text-[13px] text-[#A83300] tabular-nums pt-1 w-6 shrink-0" aria-hidden="true">{{ $num }}</span>
-                    <div class="flex flex-col gap-2">
-                        <h3 class="font-display font-semibold text-[20px] leading-[1.25] tracking-[-0.015em] text-[#24252C]">{{ $item['title'] }}</h3>
-                        <p class="font-jakarta text-[15px] leading-[1.65] text-[#262722]/75">{{ $item['desc'] }}</p>
-                    </div>
+            @foreach ($items as $item)
+                <div class="py-7 border-b border-[#888889]/[0.18] flex flex-col gap-2">
+                    <h3 class="font-display font-semibold text-[20px] leading-[1.25] tracking-[-0.015em] text-[#24252C]">{{ $item['title'] }}</h3>
+                    <p class="font-jakarta text-[15px] leading-[1.65] text-[#262722]/75">{{ $item['desc'] }}</p>
                 </div>
             @endforeach
         </div>

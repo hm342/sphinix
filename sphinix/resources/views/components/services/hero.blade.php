@@ -30,10 +30,9 @@
             </p>
 
             @if (count($partnerBadges) > 0)
-                <div class="hero-pose-2 flex flex-wrap items-center gap-3 pt-0.5">
+                <div class="hero-pose-2 flex flex-wrap items-center gap-2.5 pt-0.5">
                     @foreach ($partnerBadges as $badge)
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-white border border-[#888889]/[0.18] font-jakarta text-[12px] font-semibold text-[#24252C]">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#E5652F]" aria-hidden="true"></span>
+                        <span class="inline-flex items-center px-3 py-1 rounded-[8px] bg-white border border-[#888889]/[0.18] font-jakarta text-[12px] font-semibold text-[#24252C]">
                             {{ $badge }}
                         </span>
                     @endforeach

@@ -37,10 +37,7 @@
                                     aria-expanded="{{ $isOpen ? 'true' : 'false' }}"
                                     aria-controls="panel-{{ $svc->slug }}"
                                     class="service-trigger w-full py-5 sm:py-6 flex items-center justify-between gap-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5652F] rounded-sm">
-                                <span class="flex items-baseline gap-4 min-w-0">
-                                    <span class="font-jakarta font-semibold text-[12.5px] text-[#A83300] tabular-nums shrink-0">{{ str_pad((string) ($svc->num ?? ($idx + 1)), 2, '0', STR_PAD_LEFT) }}</span>
-                                    <span class="service-title font-display font-semibold text-[22px] sm:text-[25px] lg:text-[27px] leading-[1.18] tracking-[-0.02em] text-[#24252C]">{{ $svc->title }}</span>
-                                </span>
+                                <span class="service-title font-display font-semibold text-[22px] sm:text-[25px] lg:text-[27px] leading-[1.18] tracking-[-0.02em] text-[#24252C]">{{ $svc->title }}</span>
                                 <span class="service-toggle-icon inline-flex items-center justify-center w-6 h-6 shrink-0" aria-hidden="true">
                                     <span class="material-symbols-outlined text-[22px] font-light">add</span>
                                 </span>
@@ -48,14 +45,16 @@
 
                             <div id="panel-{{ $svc->slug }}" class="service-panel">
                                 <div class="service-panel-inner">
-                                    <div class="pb-8 pt-1 pl-9 pr-2 flex flex-col gap-5 max-w-[60ch]">
+                                    <div class="pb-8 pt-1 pr-2 flex flex-col gap-5 max-w-[60ch]">
                                         <p class="font-jakarta text-[15.5px] leading-[1.65] text-[#262722]/80">
                                             {{ $svc->full_desc }}
                                         </p>
                                         <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
                                             @foreach ($svc->features ?? [] as $feature)
                                                 <li class="flex items-start gap-2.5 font-jakarta text-[14px] leading-[1.5] text-[#24252C]">
-                                                    <span class="w-1.5 h-1.5 rounded-full bg-[#E5652F] mt-[7px] shrink-0" aria-hidden="true"></span>
+                                                    <svg class="w-4 h-4 text-[#A83300] mt-[3px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                        <path d="M5 12.5l4.5 4.5L19 7"/>
+                                                    </svg>
                                                     <span>{{ $feature }}</span>
                                                 </li>
                                             @endforeach

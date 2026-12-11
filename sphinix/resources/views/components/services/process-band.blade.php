@@ -26,12 +26,8 @@
         </div>
 
         <div class="grid grid-cols-1 {{ $colsClass }} gap-x-10 gap-y-10">
-            @foreach ($steps as $idx => $step)
-                @php
-                    $num = $step['num'] ?? str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT);
-                @endphp
+            @foreach ($steps as $step)
                 <div class="pt-6 border-t border-white/[0.14] flex flex-col gap-2.5">
-                    <span class="font-jakarta font-semibold text-[13px] text-[#E5652F] tabular-nums">{{ $num }}</span>
                     <h3 class="font-display font-semibold text-[19px] leading-[1.25] tracking-[-0.015em] text-white">{{ $step['title'] }}</h3>
                     <p class="font-jakarta text-[14.5px] leading-[1.6] text-white/75">{{ $step['desc'] }}</p>
                 </div>

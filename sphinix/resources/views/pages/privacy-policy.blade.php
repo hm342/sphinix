@@ -61,10 +61,9 @@
             <aside class="lg:col-span-4 lg:sticky lg:top-28 border-t lg:border-t-0 lg:border-r border-[#E4E4E7] pt-5 lg:pt-0 lg:pr-8 flex flex-col gap-3">
                 <span class="font-jakarta text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#A83300]">On this page</span>
                 <nav aria-label="Privacy policy sections" class="flex flex-col gap-2">
-                    @foreach ($sections as $idx => $sec)
-                        <a href="#{{ $sec['id'] }}" class="font-jakarta text-[14px] text-[#52525B] hover:text-[#A83300] py-1 flex items-center gap-2.5 transition-colors">
-                            <span class="tabular-nums text-[12px] text-[#71717A]">{{ str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) }}</span>
-                            <span>{{ $sec['label'] }}</span>
+                    @foreach ($sections as $sec)
+                        <a href="#{{ $sec['id'] }}" class="font-jakarta text-[14px] text-[#52525B] hover:text-[#A83300] py-1 transition-colors">
+                            {{ $sec['label'] }}
                         </a>
                     @endforeach
                 </nav>

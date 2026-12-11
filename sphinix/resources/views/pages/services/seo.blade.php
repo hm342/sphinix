@@ -68,9 +68,8 @@
             </div>
 
             <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8 border-t border-[#888889]/[0.18]">
-                @foreach ($benefits as $idx => $benefit)
+                @foreach ($benefits as $benefit)
                     <div class="py-6 border-b border-[#888889]/[0.18] flex flex-col gap-2">
-                        <span class="font-jakarta font-semibold text-[12px] text-[#A83300] tabular-nums">{{ $benefit['num'] }}</span>
                         <h3 class="font-display font-semibold text-[19px] leading-[1.25] text-[#24252C]">{{ $benefit['title'] }}</h3>
                         <p class="font-jakarta text-[14.5px] leading-[1.6] text-[#262722]/75">{{ $benefit['desc'] }}</p>
                     </div>
