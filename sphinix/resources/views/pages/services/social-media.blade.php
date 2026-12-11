@@ -49,69 +49,31 @@
     ]"
     active-nav="services">
 
-    <!-- Warm Split Social Media Hero -->
-    <section class="bg-[#F7F6F4] pt-32 pb-16 lg:pt-36 lg:pb-20 px-6 border-b border-[#E4E4E7]">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div class="lg:col-span-7 flex flex-col gap-6">
-                <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-jakarta text-[12px] text-[#71717A]">
-                    <a href="{{ route('home') }}" class="hover:text-[#A83300]">Home</a>
-                    <span>/</span>
-                    <a href="{{ route('services.index') }}" class="hover:text-[#A83300]">Services</a>
-                    <span>/</span>
-                    <span class="text-[#18181B]">Social Media</span>
-                </nav>
+    <x-services.hero
+        service-num="01"
+        service-name="Social Media"
+        headline="Social media built around"
+        accent-word="consistent content & ads."
+        description="Monthly content calendars, studio-shot reels, motion posts, paid Meta/LinkedIn campaigns, and daily profile handling."
+        cta-label="Request Social Review"
+        :partner-badges="['Meta Business Partner', 'LinkedIn Certified Marketing Partner']"
+        image="images/svc_01_social.jpg"
+        image-alt="Social media content calendar and reels workflow illustration" />
 
-                <h1 class="font-display font-extrabold text-[34px] sm:text-[44px] lg:text-[50px] leading-[1.06] tracking-[-0.028em] text-[#18181B] text-balance">
-                    Social media built around <span class="text-[#E85D2A]">consistent content &amp; ads.</span>
-                </h1>
-
-                <p class="font-body text-[17px] leading-[1.6] text-[#52525B] max-w-[52ch]">
-                    Monthly content calendars, studio-shot reels, motion posts, paid Meta/LinkedIn campaigns, and daily profile handling.
-                </p>
-
-                <div class="flex flex-wrap items-center gap-4 pt-2">
-                    <a href="{{ route('contact.show') }}" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[6px] bg-[#A83300] hover:bg-[#18181B] text-white font-semibold text-[15px] transition-colors">
-                        <span>Request Social Review</span>
-                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
-                    </a>
-                    <span class="font-jakarta text-[12px] text-[#52525B]">Meta Business Partner · LinkedIn Certified Marketing Partner</span>
-                </div>
-            </div>
-
-            <div class="lg:col-span-5 flex items-center justify-center">
-                <img src="{{ asset('images/svc_01_social.jpg') }}" alt="Social media content calendar and reels workflow illustration" class="w-full max-w-[440px] h-auto object-contain" style="mix-blend-mode: multiply; filter: brightness(1.03) contrast(1.03);" loading="eager" decoding="async">
-            </div>
-        </div>
-    </section>
-
-    <!-- 4 Core Strengths -->
-    <section class="py-20 px-6 bg-light-surface border-b border-light-outline-variant">
-        <div class="max-w-7xl mx-auto flex flex-col gap-12">
-            <div class="flex flex-col gap-3 max-w-2xl">
-                <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
-                    How our social team runs client accounts.
-                </h2>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                @foreach ($strengths as $idx => $item)
-                    <div data-reveal style="--stagger: {{ $idx }};" class="p-8 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-3">
-                        <h3 class="font-title text-title-md text-light-on-surface">{{ $item['title'] }}</h3>
-                        <p class="font-body text-body-md text-light-on-surface-variant">{{ $item['desc'] }}</p>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
+    <x-services.scope-index
+        eyebrow="Account Foundations"
+        heading="How our social team runs"
+        accent-word="client accounts."
+        description="Every brand calendar pairs structured creative production with measurable ad tracking."
+        :items="$strengths" />
 
     <!-- Social Media Management: Channels & Deliverables -->
-    <section id="social-channels-included" class="py-16 lg:py-20 px-6 bg-white border-b border-[#888889]/[0.16]">
+    <section id="social-channels-included" class="py-16 lg:py-20 px-6 bg-[#F7F6F4] border-b border-[#888889]/[0.16]">
         <div class="max-w-7xl mx-auto flex flex-col gap-10">
-            <!-- Section Header -->
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-8">
                 <div class="flex flex-col gap-2 max-w-2xl">
                     <span class="font-jakarta font-medium text-[14px] text-[#A83300]">Social Media Management</span>
-                    <h2 class="font-display font-semibold text-[30px] sm:text-[36px] lg:text-[40px] leading-[1.08] tracking-[-0.03em] text-[#24252C] text-balance">
+                    <h2 class="font-display font-semibold text-[30px] sm:text-[36px] leading-[1.08] tracking-[-0.03em] text-[#24252C] text-balance">
                         Channels &amp; deliverables built for consistent growth.
                     </h2>
                 </div>
@@ -120,9 +82,7 @@
                 </p>
             </div>
 
-            <!-- Connected Two-Zone Layout (Zero Nested Card-in-Card) -->
-            <div class="pt-10 border-t border-[#888889]/[0.16] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-start">
-                <!-- Left Zone: Channels Grid -->
+            <div class="pt-10 border-t border-[#888889]/[0.18] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-start">
                 <div class="lg:col-span-6 lg:pr-10 flex flex-col gap-5">
                     <div class="flex items-baseline justify-between gap-4">
                         <h3 class="font-display font-semibold text-[20px] leading-[1.3] tracking-[-0.02em] text-[#24252C]">
@@ -133,8 +93,8 @@
 
                     <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-2 gap-3">
                         @foreach ($channels as $channel)
-                            <div class="group flex items-center gap-2.5 lg:gap-3 px-3 lg:px-4 py-3 rounded-[12px] bg-[#F7F6F4] border border-[#888889]/[0.18] hover:border-[#E5652F]/55 hover:bg-[#FFF9F6] transition-[border-color,background-color] duration-150">
-                                <span class="w-8 h-8 lg:w-9 lg:h-9 rounded-[8px] bg-white border border-[#888889]/[0.16] group-hover:border-[#E5652F]/35 flex items-center justify-center shrink-0 text-[#24252C] transition-colors duration-150" aria-hidden="true">
+                            <div class="group flex items-center gap-2.5 lg:gap-3 px-3 lg:px-4 py-3 rounded-[12px] bg-white border border-[#888889]/[0.18] hover:border-[#E5652F]/55 hover:bg-[#FFF9F6] transition-[border-color,background-color] duration-150">
+                                <span class="w-8 h-8 lg:w-9 lg:h-9 rounded-[8px] bg-[#F7F6F4] border border-[#888889]/[0.14] group-hover:bg-white group-hover:border-[#E5652F]/35 flex items-center justify-center shrink-0 text-[#24252C] transition-colors duration-150" aria-hidden="true">
                                     @if ($channel['logo'])
                                         <img src="{{ asset('images/brands/' . $channel['logo']) }}" alt="" class="w-[18px] h-[18px] object-contain" loading="lazy" decoding="async">
                                     @else
@@ -152,8 +112,7 @@
                     </div>
                 </div>
 
-                <!-- Right Zone: What's Included (Balanced 2-Column Ruled Checklist) -->
-                <div class="lg:col-span-6 lg:border-l lg:border-[#888889]/[0.16] lg:pl-10 pt-8 lg:pt-0 border-t lg:border-t-0 border-[#888889]/[0.16] flex flex-col gap-5">
+                <div class="lg:col-span-6 lg:border-l lg:border-[#888889]/[0.18] lg:pl-10 pt-8 lg:pt-0 border-t lg:border-t-0 border-[#888889]/[0.18] flex flex-col gap-5">
                     <div class="flex items-baseline justify-between gap-4">
                         <h3 class="font-display font-semibold text-[20px] leading-[1.3] tracking-[-0.02em] text-[#24252C]">
                             What’s Included
@@ -161,9 +120,9 @@
                         <span class="font-jakarta text-[13px] font-medium text-[#262722]/60 tabular-nums shrink-0">8 deliverables</span>
                     </div>
 
-                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 border-t border-[#888889]/[0.16]">
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 border-t border-[#888889]/[0.18]">
                         @foreach ($deliverables as $deliv)
-                            <li class="group py-4 min-h-[64px] border-b border-[#888889]/[0.16] hover:border-[#E5652F]/50 flex items-center gap-3 transition-colors duration-150">
+                            <li class="group py-4 min-h-[64px] border-b border-[#888889]/[0.18] hover:border-[#E5652F]/50 flex items-center gap-3 transition-colors duration-150">
                                 <span class="w-6 h-6 rounded-full bg-[#E5652F]/[0.1] text-[#A83300] group-hover:bg-[#E5652F] group-hover:text-white flex items-center justify-center shrink-0 transition-colors duration-150" aria-hidden="true">
                                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M5 12.5l4.5 4.5L19 7"/>
@@ -180,35 +139,17 @@
         </div>
     </section>
 
-    <!-- 6-Step Process (Dark Editorial Band) -->
-    <section class="py-20 px-6 bg-[#18181B] text-white border-b border-[#27272A]">
-        <div class="max-w-7xl mx-auto flex flex-col gap-12">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                <div class="flex flex-col gap-2 max-w-2xl">
-                    <h2 class="font-display font-bold text-[30px] sm:text-[36px] leading-[1.12] tracking-[-0.025em] text-white text-balance">
-                        The 6-step social media process.
-                    </h2>
-                </div>
-                <p class="font-body text-[14px] text-white/60">Steps adjust depending on client goals and platforms.</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8 border-t border-white/15 pt-8">
-                @foreach ($process as $step)
-                    <div class="flex flex-col gap-2.5">
-                        <h3 class="font-title font-bold text-[19px] text-white">{{ $step['title'] }}</h3>
-                        <p class="font-body text-[14.5px] leading-[1.6] text-white/70">{{ $step['desc'] }}</p>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
+    <x-services.process-band
+        heading="The 6-step social media process."
+        :steps="$process"
+        note="Steps adjust depending on client goals and platforms." />
 
     <x-services.category-work service-slug="social-media" label="Social Media" />
 
     <x-services.other-services current-slug="social-media" />
 
     <x-section-cta
-        variant="warm"
+        variant="dark"
         title="Need consistent help running your social accounts?"
         description="Book a call to review your current pages, content calendar, and ad setup."
         primary-label="Book Social Consultation"
