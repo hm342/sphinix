@@ -51,58 +51,44 @@
         image="images/svc_03_ads.jpg"
         image-alt="Google Ads performance targeting and conversion campaign illustration" />
 
-    <!-- Ruled 2-Column Campaign Types Index -->
-    <section class="py-20 px-6 bg-[#FFFFFF] border-b border-[#E4E4E7]">
-        <div class="max-w-7xl mx-auto flex flex-col gap-12">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                <div class="flex flex-col gap-2 max-w-2xl">
-                    <span class="font-jakarta text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#A83300]">Campaign Architecture</span>
-                    <h2 data-reveal class="font-display font-bold text-[30px] sm:text-[36px] leading-[1.12] tracking-[-0.025em] text-[#18181B]">
-                        Eight Google Ads formats we manage.
-                    </h2>
-                </div>
-                <p class="font-body text-[15px] text-[#52525B] max-w-md">
-                    Every account is structured around buyer intent, clean negative lists, and measurable conversion actions.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 border-t border-[#D4D0C8]">
-                @foreach ($campaignTypes as $idx => $item)
-                    <div data-reveal style="--stagger: {{ $idx % 4 }};" class="py-7 border-b border-[#D4D0C8] flex flex-col gap-2">
-                        <h3 class="font-title font-bold text-[21px] text-[#18181B]">{{ $item['title'] }}</h3>
-                        <p class="font-body text-[15px] leading-[1.6] text-[#52525B]">{{ $item['desc'] }}</p>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
+    <!-- Scope Index -->
+    <x-services.scope-index
+        eyebrow="Campaign Architecture"
+        heading="Eight Google Ads formats"
+        accent-word="we manage."
+        description="Every account is structured around buyer intent, clean negative lists, and measurable conversion actions."
+        :items="$campaignTypes" />
 
     <!-- Business Outcomes + Technologies Stack -->
-    <section class="py-20 px-6 bg-light-surface border-b border-light-outline-variant">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div class="lg:col-span-5 flex flex-col gap-6">
-                <h2 data-reveal class="font-headline text-headline-lg text-light-on-surface">
-                    Built around four commercial goals.
-                </h2>
-                <p class="font-body text-body-md text-light-on-surface-variant">
+    <section class="py-16 lg:py-20 px-6 bg-[#F7F6F4] border-b border-[#888889]/[0.16]">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div class="lg:col-span-5 flex flex-col gap-5">
+                <div class="flex flex-col gap-2">
+                    <span class="font-jakarta font-medium text-[14px] text-[#A83300]">Commercial Focus</span>
+                    <h2 data-reveal class="font-display font-semibold text-[30px] sm:text-[36px] leading-[1.08] tracking-[-0.03em] text-[#24252C] text-balance">
+                        Built around four commercial goals.
+                    </h2>
+                </div>
+                <p class="font-jakarta text-[15.5px] leading-[1.6] text-[#262722]/75 max-w-[42ch]">
                     Whether your priority is phone calls, online store orders, showroom foot traffic, or brand reach, campaigns align to one clear conversion outcome.
                 </p>
 
-                <div class="pt-2 border-t border-[#D4D0C8] flex flex-col gap-3">
-                    <span class="font-jakarta text-[11.5px] uppercase tracking-[0.08em] text-[#52525B]">Technologies That We Use</span>
+                <div class="pt-4 border-t border-[#888889]/[0.18] flex flex-col gap-3">
+                    <span class="font-jakarta font-medium text-[13px] text-[#262722]/65">Technologies That We Use</span>
                     <div class="flex flex-wrap gap-2">
                         @foreach ($tools as $tool)
-                            <span class="px-3 py-1.5 bg-white border border-[#D4D0C8] font-jakarta text-[12px] text-[#18181B]">{{ $tool }}</span>
+                            <span class="px-3.5 py-1.5 rounded-[8px] bg-white border border-[#888889]/[0.18] font-jakarta font-medium text-[12.5px] text-[#24252C]">{{ $tool }}</span>
                         @endforeach
                     </div>
                 </div>
             </div>
 
-            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8 border-t border-[#888889]/[0.18]">
                 @foreach ($benefits as $idx => $benefit)
-                    <div data-reveal style="--stagger: {{ $idx }};" class="p-6 bg-white border border-light-outline-variant flex flex-col gap-2">
-                        <h3 class="font-title text-title-md text-light-on-surface">{{ $benefit['title'] }}</h3>
-                        <p class="font-body text-body-sm text-light-on-surface-variant">{{ $benefit['desc'] }}</p>
+                    <div data-reveal style="--stagger: {{ $idx }};" class="py-6 border-b border-[#888889]/[0.18] flex flex-col gap-2">
+                        <span class="font-jakarta font-semibold text-[12px] text-[#A83300] tabular-nums">{{ str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                        <h3 class="font-display font-semibold text-[19px] leading-[1.25] text-[#24252C]">{{ $benefit['title'] }}</h3>
+                        <p class="font-jakarta text-[14.5px] leading-[1.6] text-[#262722]/75">{{ $benefit['desc'] }}</p>
                     </div>
                 @endforeach
             </div>
@@ -112,14 +98,14 @@
     <x-services.process-band
         heading="The 5-step Google Ads work process."
         :steps="$steps"
-        note="(Note: Google Ads campaign process may vary depending on the specific goals and requirements.)" />
+        note="Google Ads campaign process may vary depending on specific goals and requirements." />
 
     <x-services.category-work service-slug="google-ads" label="Google Ads" />
 
     <x-services.other-services current-slug="google-ads" />
 
     <x-section-cta
-        variant="warm"
+        variant="dark"
         title="Ready to tighten ad spend and grow leads?"
         description="Share your monthly budget range and target locations for a focused Google Ads plan."
         primary-label="Request Ads Plan"

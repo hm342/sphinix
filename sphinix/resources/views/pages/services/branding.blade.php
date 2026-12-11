@@ -49,73 +49,60 @@
         image="images/svc_04_branding.jpg"
         image-alt="Logo design, brand guidelines, and packaging identity system illustration" />
 
-    <!-- Deliverables Index -->
-    <section class="py-20 px-6 bg-[#FFFFFF] border-b border-[#E4E4E7]">
-        <div class="max-w-7xl mx-auto flex flex-col gap-12">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                <div class="flex flex-col gap-2 max-w-2xl">
-                    <span class="font-jakarta text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#A83300]">Identity &amp; Print Systems</span>
-                    <h2 data-reveal class="font-display font-bold text-[30px] sm:text-[36px] leading-[1.12] tracking-[-0.025em] text-[#18181B]">
-                        Eight design disciplines under one studio.
-                    </h2>
-                </div>
-                <p class="font-body text-[15px] text-[#52525B] max-w-md">
-                    A strong brand identity builds instant recognition and trust across print packaging and digital channels.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 border-t border-[#D4D0C8]">
-                @foreach ($deliverables as $idx => $item)
-                    <div data-reveal style="--stagger: {{ $idx % 4 }};" class="py-7 border-b border-[#D4D0C8] flex flex-col gap-2">
-                        <h3 class="font-title font-bold text-[21px] text-[#18181B]">{{ $item['title'] }}</h3>
-                        <p class="font-body text-[15px] leading-[1.6] text-[#52525B]">{{ $item['desc'] }}</p>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
+    <x-services.scope-index
+        eyebrow="Identity & Print Systems"
+        heading="Eight design disciplines"
+        accent-word="under one studio."
+        description="A strong brand identity builds instant recognition and trust across print packaging and digital channels."
+        :items="$deliverables" />
 
     <!-- Brand System Specimen + Tools -->
-    <section class="py-20 px-6 bg-light-surface border-b border-light-outline-variant">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-6 flex flex-col gap-6">
-                <h2 data-reveal class="font-headline text-headline-lg text-light-on-surface">
-                    Strategically aligned with your business goals and audience.
-                </h2>
-                <p class="font-body text-body-md text-light-on-surface-variant">
-                    Our design team creates visuals that are not just beautiful, but structured with repeatable color systems, typography specifications, and print-ready production files.
+    <section class="py-16 lg:py-20 px-6 bg-[#F7F6F4] border-b border-[#888889]/[0.16]">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="lg:col-span-6 flex flex-col gap-5">
+                <div class="flex flex-col gap-2">
+                    <span class="font-jakarta font-medium text-[14px] text-[#A83300]">System Standards</span>
+                    <h2 data-reveal class="font-display font-semibold text-[30px] sm:text-[36px] leading-[1.08] tracking-[-0.03em] text-[#24252C] text-balance">
+                        Strategically aligned with your business goals and audience.
+                    </h2>
+                </div>
+                <p class="font-jakarta text-[15.5px] leading-[1.65] text-[#262722]/75 max-w-[48ch]">
+                    Our design team creates visuals that are not just refined, but structured with repeatable color systems, typography specifications, and print-ready production files.
                 </p>
 
-                <div class="flex flex-wrap gap-2 pt-2">
-                    @foreach ($tools as $tool)
-                        <span class="px-3 py-1.5 bg-white border border-[#D4D0C8] font-jakarta text-[12px] text-[#18181B]">{{ $tool }}</span>
-                    @endforeach
+                <div class="pt-3 border-t border-[#888889]/[0.18] flex flex-col gap-3">
+                    <span class="font-jakarta font-medium text-[13px] text-[#262722]/65">Design &amp; Print Stack</span>
+                    <div class="flex flex-wrap gap-2">
+                        @foreach ($tools as $tool)
+                            <span class="px-3.5 py-1.5 rounded-[8px] bg-white border border-[#888889]/[0.18] font-jakarta font-medium text-[12.5px] text-[#24252C]">{{ $tool }}</span>
+                        @endforeach
+                    </div>
                 </div>
             </div>
 
-            <!-- Interactive-Feel Brand Spec Sheet from PDF Page 8 -->
-            <div data-reveal class="lg:col-span-6 bg-white border border-[#D4D0C8] p-8 flex flex-col gap-6">
-                <div class="flex items-center justify-between border-b border-[#E4E4E7] pb-3">
-                    <span class="font-jakarta text-[11px] uppercase tracking-[0.08em] text-[#52525B]">Identity Specification Example</span>
-                    <span class="font-jakarta text-[11px] text-[#A83300]">Sphinix Palette &amp; Type</span>
+            <!-- Identity Spec Sheet -->
+            <div data-reveal class="lg:col-span-6 rounded-[16px] bg-white border border-[#888889]/[0.18] p-7 sm:p-8 flex flex-col gap-6">
+                <div class="flex items-center justify-between border-b border-[#888889]/[0.14] pb-3.5">
+                    <span class="font-jakarta font-medium text-[13px] text-[#262722]/70">Identity Specification Example</span>
+                    <span class="font-jakarta font-semibold text-[12.5px] text-[#A83300]">Palette &amp; Type</span>
                 </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
                     @foreach ($swatches as $sw)
                         <div class="flex flex-col gap-2">
-                            <div class="h-16 w-full border border-black/10" style="background-color: {{ $sw['hex'] }};"></div>
-                            <span class="font-jakarta text-[11.5px] font-semibold text-[#18181B]">{{ $sw['hex'] }}</span>
-                            <span class="font-body text-[11.5px] text-[#52525B]">{{ $sw['label'] }}</span>
+                            <div class="h-16 w-full rounded-[10px] border border-black/10" style="background-color: {{ $sw['hex'] }};"></div>
+                            <span class="font-jakarta text-[12px] font-semibold text-[#24252C] tabular-nums">{{ $sw['hex'] }}</span>
+                            <span class="font-jakarta text-[12px] text-[#262722]/70">{{ $sw['label'] }}</span>
                         </div>
                     @endforeach
                 </div>
 
-                <div class="pt-4 border-t border-[#E4E4E7] flex flex-wrap items-baseline justify-between gap-4">
+                <div class="pt-4 border-t border-[#888889]/[0.14] flex flex-wrap items-baseline justify-between gap-4">
                     <div>
-                        <p class="font-display font-bold text-[22px] text-[#18181B]">Poppins Latin Bold</p>
-                        <p class="font-body font-normal text-[16px] text-[#52525B]">Poppins Light — Body &amp; Supporting Copy</p>
+                        <p class="font-display font-semibold text-[22px] text-[#24252C]">Bricolage Grotesque</p>
+                        <p class="font-jakarta text-[15px] text-[#262722]/75">Plus Jakarta Sans — Body &amp; Supporting Copy</p>
                     </div>
-                    <span class="font-jakarta text-[11.5px] text-[#71717A]">Print + Digital Spec</span>
+                    <span class="font-jakarta text-[12px] font-medium text-[#262722]/65">Print + Digital Spec</span>
                 </div>
             </div>
         </div>
@@ -130,7 +117,7 @@
     <x-services.other-services current-slug="branding" />
 
     <x-section-cta
-        variant="warm"
+        variant="dark"
         title="Ready to upgrade your brand identity or packaging?"
         description="Talk to our designers about logos, brand guidelines, catalogues, or pitch decks."
         primary-label="Discuss Brand Identity"

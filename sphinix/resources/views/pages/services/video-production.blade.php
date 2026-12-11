@@ -45,48 +45,31 @@
         image-alt="Video production, editing timeline, and vertical reels workflow illustration" />
 
     <!-- Studio Formats -->
-    <section class="py-20 px-6 bg-[#FFFFFF] border-b border-[#E4E4E7]">
-        <div class="max-w-7xl mx-auto flex flex-col gap-12">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                <div class="flex flex-col gap-2 max-w-2xl">
-                    <span class="font-jakarta text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#A83300]">Creative Studio · Mokhdaji Circle</span>
-                    <h2 data-reveal class="font-display font-bold text-[30px] sm:text-[36px] leading-[1.12] tracking-[-0.025em] text-[#18181B]">
-                        Eight video &amp; motion formats.
-                    </h2>
-                </div>
-                <p class="font-body text-[15px] text-[#52525B] max-w-md">
-                    Video is the most consumed content format today—our team creates scroll-stopping reels and films strategically crafted for brand growth.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 border-t border-[#D4D0C8]">
-                @foreach ($formats as $idx => $item)
-                    <div data-reveal style="--stagger: {{ $idx % 4 }};" class="py-7 border-b border-[#D4D0C8] flex flex-col gap-2">
-                        <h3 class="font-title font-bold text-[21px] text-[#18181B]">{{ $item['title'] }}</h3>
-                        <p class="font-body text-[15px] leading-[1.6] text-[#52525B]">{{ $item['desc'] }}</p>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
+    <x-services.scope-index
+        eyebrow="Creative Studio · Mokhdaji Circle"
+        heading="Eight video & motion"
+        accent-word="formats."
+        description="Video is the most consumed content format today—our team creates scroll-stopping reels and films strategically crafted for brand growth."
+        :items="$formats" />
 
     <!-- Studio Capabilities + Technologies -->
-    <section class="py-20 px-6 bg-light-surface border-b border-light-outline-variant">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-6 flex flex-col gap-4">
-                <h2 data-reveal class="font-headline text-headline-lg text-light-on-surface">
+    <section class="py-16 lg:py-20 px-6 bg-[#F7F6F4] border-b border-[#888889]/[0.16]">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div class="lg:col-span-6 flex flex-col gap-3">
+                <span class="font-jakarta font-medium text-[14px] text-[#A83300]">In-House Production</span>
+                <h2 data-reveal class="font-display font-semibold text-[30px] sm:text-[36px] leading-[1.08] tracking-[-0.03em] text-[#24252C] text-balance">
                     Filmed, edited, and color-graded in-house.
                 </h2>
-                <p class="font-body text-body-md text-light-on-surface-variant">
+                <p class="font-jakarta text-[15.5px] leading-[1.65] text-[#262722]/75 max-w-[50ch] pt-1">
                     From monthly reel retainers for clinics, jewelry houses, and manufacturers to commercial product launches, our Creative Studio handles scripting, shooting, motion graphics, and final platform cuts under one roof.
                 </p>
             </div>
 
-            <div class="lg:col-span-6 bg-white border border-[#D4D0C8] p-8 flex flex-col gap-4">
-                <span class="font-jakarta text-[11.5px] uppercase tracking-[0.08em] text-[#52525B]">Technologies That We Use</span>
-                <div class="flex flex-wrap gap-2">
+            <div class="lg:col-span-6 pt-2 lg:pt-0 lg:border-l lg:border-[#888889]/[0.18] lg:pl-10 flex flex-col gap-4">
+                <span class="font-jakarta font-medium text-[14px] text-[#24252C]">Editing &amp; AI Tools We Work With</span>
+                <div class="flex flex-wrap gap-2.5">
                     @foreach ($tools as $tool)
-                        <span class="px-3.5 py-2 bg-[#F7F6F4] border border-[#E4E4E7] font-jakarta text-[12.5px] text-[#18181B]">{{ $tool }}</span>
+                        <span class="px-3.5 py-2 rounded-[8px] bg-white border border-[#888889]/[0.18] font-jakarta font-medium text-[13px] text-[#24252C]">{{ $tool }}</span>
                     @endforeach
                 </div>
             </div>
@@ -96,14 +79,14 @@
     <x-services.process-band
         heading="The 5-step video production process."
         :steps="$steps"
-        note="(Note: Video production timelines may vary depending on project scope, shoot requirements and revision cycles.)" />
+        note="Video production timelines vary depending on shoot scope and revision cycles." />
 
     <x-services.category-work service-slug="video" label="Video Production" />
 
     <x-services.other-services current-slug="video" />
 
     <x-section-cta
-        variant="warm"
+        variant="dark"
         title="Ready to plan your next shoot or reels retainer?"
         description="Visit our Creative Studio at Mokhdaji Circle or send us your brief to schedule production."
         primary-label="Plan a Video Shoot"
