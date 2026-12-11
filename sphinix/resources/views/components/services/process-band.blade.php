@@ -2,32 +2,38 @@
     'heading',
     'steps' => [],
     'note' => null,
-    'variant' => 'dark',
+    'eyebrow' => 'How we deliver',
 ])
 @php
-    $isDark = $variant === 'dark';
     $colsClass = count($steps) === 4
         ? 'sm:grid-cols-2 lg:grid-cols-4'
-        : (count($steps) === 6 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-5');
+        : 'sm:grid-cols-2 lg:grid-cols-3';
 @endphp
-<section class="{{ $isDark ? 'py-20 px-6 bg-[#18181B] text-white border-b border-[#27272A]' : 'py-20 px-6 bg-light-surface-container-lowest border-b border-light-outline-variant' }}">
-    <div class="max-w-7xl mx-auto flex flex-col gap-12">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <h2 data-reveal class="font-display font-bold text-[30px] sm:text-[36px] leading-[1.12] tracking-[-0.025em] {{ $isDark ? 'text-white' : 'text-[#18181B]' }} text-balance">
-                {{ $heading }}
-            </h2>
+<section class="py-16 lg:py-20 px-6 bg-[#24252C] text-white border-b border-white/[0.08]">
+    <div class="max-w-7xl mx-auto flex flex-col gap-10 lg:gap-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 lg:gap-8">
+            <div class="flex flex-col gap-2 max-w-2xl">
+                <span class="font-jakarta font-medium text-[14px] text-[#E5652F]">{{ $eyebrow }}</span>
+                <h2 data-reveal class="font-display font-semibold text-[30px] sm:text-[36px] leading-[1.08] tracking-[-0.03em] text-white text-balance">
+                    {{ $heading }}
+                </h2>
+            </div>
             @if ($note)
-                <p class="font-body text-[13.5px] {{ $isDark ? 'text-white/65' : 'text-[#52525B]' }} max-w-[44ch]">
-                    {{ $note }}
+                <p class="font-jakarta text-[13.5px] leading-[1.55] text-white/65 max-w-[44ch]">
+                    {{ ltrim(rtrim($note, ')'), '(') }}
                 </p>
             @endif
         </div>
 
-        <div class="grid grid-cols-1 {{ $colsClass }} gap-x-8 gap-y-8 border-t {{ $isDark ? 'border-white/15' : 'border-[#D4D0C8]' }} pt-8">
+        <div class="grid grid-cols-1 {{ $colsClass }} gap-x-10 gap-y-10">
             @foreach ($steps as $idx => $step)
-                <div data-reveal style="--stagger: {{ $idx }};" class="flex flex-col gap-2.5">
-                    <h3 class="font-title font-bold text-[19px] {{ $isDark ? 'text-white' : 'text-[#18181B]' }}">{{ $step['title'] }}</h3>
-                    <p class="font-body text-[14.5px] leading-[1.6] {{ $isDark ? 'text-white/75' : 'text-[#52525B]' }}">{{ $step['desc'] }}</p>
+                @php
+                    $num = $step['num'] ?? str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT);
+                @endphp
+                <div data-reveal style="--stagger: {{ $idx }};" class="pt-6 border-t border-white/[0.14] flex flex-col gap-2.5">
+                    <span class="font-jakarta font-semibold text-[13px] text-[#E5652F] tabular-nums">{{ $num }}</span>
+                    <h3 class="font-display font-semibold text-[19px] leading-[1.25] tracking-[-0.015em] text-white">{{ $step['title'] }}</h3>
+                    <p class="font-jakarta text-[14.5px] leading-[1.6] text-white/75">{{ $step['desc'] }}</p>
                 </div>
             @endforeach
         </div>

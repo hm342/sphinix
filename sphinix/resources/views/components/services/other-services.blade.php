@@ -5,30 +5,35 @@
     $allServices = \App\Models\Service::cachedActive()->filter(static fn ($s) => $s->slug !== $currentSlug)->values();
 @endphp
 @if ($allServices->isNotEmpty())
-<section class="py-16 px-6 bg-[#F7F6F4] border-b border-[#E4E4E7]">
-    <div class="max-w-7xl mx-auto flex flex-col gap-8">
+<section class="py-16 lg:py-20 px-6 bg-[#F7F6F4] border-b border-[#888889]/[0.16]">
+    <div class="max-w-7xl mx-auto flex flex-col gap-10">
         <div class="flex flex-wrap items-end justify-between gap-4">
-            <h2 data-reveal class="font-display font-bold text-[24px] sm:text-[28px] tracking-[-0.02em] text-[#18181B]">
-                Explore other disciplines
-            </h2>
-            <a href="{{ route('services.index') }}" class="font-jakarta text-[12.5px] font-semibold text-[#A83300] hover:underline">
-                All 8 Services →
+            <div class="flex flex-col gap-1.5">
+                <span class="font-jakarta font-medium text-[14px] text-[#A83300]">More Disciplines</span>
+                <h2 data-reveal class="font-display font-semibold text-[28px] sm:text-[32px] leading-[1.12] tracking-[-0.025em] text-[#24252C]">
+                    Explore other services.
+                </h2>
+            </div>
+            <a href="{{ route('services.index') }}" class="inline-flex items-center gap-1.5 font-display font-semibold text-[14.5px] text-[#A83300] hover:text-[#24252C] transition-colors shrink-0">
+                <span>All 8 services</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
             </a>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#888889]/[0.18] border-y border-[#888889]/[0.18]">
             @foreach ($allServices->take(4) as $idx => $svc)
                 <a href="{{ $svc->public_href }}"
                    data-reveal
                    style="--stagger: {{ $idx }};"
-                   class="group p-5 bg-white border border-[#E4E4E7] hover:border-[#ec7a2d] flex flex-col justify-between gap-3 transition-colors">
-                    <div class="flex flex-col gap-1.5">
-                        <h3 class="font-display font-bold text-[17px] text-[#18181B] group-hover:text-[#A83300] transition-colors">{{ $svc->title }}</h3>
-                        <p class="font-body text-[13px] leading-[1.5] text-[#52525B] line-clamp-2">{{ $svc->short_desc }}</p>
+                   class="group bg-[#F7F6F4] hover:bg-white p-6 flex flex-col justify-between gap-4 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5652F]">
+                    <div class="flex flex-col gap-2">
+                        <span class="font-jakarta font-semibold text-[12px] text-[#A83300] tabular-nums">{{ str_pad((string) ($svc->num ?? ($idx + 1)), 2, '0', STR_PAD_LEFT) }}</span>
+                        <h3 class="font-display font-semibold text-[18px] leading-[1.25] tracking-[-0.015em] text-[#24252C] group-hover:text-[#E5652F] transition-colors">{{ $svc->title }}</h3>
+                        <p class="font-jakarta text-[14px] leading-[1.55] text-[#262722]/75 line-clamp-2">{{ $svc->short_desc }}</p>
                     </div>
-                    <span class="font-jakarta text-[12px] font-semibold text-[#18181B] inline-flex items-center gap-1">
+                    <span class="font-display font-semibold text-[13.5px] text-[#24252C] group-hover:text-[#E5652F] inline-flex items-center gap-1.5 transition-colors">
                         <span>Explore</span>
-                        <span class="material-symbols-outlined text-[15px] transition-transform group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                        <span class="material-symbols-outlined text-[15px] transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true">arrow_forward</span>
                     </span>
                 </a>
             @endforeach
