@@ -55,30 +55,12 @@
         image-alt="Responsive website, mobile app, and custom software engineering illustration" />
 
     <!-- Engineering Capabilities -->
-    <section class="py-20 px-6 bg-[#FFFFFF] border-b border-[#E4E4E7]">
-        <div class="max-w-7xl mx-auto flex flex-col gap-12">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                <div class="flex flex-col gap-2 max-w-2xl">
-                    <span class="font-jakarta text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#A83300]">Web &amp; Product Engineering</span>
-                    <h2 data-reveal class="font-display font-bold text-[30px] sm:text-[36px] leading-[1.12] tracking-[-0.025em] text-[#18181B]">
-                        Seven development capabilities in-house.
-                    </h2>
-                </div>
-                <p class="font-body text-[15px] text-[#52525B] max-w-md">
-                    Built by the same engineering team behind Sphinix’s own SaaS products—ChatBox 360 Suite and Social 360 Suite.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 border-t border-[#D4D0C8]">
-                @foreach ($capabilities as $idx => $item)
-                    <div data-reveal style="--stagger: {{ $idx % 4 }};" class="py-7 border-b border-[#D4D0C8] flex flex-col gap-2">
-                        <h3 class="font-title font-bold text-[21px] text-[#18181B]">{{ $item['title'] }}</h3>
-                        <p class="font-body text-[15px] leading-[1.6] text-[#52525B]">{{ $item['desc'] }}</p>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
+    <x-services.scope-index
+        eyebrow="Web & Product Engineering"
+        heading="Seven development capabilities"
+        accent-word="in-house."
+        description="Built by the same engineering team behind Sphinix’s own SaaS products—ChatBox 360 Suite and Social 360 Suite."
+        :items="$capabilities" />
 
     <!-- Tech Stack -->
     <section id="tech-stack-band" class="py-16 lg:py-20 px-6 bg-[#F7F6F4] border-b border-[#888889]/[0.16]">
@@ -125,14 +107,14 @@
     <x-services.process-band
         heading="The 4-step development workflow."
         :steps="$steps"
-        note="(Note: Development process may vary depending on the specific goals, industry, and requirements.)" />
+        note="Workflow steps adapt to custom build architecture and integration requirements." />
 
     <x-services.category-work service-slug="dev" label="Web & App" />
 
     <x-services.other-services current-slug="dev" />
 
     <x-section-cta
-        variant="warm"
+        variant="dark"
         title="Planning a website, mobile app, or custom software build?"
         description="Tell our engineers what you need and we will outline architecture, timeline, and budget."
         primary-label="Start a Build"

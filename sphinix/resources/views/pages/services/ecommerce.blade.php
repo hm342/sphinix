@@ -51,31 +51,13 @@
         image="images/svc_06_ecommerce.jpg"
         image-alt="E-commerce catalog management, A+ content, and marketplace growth illustration" />
 
-    <!-- Deliverables -->
-    <section class="py-20 px-6 bg-[#FFFFFF] border-b border-[#E4E4E7]">
-        <div class="max-w-7xl mx-auto flex flex-col gap-12">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                <div class="flex flex-col gap-2 max-w-2xl">
-                    <span class="font-jakarta text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#A83300]">Marketplace Operations</span>
-                    <h2 data-reveal class="font-display font-bold text-[30px] sm:text-[36px] leading-[1.12] tracking-[-0.025em] text-[#18181B]">
-                        Eight pillars of marketplace management.
-                    </h2>
-                </div>
-                <p class="font-body text-[15px] text-[#52525B] max-w-md">
-                    Selling online is more than just listing products—we optimize every aspect of your presence to maximize visibility and revenue.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 border-t border-[#D4D0C8]">
-                @foreach ($servicesList as $idx => $item)
-                    <div data-reveal style="--stagger: {{ $idx % 4 }};" class="py-7 border-b border-[#D4D0C8] flex flex-col gap-2">
-                        <h3 class="font-title font-bold text-[21px] text-[#18181B]">{{ $item['title'] }}</h3>
-                        <p class="font-body text-[15px] leading-[1.6] text-[#52525B]">{{ $item['desc'] }}</p>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
+    <!-- Scope Index -->
+    <x-services.scope-index
+        eyebrow="Marketplace Operations"
+        heading="Eight pillars of marketplace"
+        accent-word="management."
+        description="Selling online is more than just listing products—we optimize every aspect of your presence to maximize visibility and revenue."
+        :items="$servicesList" />
 
     <!-- Marketplaces Band -->
     <section id="marketplaces-band" class="py-16 lg:py-20 px-6 bg-[#F7F6F4] border-b border-[#888889]/[0.16]">
@@ -132,14 +114,14 @@
     <x-services.process-band
         heading="The 5-step marketplace growth process."
         :steps="$steps"
-        note="(Note: Listing and optimization process may vary depending on marketplace policies and product category requirements.)" />
+        note="Listing and optimization steps adjust to marketplace policies and catalog structure." />
 
     <x-services.category-work service-slug="ecommerce" label="E-Commerce" />
 
     <x-services.other-services current-slug="ecommerce" />
 
     <x-section-cta
-        variant="warm"
+        variant="dark"
         title="Want to improve marketplace rankings and conversions?"
         description="Share your seller storefront or SKU count and our e-commerce team will map the next steps."
         primary-label="Scale Your Store"
