@@ -97,7 +97,9 @@
             <!-- Right Column: Sticky Discipline Artwork -->
             <div class="lg:col-span-6 lg:sticky lg:top-28 lg:h-[calc(100vh-8rem)] flex items-center justify-center pt-4 lg:pt-0">
                 @php $firstSvc = $services->first(); @endphp
-                <img id="services-stage-img" src="{{ $firstSvc?->image_url ?? asset('images/svc_01_social.jpg') }}" alt="{{ $firstSvc?->accordion_alt ?? 'Sphinix Marketing service showcase' }}" class="w-full max-w-[520px] h-auto object-contain mix-blend-multiply" loading="eager" fetchpriority="high" decoding="async">
+                <div class="w-full max-w-[520px] rounded-[16px] bg-white p-5 sm:p-6 border border-[#888889]/[0.14]">
+                    <img id="services-stage-img" src="{{ $firstSvc?->image_url ?? asset('images/svc_01_social.jpg') }}" alt="{{ $firstSvc?->accordion_alt ?? 'Sphinix Marketing service showcase' }}" class="w-full h-auto object-contain" loading="eager" fetchpriority="high" decoding="async">
+                </div>
             </div>
 
         </div>

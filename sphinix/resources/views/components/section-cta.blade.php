@@ -24,7 +24,7 @@
             @endif
         </div>
 
-        <div data-reveal class="flex flex-wrap items-center gap-4 shrink-0">
+        <div class="flex flex-wrap items-center gap-4 shrink-0">
             <a href="{{ $primaryHref }}" class="inline-flex items-center justify-center gap-2 h-[48px] px-6 rounded-[10px] bg-[#E5652F] {{ $isDark ? 'hover:bg-white hover:text-[#24252C]' : 'hover:bg-[#24252C]' }} text-white font-display font-semibold text-[15px] transition-colors">
                 <span>{{ $primaryLabel }}</span>
                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>

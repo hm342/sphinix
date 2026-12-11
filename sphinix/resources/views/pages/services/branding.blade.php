@@ -62,7 +62,7 @@
             <div class="lg:col-span-6 flex flex-col gap-5">
                 <div class="flex flex-col gap-2">
                     <span class="font-jakarta font-medium text-[14px] text-[#A83300]">System Standards</span>
-                    <h2 data-reveal class="font-display font-semibold text-[30px] sm:text-[36px] leading-[1.08] tracking-[-0.03em] text-[#24252C] text-balance">
+                    <h2 class="font-display font-semibold text-[30px] sm:text-[36px] leading-[1.08] tracking-[-0.03em] text-[#24252C] text-balance">
                         Strategically aligned with your business goals and audience.
                     </h2>
                 </div>
@@ -81,7 +81,7 @@
             </div>
 
             <!-- Identity Spec Sheet -->
-            <div data-reveal class="lg:col-span-6 rounded-[16px] bg-white border border-[#888889]/[0.18] p-7 sm:p-8 flex flex-col gap-6">
+            <div class="lg:col-span-6 rounded-[16px] bg-white border border-[#888889]/[0.18] p-7 sm:p-8 flex flex-col gap-6">
                 <div class="flex items-center justify-between border-b border-[#888889]/[0.14] pb-3.5">
                     <span class="font-jakarta font-medium text-[13px] text-[#262722]/70">Identity Specification Example</span>
                     <span class="font-jakarta font-semibold text-[12.5px] text-[#A83300]">Palette &amp; Type</span>

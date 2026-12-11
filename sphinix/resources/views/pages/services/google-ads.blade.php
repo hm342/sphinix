@@ -54,8 +54,7 @@
     <!-- Scope Index -->
     <x-services.scope-index
         eyebrow="Campaign Architecture"
-        heading="Eight Google Ads formats"
-        accent-word="we manage."
+        heading="Eight Google Ads formats we manage."
         description="Every account is structured around buyer intent, clean negative lists, and measurable conversion actions."
         :items="$campaignTypes" />
 
@@ -65,7 +64,7 @@
             <div class="lg:col-span-5 flex flex-col gap-5">
                 <div class="flex flex-col gap-2">
                     <span class="font-jakarta font-medium text-[14px] text-[#A83300]">Commercial Focus</span>
-                    <h2 data-reveal class="font-display font-semibold text-[30px] sm:text-[36px] leading-[1.08] tracking-[-0.03em] text-[#24252C] text-balance">
+                    <h2 class="font-display font-semibold text-[30px] sm:text-[36px] leading-[1.08] tracking-[-0.03em] text-[#24252C] text-balance">
                         Built around four commercial goals.
                     </h2>
                 </div>
@@ -85,7 +84,7 @@
 
             <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8 border-t border-[#888889]/[0.18]">
                 @foreach ($benefits as $idx => $benefit)
-                    <div data-reveal style="--stagger: {{ $idx }};" class="py-6 border-b border-[#888889]/[0.18] flex flex-col gap-2">
+                    <div class="py-6 border-b border-[#888889]/[0.18] flex flex-col gap-2">
                         <span class="font-jakarta font-semibold text-[12px] text-[#A83300] tabular-nums">{{ str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) }}</span>
                         <h3 class="font-display font-semibold text-[19px] leading-[1.25] text-[#24252C]">{{ $benefit['title'] }}</h3>
                         <p class="font-jakarta text-[14.5px] leading-[1.6] text-[#262722]/75">{{ $benefit['desc'] }}</p>

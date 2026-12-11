@@ -57,7 +57,7 @@
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <div class="lg:col-span-6 flex flex-col gap-3">
                 <span class="font-jakarta font-medium text-[14px] text-[#A83300]">In-House Production</span>
-                <h2 data-reveal class="font-display font-semibold text-[30px] sm:text-[36px] leading-[1.08] tracking-[-0.03em] text-[#24252C] text-balance">
+                <h2 class="font-display font-semibold text-[30px] sm:text-[36px] leading-[1.08] tracking-[-0.03em] text-[#24252C] text-balance">
                     Filmed, edited, and color-graded in-house.
                 </h2>
                 <p class="font-jakarta text-[15.5px] leading-[1.65] text-[#262722]/75 max-w-[50ch] pt-1">

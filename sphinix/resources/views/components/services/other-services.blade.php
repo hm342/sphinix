@@ -10,7 +10,7 @@
         <div class="flex flex-wrap items-end justify-between gap-4">
             <div class="flex flex-col gap-1.5">
                 <span class="font-jakarta font-medium text-[14px] text-[#A83300]">More Disciplines</span>
-                <h2 data-reveal class="font-display font-semibold text-[28px] sm:text-[32px] leading-[1.12] tracking-[-0.025em] text-[#24252C]">
+                <h2 class="font-display font-semibold text-[28px] sm:text-[32px] leading-[1.12] tracking-[-0.025em] text-[#24252C]">
                     Explore other services.
                 </h2>
             </div>
@@ -23,8 +23,6 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#888889]/[0.18] border-y border-[#888889]/[0.18]">
             @foreach ($allServices->take(4) as $idx => $svc)
                 <a href="{{ $svc->public_href }}"
-                   data-reveal
-                   style="--stagger: {{ $idx }};"
                    class="group bg-[#F7F6F4] hover:bg-white p-6 flex flex-col justify-between gap-4 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5652F]">
                     <div class="flex flex-col gap-2">
                         <span class="font-jakarta font-semibold text-[12px] text-[#A83300] tabular-nums">{{ str_pad((string) ($svc->num ?? ($idx + 1)), 2, '0', STR_PAD_LEFT) }}</span>

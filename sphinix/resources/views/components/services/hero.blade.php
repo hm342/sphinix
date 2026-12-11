@@ -52,12 +52,14 @@
         </div>
 
         <div class="hero-pose-img lg:col-span-5 flex items-center justify-center">
-            <img src="{{ asset($image) }}"
-                 alt="{{ $imageAlt }}"
-                 class="w-full max-w-[440px] h-auto object-contain mix-blend-multiply brightness-[1.03] contrast-[1.03]"
-                 loading="eager"
-                 fetchpriority="high"
-                 decoding="async">
+            <div class="w-full max-w-[440px] rounded-[16px] bg-white p-4 sm:p-5 border border-[#888889]/[0.14]">
+                <img src="{{ asset($image) }}"
+                     alt="{{ $imageAlt }}"
+                     class="w-full h-auto object-contain"
+                     loading="eager"
+                     fetchpriority="high"
+                     decoding="async">
+            </div>
         </div>
     </div>
 </section>

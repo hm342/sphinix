@@ -14,7 +14,7 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 lg:gap-8">
             <div class="flex flex-col gap-2 max-w-2xl">
                 <span class="font-jakarta font-medium text-[14px] text-[#E5652F]">{{ $eyebrow }}</span>
-                <h2 data-reveal class="font-display font-semibold text-[30px] sm:text-[36px] leading-[1.08] tracking-[-0.03em] text-white text-balance">
+                <h2 class="font-display font-semibold text-[30px] sm:text-[36px] leading-[1.08] tracking-[-0.03em] text-white text-balance">
                     {{ $heading }}
                 </h2>
             </div>
@@ -30,7 +30,7 @@
                 @php
                     $num = $step['num'] ?? str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT);
                 @endphp
-                <div data-reveal style="--stagger: {{ $idx }};" class="pt-6 border-t border-white/[0.14] flex flex-col gap-2.5">
+                <div class="pt-6 border-t border-white/[0.14] flex flex-col gap-2.5">
                     <span class="font-jakarta font-semibold text-[13px] text-[#E5652F] tabular-nums">{{ $num }}</span>
                     <h3 class="font-display font-semibold text-[19px] leading-[1.25] tracking-[-0.015em] text-white">{{ $step['title'] }}</h3>
                     <p class="font-jakarta text-[14.5px] leading-[1.6] text-white/75">{{ $step['desc'] }}</p>

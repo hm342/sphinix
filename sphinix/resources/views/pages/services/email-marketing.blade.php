@@ -56,7 +56,7 @@
     <!-- ROI Highlight & Platforms -->
     <section class="py-16 lg:py-20 px-6 bg-[#F7F6F4] border-b border-[#888889]/[0.16]">
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div data-reveal class="lg:col-span-5 rounded-[16px] bg-[#E5652F] text-white p-8 md:p-10 flex flex-col gap-3">
+            <div class="lg:col-span-5 rounded-[16px] bg-[#E5652F] text-white p-8 md:p-10 flex flex-col gap-3">
                 <span class="font-jakarta font-medium text-[13.5px] text-white/85">Industry Benchmark</span>
                 <p class="font-display font-semibold text-[42px] sm:text-[50px] leading-none tracking-[-0.03em] tabular-nums">$36 : $1</p>
                 <p class="font-jakarta text-[15.5px] leading-[1.6] text-white/90">
@@ -66,7 +66,7 @@
 
             <div class="lg:col-span-7 flex flex-col gap-5">
                 <span class="font-jakarta font-medium text-[14px] text-[#A83300]">Platform Stack</span>
-                <h2 data-reveal class="font-display font-semibold text-[30px] sm:text-[36px] leading-[1.08] tracking-[-0.03em] text-[#24252C] text-balance">
+                <h2 class="font-display font-semibold text-[30px] sm:text-[36px] leading-[1.08] tracking-[-0.03em] text-[#24252C] text-balance">
                     Built natively into your CRM and store stack.
                 </h2>
                 <p class="font-jakarta text-[15.5px] leading-[1.65] text-[#262722]/75 max-w-[52ch]">
